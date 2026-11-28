@@ -7,7 +7,7 @@ import Lenis from 'lenis';
  * while leaving mobile touch momentum, native scrollbar dragging, and keyboard scrolling intact.
  */
 export const SMOOTH_SCROLL_OPTIONS = {
-  lerp: 0.08,
+  lerp: 0.13,
   wheelMultiplier: 0.68,
   smoothWheel: true,
   syncTouch: false,
@@ -135,7 +135,7 @@ function handleAnchorClick(event) {
 
   if (id === 'top') {
     event.preventDefault();
-    lenis.scrollTo(0, { duration: 1.25 });
+    lenis.scrollTo(0, { duration: 1.0 });
     history.pushState(null, '', url.hash);
     return;
   }
@@ -144,7 +144,7 @@ function handleAnchorClick(event) {
   if (!dest) return;
 
   event.preventDefault();
-  lenis.scrollTo(dest, { offset: getHeaderOffset(), duration: 1.25 });
+  lenis.scrollTo(dest, { offset: getHeaderOffset(), duration: 1.0 });
   history.pushState(null, '', url.hash);
 }
 

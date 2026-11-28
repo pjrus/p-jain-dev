@@ -43,7 +43,7 @@ test('smooth scroll options keep wheel damped, touch native, and rAF unified', (
   assert.equal(clamp01(0.42), 0.42);
   assert.equal(clamp01(1.5), 1);
 
-  assert.ok(SMOOTH_SCROLL_OPTIONS.lerp >= 0.07 && SMOOTH_SCROLL_OPTIONS.lerp <= 0.09);
+  assert.ok(SMOOTH_SCROLL_OPTIONS.lerp >= 0.1 && SMOOTH_SCROLL_OPTIONS.lerp <= 0.16);
   assert.ok(
     SMOOTH_SCROLL_OPTIONS.wheelMultiplier >= 0.6 && SMOOTH_SCROLL_OPTIONS.wheelMultiplier <= 0.75
   );
