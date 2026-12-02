@@ -516,12 +516,7 @@
   }
 
   :global(:root[data-theme='dark']) .laptop-glow {
-    background: radial-gradient(
-      ellipse at 50% 45%,
-      color-mix(in srgb, var(--link, #6ea0ff) 30%, transparent) 0%,
-      color-mix(in srgb, var(--accent, #2563eb) 12%, transparent) 50%,
-      transparent 78%
-    );
+    display: none;
   }
 
   /* Respect reduced-motion preferences */

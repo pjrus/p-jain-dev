@@ -589,12 +589,7 @@
   }
 
   :global(:root[data-theme='dark']) .phone-glow {
-    background: radial-gradient(
-      ellipse at 50% 48%,
-      color-mix(in srgb, var(--link, #6ea0ff) 28%, transparent) 0%,
-      color-mix(in srgb, var(--accent, #2563eb) 11%, transparent) 52%,
-      transparent 78%
-    );
+    display: none;
   }
 
   :global(:root[data-theme='dark']) .phone-2d-chassis {

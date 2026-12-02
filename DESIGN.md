@@ -11,20 +11,20 @@ colors:
   signal-blue: "#1d4ed8"
   signal-blue-strong: "#173fb0"
   primary-ink: "#ffffff"
-  dark-background: "#050505"
-  dark-surface: "#0d0d0d"
-  dark-surface-raised: "#141414"
-  dark-surface-hover: "#1c1c1c"
-  dark-ink: "#fafafa"
-  dark-body-ink: "#d4d4d4"
-  dark-muted: "#a1a1a1"
+  dark-background: "#111111"
+  dark-surface: "#181818"
+  dark-surface-raised: "#202020"
+  dark-surface-hover: "#282828"
+  dark-ink: "#ffffff"
+  dark-body-ink: "#ffffff"
+  dark-muted: "#ffffff"
   dark-accent: "#2563eb"
   dark-accent-hover: "#2e6df0"
   dark-link: "#6ea0ff"
   dark-link-hover: "#93baff"
-  dark-line: "rgba(255, 255, 255, 0.08)"
-  dark-line-strong: "rgba(255, 255, 255, 0.15)"
-  dark-edge-light: "inset 0 1px 0 rgba(255, 255, 255, 0.07)"
+  dark-line: "rgba(255, 255, 255, 0.12)"
+  dark-line-strong: "rgba(255, 255, 255, 0.22)"
+  dark-edge-light: "inset 0 1px 0 rgba(255, 255, 255, 0.08)"
   line: "rgba(10, 10, 10, 0.14)"
 typography:
   display:
@@ -106,26 +106,24 @@ A near-monochrome ink-on-paper base with two working accents, each colour assign
 **The One-Shadow Rule.** There is exactly one shadow token (`--shadow`), reused verbatim on the header, cards, buttons, the portrait frame and the contact panel. It is never varied in blur or spread to imply multiple elevation levels — depth is binary (flat vs. this one lift), not graduated.
 
 ### Dark Mode Tokens & Surface Rules (`:root[data-theme='dark']`)
-Dark mode uses a deep, zero-saturation neutral black and charcoal elevation ladder so the canvas feels genuinely dark without any navy or slate undertone, allowing the crisp white typography and blueprint cobalt accents to stand out cleanly. Every light-mode token in `:root` remains untouched; dark-mode refinements are strictly scoped to `:root[data-theme='dark']`.
+Dark mode uses a calm, zero-saturation neutral charcoal elevation ladder paired with pure white (`#ffffff`) typography across every text role — never pitch-black voids, never slate/blue tints, and no grey font colors. Hierarchy is carried by type scale, weight, monospace vs. display pairing, and spacing, while blueprint cobalt accents pop cleanly. Every light-mode token in `:root` remains untouched; dark-mode refinements are strictly scoped to `:root[data-theme='dark']`.
 
-- **3-Tier Neutral Surface Elevation:**
-  - **Tier 1 — Base Canvas (`--bg: #050505`):** Deep neutral obsidian ground for the page canvas, hero, projects, contact section, and recessed form inputs inside elevated cards.
-  - **Tier 2 — Elevated Surface (`--surface: #0d0d0d`):** Pure neutral charcoal plane for the Experience band (`.band--surface`), Field Profile dossier plate, contact form card, blog empty/article containers, code blocks, media frames, secondary buttons, icon controls, and site footer.
-  - **Tier 3 — Raised & Interactive (`--surface-raised: #141414`, `--surface-hover: #1c1c1c`):** Nested headers (`.dossier-head`, `.dossier-portrait`), education cards (`.edu-mini-card`), inline code pills, and interactive hover surfaces.
-- **Neutral Typography Hierarchy (WCAG AA+ across all tiers):**
-  - `--ink: #fafafa` — primary headings (`h1`–`h4`), hero display type, and high-emphasis labels (`17.6:1`–`19.6:1` contrast).
-  - `--body-ink: #d4d4d4` — body copy, project descriptions, experience summaries, and long-form prose (`12.3:1`–`13.7:1` contrast).
-  - `--muted: #a1a1a1` — monospace metadata, timestamps, captions, and secondary navigation (`7.0:1`–`7.8:1` contrast).
+- **3-Tier Neutral Charcoal Surface Elevation:**
+  - **Tier 1 — Base Canvas (`--bg: #111111`):** Calm, comfortable neutral charcoal ground for the page canvas, hero, projects, contact section, and recessed form inputs inside elevated cards.
+  - **Tier 2 — Elevated Surface (`--surface: #181818`):** Distinct neutral charcoal plane for the Experience band (`.band--surface`), Field Profile dossier plate, contact form card, blog empty/article containers, code blocks, media frames, secondary buttons, icon controls, and site footer.
+  - **Tier 3 — Raised & Interactive (`--surface-raised: #202020`, `--surface-hover: #282828`):** Nested headers (`.dossier-head`, `.dossier-portrait`), education cards (`.edu-mini-card`), inline code pills, and interactive hover surfaces.
+- **Pure White Typography (WCAG AAA across all tiers):**
+  - `--ink`, `--body-ink`, and `--muted` are all pure white (`#ffffff`, `16.4:1`–`18.9:1` contrast across tiers). Visual hierarchy comes from scale, font weight, monospace metadata styling, and spacing rather than dimmed grey text.
 - **Calibrated Blueprint Cobalt Accents:**
   - `--action` / `--accent: #2563eb` (hover `#2e6df0`) for filled buttons and active borders (white label `5.16:1`, non-text UI `>= 3.6:1` on dark tiers).
-  - `--link: #6ea0ff` (hover `#93baff`) for blue text links, kickers, timeline spine/nodes, focus rings, and syntax keywords (`6.8:1`–`7.8:1` across all tiers).
-  - `--accent-tint: rgba(59, 130, 246, 0.16)` for status indicator halos, active tag hovers, and draft pills.
+  - `--link: #6ea0ff` (hover `#93baff`) for blue text links, kickers, timeline spine/nodes, focus rings, and syntax keywords (`6.3:1`–`7.3:1` across all tiers).
+  - `--accent-tint: rgba(255, 255, 255, 0.12)` — pure neutral halo with zero blue background tints or ambient glow gradients in dark mode.
 - **Hairline Borders & Top-Edge Specular Highlights:**
-  - Because drop shadows recede on dark surfaces, boundaries rely on pure-white translucent `1px` hairlines (`--line: rgba(255, 255, 255, 0.08)`, `--line-strong: rgba(255, 255, 255, 0.15)`, `--line-hover: rgba(255, 255, 255, 0.3)`).
-  - Elevated cards, buttons, and tag chips carry a faint top-edge inner highlight (`--edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.07)`, strengthening to `--edge-light-strong: inset 0 1px 0 rgba(255, 255, 255, 0.14)` on hover).
+  - Boundaries rely on pure-white translucent `1px` hairlines (`--line: rgba(255, 255, 255, 0.12)`, `--line-strong: rgba(255, 255, 255, 0.22)`, `--line-hover: rgba(255, 255, 255, 0.4)`).
+  - Elevated cards, buttons, and tag chips carry a faint top-edge inner highlight (`--edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.08)`, strengthening to `--edge-light-strong: inset 0 1px 0 rgba(255, 255, 255, 0.16)` on hover).
 - **Glassmorphism Header & Device Mockups:**
-  - The fixed header uses translucent neutral black (`rgba(5, 5, 5, 0.82)`) with `backdrop-filter: blur(16px) saturate(140%)` and a crisp bottom hairline.
-  - Inline SVG device mockups (`LaptopMockup`, `PhoneMockup`) neutralize their browser bar (`#121212`) and screen backing (`#080808` / `#060606`) in dark mode, add a subtle `1px` light rim drop-shadow so dark bezels separate cleanly from the black canvas, and apply a gentle `brightness(0.92) contrast(1.03)` filter to laptop screenshots (lifting to `0.98` on hover) to prevent harsh white-box glare.
+  - The fixed header uses translucent neutral charcoal (`rgba(17, 17, 17, 0.86)`) with `backdrop-filter: blur(16px)` and a crisp bottom hairline.
+  - Inline SVG device mockups (`LaptopMockup`, `PhoneMockup`) disable ambient background glow gradients in dark mode, neutralize their browser bar (`#121212`) and screen backing (`#080808` / `#060606`), add a subtle `1px` light rim drop-shadow so dark bezels separate cleanly from the charcoal canvas, and apply a gentle `brightness(0.92) contrast(1.03)` filter to laptop screenshots (lifting to `0.98` on hover) to prevent harsh white-box glare.
 
 ## Typography
 

@@ -55,9 +55,9 @@ body {
 
 @media (hover: hover) and (pointer: fine) {
   :root[data-theme='dark'] .tag-list li:hover {
-    background: var(--accent-tint);
-    border-color: rgba(110, 160, 255, 0.52);
-    color: var(--link-hover);
+    background: var(--surface-hover);
+    border-color: var(--line-hover);
+    color: var(--ink);
     box-shadow: var(--edge-light-strong);
   }
 }

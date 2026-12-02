@@ -170,9 +170,9 @@
 }
 
 :root[data-theme='dark'] .post-draft {
-  background: var(--accent-tint);
-  border-color: rgba(110, 160, 255, 0.45);
-  color: var(--link-hover);
+  background: var(--surface-raised);
+  border-color: var(--line-strong);
+  color: var(--ink);
 }
 
 :root[data-theme='dark'] .post-thumb {
