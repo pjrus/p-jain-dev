@@ -53,8 +53,7 @@
 }
 
 :root[data-theme='dark'] .hero-plane--grid {
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
-  background-size: 28px 28px;
+  display: none;
 }
 
 :root[data-theme='dark'] .hero-headshot {

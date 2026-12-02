@@ -38,6 +38,10 @@ body {
   letter-spacing: 0.002em;
 }
 
+:root[data-theme='dark'] .band--surface {
+  background: var(--bg);
+}
+
 :root[data-theme='dark'] :focus-visible {
   outline-color: var(--link);
 }

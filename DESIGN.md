@@ -109,8 +109,8 @@ A near-monochrome ink-on-paper base with two working accents, each colour assign
 Dark mode uses a calm, zero-saturation neutral charcoal elevation ladder paired with pure white (`#ffffff`) typography across every text role — never pitch-black voids, never slate/blue tints, and no grey font colors. Hierarchy is carried by type scale, weight, monospace vs. display pairing, and spacing, while blueprint cobalt accents pop cleanly. Every light-mode token in `:root` remains untouched; dark-mode refinements are strictly scoped to `:root[data-theme='dark']`.
 
 - **3-Tier Neutral Surface Elevation:**
-  - **Tier 1 — Base Canvas (`--bg: #070707`):** Deep near-pure black ground for the page canvas, hero, projects, contact section, and recessed form inputs inside elevated cards.
-  - **Tier 2 — Elevated Surface (`--surface: #111111`):** Distinct neutral charcoal plane for the Experience band (`.band--surface`), Field Profile dossier plate, contact form card, blog empty/article containers, code blocks, media frames, secondary buttons, icon controls, and site footer.
+  - **Tier 1 — Base Canvas (`--bg: #070707`):** Unified near-pure black ground across every full-width section (hero, projects, experience, contact, footer) and recessed form inputs inside elevated cards, with no hero dot grid in dark mode.
+  - **Tier 2 — Elevated Surface (`--surface: #111111`):** Distinct neutral charcoal plane for bounded containers — Field Profile dossier plate, contact form card, blog empty/article containers, code blocks, media frames, secondary buttons, and icon controls.
   - **Tier 3 — Raised & Interactive (`--surface-raised: #181818`, `--surface-hover: #222222`):** Nested headers (`.dossier-head`, `.dossier-portrait`), education cards (`.edu-mini-card`), inline code pills, and interactive hover surfaces.
 - **Pure White Typography (WCAG AAA across all tiers):**
   - `--ink`, `--body-ink`, and `--muted` are all pure white (`#ffffff`, `16.4:1`–`18.9:1` contrast across tiers). Visual hierarchy comes from scale, font weight, monospace metadata styling, and spacing rather than dimmed grey text.

@@ -257,7 +257,7 @@ html.m-enter .experience-spine-fill {
 
 :root[data-theme='dark'] .experience-node {
   border-color: var(--link);
-  background: var(--surface);
+  background: var(--bg);
 }
 
 :root[data-theme='dark'] .experience-item.is-reached .experience-node {

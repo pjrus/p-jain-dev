@@ -59,8 +59,8 @@
   }
 }
 
-/* Dark mode: grounded elevated footer plate */
+/* Dark mode: unified canvas footer separated by 1px hairline */
 :root[data-theme='dark'] .site-footer {
-  background: var(--surface);
+  background: var(--bg);
   border-top-color: var(--line);
 }
