@@ -479,10 +479,20 @@
     }
   }
 
-  /* Dark mode adjustments: crisp chassis rim separation, gentle screenshot glare control & cobalt backlight */
+  /* Dark mode adjustments: neutral browser chrome, crisp chassis rim separation & glare control */
   :global(:root[data-theme='dark']) .laptop-chassis {
-    filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.16))
-      drop-shadow(0 20px 36px rgba(0, 0, 0, 0.65));
+    filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.15))
+      drop-shadow(0 20px 36px rgba(0, 0, 0, 0.72));
+  }
+
+  :global(:root[data-theme='dark']) .laptop-screen,
+  :global(:root[data-theme='dark']) .laptop-viewport {
+    background: #080808;
+  }
+
+  :global(:root[data-theme='dark']) .laptop-browser-bar {
+    background: #121212;
+    border-bottom-color: rgba(255, 255, 255, 0.08);
   }
 
   :global(:root[data-theme='dark']) .laptop-image {

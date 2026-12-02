@@ -89,18 +89,18 @@
   --reveal-y: 16px; /* entrance rise distance */
 }
 
-/* Dark mode: 3-tier cool obsidian elevation, crisp WCAG AA+ ink & calibrated cobalt */
+/* Dark mode: deep neutral black & charcoal elevation, crisp WCAG AA+ ink & calibrated cobalt */
 :root[data-theme='dark'] {
-  /* 3-tier surface hierarchy: base canvas -> elevated containers -> raised/interactive */
-  --bg: #090b10;
-  --surface: #10131a;
-  --surface-raised: #161a24;
-  --surface-hover: #1c2230;
+  /* 3-tier neutral surface hierarchy: deep black canvas -> elevated charcoal -> raised/interactive */
+  --bg: #050505;
+  --surface: #0d0d0d;
+  --surface-raised: #141414;
+  --surface-hover: #1c1c1c;
 
-  /* Crisp typography hierarchy (all >= WCAG AA+ across every surface tier) */
-  --ink: #f8fafc;
-  --body-ink: #d4d8e2;
-  --muted: #9aa3b5;
+  /* Crisp neutral typography hierarchy (all >= WCAG AA+ across every surface tier) */
+  --ink: #fafafa;
+  --body-ink: #d4d4d4;
+  --muted: #a1a1a1;
 
   /* Calibrated blueprint cobalt for dark surfaces (non-text >= 3.6:1, text >= 6.7:1) */
   --accent: #2563eb;
@@ -111,19 +111,19 @@
   --link: #6ea0ff;
   --link-hover: #93baff;
 
-  /* Hairline borders, translucent hover fills & cobalt tint */
-  --line: rgba(255, 255, 255, 0.09);
-  --line-strong: rgba(255, 255, 255, 0.17);
-  --line-hover: rgba(255, 255, 255, 0.32);
+  /* Neutral hairline borders, translucent hover fills & cobalt tint */
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.15);
+  --line-hover: rgba(255, 255, 255, 0.3);
   --tint: rgba(255, 255, 255, 0.06);
   --accent-tint: rgba(59, 130, 246, 0.16);
 
-  /* Depth via subtle borders & top-edge inner highlights rather than muddy drop shadows */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
-  --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.55);
-  --shadow-lg: 0 16px 40px -12px rgba(0, 0, 0, 0.65);
-  --edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --edge-light-strong: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  /* Depth via subtle neutral borders & top-edge inner highlights rather than muddy drop shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.55);
+  --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.65);
+  --shadow-lg: 0 16px 40px -12px rgba(0, 0, 0, 0.75);
+  --edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --edge-light-strong: inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 @media (max-width: 640px) {

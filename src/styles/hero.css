@@ -53,10 +53,8 @@
 }
 
 :root[data-theme='dark'] .hero-plane--grid {
-  background-image:
-    radial-gradient(ellipse 62% 54% at 74% 38%, rgba(37, 99, 235, 0.1) 0%, transparent 72%),
-    radial-gradient(circle, rgba(148, 163, 184, 0.16) 1px, transparent 1px);
-  background-size: 100% 100%, 28px 28px;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
 :root[data-theme='dark'] .hero-headshot {

@@ -598,8 +598,12 @@
   }
 
   :global(:root[data-theme='dark']) .phone-2d-chassis {
-    filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.18))
-      drop-shadow(0 20px 36px rgba(0, 0, 0, 0.7));
+    filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.16))
+      drop-shadow(0 20px 36px rgba(0, 0, 0, 0.75));
+  }
+
+  :global(:root[data-theme='dark']) .phone-2d-screen {
+    background: #060606;
   }
 
   :global(:root[data-theme='dark']) .phone-2d-shadow {
