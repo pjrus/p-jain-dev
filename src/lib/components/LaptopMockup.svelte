@@ -479,12 +479,28 @@
     }
   }
 
-  /* Dark mode adjustments: deeper contact shadow & stronger ambient backlight contrast */
+  /* Dark mode adjustments: crisp chassis rim separation, gentle screenshot glare control & cobalt backlight */
+  :global(:root[data-theme='dark']) .laptop-chassis {
+    filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.16))
+      drop-shadow(0 20px 36px rgba(0, 0, 0, 0.65));
+  }
+
+  :global(:root[data-theme='dark']) .laptop-image {
+    filter: brightness(0.92) contrast(1.03);
+    transition: filter var(--m-surface, 320ms) var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :global(:root[data-theme='dark']) .laptop-mockup--interactive:hover .laptop-image {
+      filter: brightness(0.98) contrast(1.02);
+    }
+  }
+
   :global(:root[data-theme='dark']) .laptop-shadow {
     background: radial-gradient(
       ellipse at center,
-      rgba(0, 0, 0, 0.75) 0%,
-      rgba(0, 0, 0, 0.4) 50%,
+      rgba(0, 0, 0, 0.72) 0%,
+      rgba(0, 0, 0, 0.36) 50%,
       transparent 78%
     );
   }
@@ -492,8 +508,8 @@
   :global(:root[data-theme='dark']) .laptop-glow {
     background: radial-gradient(
       ellipse at 50% 45%,
-      color-mix(in srgb, var(--link, #5b86ff) 32%, transparent) 0%,
-      color-mix(in srgb, var(--accent, #1d4ed8) 12%, transparent) 50%,
+      color-mix(in srgb, var(--link, #6ea0ff) 30%, transparent) 0%,
+      color-mix(in srgb, var(--accent, #2563eb) 12%, transparent) 50%,
       transparent 78%
     );
   }
@@ -504,7 +520,8 @@
     .laptop-glow,
     .laptop-shadow,
     .laptop-glass-overlay,
-    .laptop-dot {
+    .laptop-dot,
+    .laptop-image {
       transition: none;
     }
 

@@ -44,3 +44,14 @@
     gap: 24px;
   }
 }
+
+/* Dark mode: comfortable prose contrast & elevated photo frame */
+:root[data-theme='dark'] .about-copy {
+  color: var(--body-ink);
+}
+
+:root[data-theme='dark'] .about-figure {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  box-shadow: var(--edge-light), var(--shadow-md);
+}

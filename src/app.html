@@ -14,8 +14,12 @@
     <link rel="apple-touch-icon" sizes="180x180" href="%sveltekit.assets%/images/apple-touch-icon.png" />
     <script>
       try {
-        document.documentElement.dataset.theme =
-          localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light';
+        var initialTheme = localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = initialTheme;
+        if (initialTheme === 'dark') {
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) metaTheme.setAttribute('content', '#090b10');
+        }
       } catch (error) {
         document.documentElement.dataset.theme = 'light';
       }

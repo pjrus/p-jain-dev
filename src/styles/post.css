@@ -149,3 +149,35 @@
   color: var(--ink);
   font-weight: 500;
 }
+
+/* Dark mode: comfortable long-form reading, elevated code blocks & tactile inline code */
+:root[data-theme='dark'] .prose {
+  color: var(--body-ink);
+}
+
+:root[data-theme='dark'] .prose blockquote {
+  border-left: 2px solid var(--link);
+  color: var(--muted);
+}
+
+:root[data-theme='dark'] .prose img {
+  border-color: var(--line-strong);
+  box-shadow: var(--edge-light), var(--shadow-md);
+}
+
+:root[data-theme='dark'] .prose code {
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+:root[data-theme='dark'] .prose pre {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  box-shadow: var(--edge-light), var(--shadow-sm);
+}
+
+:root[data-theme='dark'] .prose pre code {
+  border: 0;
+  color: var(--body-ink);
+}

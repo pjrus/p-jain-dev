@@ -591,23 +591,38 @@
   :global(:root[data-theme='dark']) .phone-glow {
     background: radial-gradient(
       ellipse at 50% 48%,
-      color-mix(in srgb, var(--link, #5b86ff) 28%, transparent) 0%,
-      color-mix(in srgb, var(--accent, #1d4ed8) 10%, transparent) 52%,
+      color-mix(in srgb, var(--link, #6ea0ff) 28%, transparent) 0%,
+      color-mix(in srgb, var(--accent, #2563eb) 11%, transparent) 52%,
       transparent 78%
     );
   }
 
   :global(:root[data-theme='dark']) .phone-2d-chassis {
-    filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.65));
+    filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.18))
+      drop-shadow(0 20px 36px rgba(0, 0, 0, 0.7));
   }
 
   :global(:root[data-theme='dark']) .phone-2d-shadow {
     background: radial-gradient(
       ellipse at center,
-      rgba(0, 0, 0, 0.82) 0%,
-      rgba(0, 0, 0, 0.45) 52%,
+      rgba(0, 0, 0, 0.78) 0%,
+      rgba(0, 0, 0, 0.42) 52%,
       transparent 80%
     );
+  }
+
+  :global(:root[data-theme='dark']) .phone-reset-btn {
+    background: var(--surface);
+    border-color: var(--line-strong);
+    box-shadow: var(--edge-light);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :global(:root[data-theme='dark']) .phone-reset-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--line-hover);
+      box-shadow: var(--edge-light-strong);
+    }
   }
 
   /* Mobile mode: pure 2D iPhone 16 mockup, no 3D canvas or rotation bar */

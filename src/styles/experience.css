@@ -226,3 +226,41 @@ html.m-enter .experience-spine-fill {
     gap: 32px;
   }
 }
+
+/* Dark mode: elevated experience band, tactile education cards & calibrated timeline */
+:root[data-theme='dark'] .experience-intro,
+:root[data-theme='dark'] .experience-summary {
+  color: var(--body-ink);
+}
+
+:root[data-theme='dark'] .edu-mini-card {
+  background: var(--surface-raised);
+  border-color: var(--line-strong);
+  box-shadow: var(--edge-light);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme='dark'] .edu-mini-card:hover {
+    background: var(--surface-hover);
+    border-color: rgba(110, 160, 255, 0.55);
+    box-shadow: var(--edge-light-strong), var(--shadow-md);
+  }
+}
+
+:root[data-theme='dark'] .experience-spine {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+:root[data-theme='dark'] .experience-spine-fill {
+  background: var(--link);
+}
+
+:root[data-theme='dark'] .experience-node {
+  border-color: var(--link);
+  background: var(--surface);
+}
+
+:root[data-theme='dark'] .experience-item.is-reached .experience-node {
+  background: var(--link);
+  box-shadow: 0 0 0 3px var(--accent-tint);
+}

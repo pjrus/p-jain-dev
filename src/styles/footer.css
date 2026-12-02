@@ -58,3 +58,9 @@
     transition-duration: var(--m-in);
   }
 }
+
+/* Dark mode: grounded elevated footer plate */
+:root[data-theme='dark'] .site-footer {
+  background: var(--surface);
+  border-top-color: var(--line);
+}

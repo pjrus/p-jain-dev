@@ -157,3 +157,26 @@
     grid-row: auto;
   }
 }
+
+/* Dark mode: elevated cards, hairline frames & prose contrast */
+:root[data-theme='dark'] .blog-empty {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  box-shadow: var(--edge-light), var(--shadow-md);
+}
+
+:root[data-theme='dark'] .post-summary {
+  color: var(--body-ink);
+}
+
+:root[data-theme='dark'] .post-draft {
+  background: var(--accent-tint);
+  border-color: rgba(110, 160, 255, 0.45);
+  color: var(--link-hover);
+}
+
+:root[data-theme='dark'] .post-thumb {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  box-shadow: var(--edge-light);
+}

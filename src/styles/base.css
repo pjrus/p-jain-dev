@@ -38,6 +38,30 @@ body {
   letter-spacing: 0.002em;
 }
 
+:root[data-theme='dark'] :focus-visible {
+  outline-color: var(--link);
+}
+
+:root[data-theme='dark'] .skip-link:focus-visible {
+  outline-color: var(--link);
+}
+
+:root[data-theme='dark'] .tag-list li {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  color: var(--body-ink);
+  box-shadow: var(--edge-light);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme='dark'] .tag-list li:hover {
+    background: var(--accent-tint);
+    border-color: rgba(110, 160, 255, 0.52);
+    color: var(--link-hover);
+    box-shadow: var(--edge-light-strong);
+  }
+}
+
 ::selection {
   background: var(--action);
   color: var(--action-ink);

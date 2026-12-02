@@ -211,3 +211,39 @@
     width: 100%;
   }
 }
+
+/* Dark mode: elevated form plate, recessed inputs, hairline hover & calibrated error contrast */
+:root[data-theme='dark'] .contact-lede {
+  color: var(--body-ink);
+}
+
+:root[data-theme='dark'] .contact-form {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  box-shadow: var(--edge-light), var(--shadow-md);
+}
+
+:root[data-theme='dark'] .form-field input,
+:root[data-theme='dark'] .form-field textarea {
+  background: var(--bg);
+  border-color: var(--line-strong);
+  color: var(--ink);
+  caret-color: var(--link);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme='dark'] .form-field input:hover,
+  :root[data-theme='dark'] .form-field textarea:hover {
+    border-color: var(--line-hover);
+  }
+
+  :root[data-theme='dark'] .channel-row:hover {
+    border-bottom-color: rgba(110, 160, 255, 0.36);
+  }
+}
+
+:root[data-theme='dark'] .form-field input:focus-visible,
+:root[data-theme='dark'] .form-field textarea:focus-visible {
+  border-color: var(--link);
+  outline-color: var(--link);
+}
