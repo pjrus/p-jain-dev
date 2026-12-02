@@ -89,13 +89,13 @@
   --reveal-y: 16px; /* entrance rise distance */
 }
 
-/* Dark mode: calm neutral charcoal elevation, pure white typography & calibrated cobalt */
+/* Dark mode: near-pure black canvas, crisp neutral elevation, pure white typography & calibrated cobalt */
 :root[data-theme='dark'] {
-  /* 3-tier neutral charcoal hierarchy: comfortable base -> elevated cards -> raised/interactive */
-  --bg: #111111;
-  --surface: #181818;
-  --surface-raised: #202020;
-  --surface-hover: #282828;
+  /* 3-tier neutral hierarchy: near-pure black canvas -> elevated charcoal -> raised/interactive */
+  --bg: #070707;
+  --surface: #111111;
+  --surface-raised: #181818;
+  --surface-hover: #222222;
 
   /* Pure white typography across all text roles (hierarchy via size, weight & spacing) */
   --ink: #ffffff;

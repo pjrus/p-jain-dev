@@ -11,10 +11,10 @@ colors:
   signal-blue: "#1d4ed8"
   signal-blue-strong: "#173fb0"
   primary-ink: "#ffffff"
-  dark-background: "#111111"
-  dark-surface: "#181818"
-  dark-surface-raised: "#202020"
-  dark-surface-hover: "#282828"
+  dark-background: "#070707"
+  dark-surface: "#111111"
+  dark-surface-raised: "#181818"
+  dark-surface-hover: "#222222"
   dark-ink: "#ffffff"
   dark-body-ink: "#ffffff"
   dark-muted: "#ffffff"
@@ -108,10 +108,10 @@ A near-monochrome ink-on-paper base with two working accents, each colour assign
 ### Dark Mode Tokens & Surface Rules (`:root[data-theme='dark']`)
 Dark mode uses a calm, zero-saturation neutral charcoal elevation ladder paired with pure white (`#ffffff`) typography across every text role — never pitch-black voids, never slate/blue tints, and no grey font colors. Hierarchy is carried by type scale, weight, monospace vs. display pairing, and spacing, while blueprint cobalt accents pop cleanly. Every light-mode token in `:root` remains untouched; dark-mode refinements are strictly scoped to `:root[data-theme='dark']`.
 
-- **3-Tier Neutral Charcoal Surface Elevation:**
-  - **Tier 1 — Base Canvas (`--bg: #111111`):** Calm, comfortable neutral charcoal ground for the page canvas, hero, projects, contact section, and recessed form inputs inside elevated cards.
-  - **Tier 2 — Elevated Surface (`--surface: #181818`):** Distinct neutral charcoal plane for the Experience band (`.band--surface`), Field Profile dossier plate, contact form card, blog empty/article containers, code blocks, media frames, secondary buttons, icon controls, and site footer.
-  - **Tier 3 — Raised & Interactive (`--surface-raised: #202020`, `--surface-hover: #282828`):** Nested headers (`.dossier-head`, `.dossier-portrait`), education cards (`.edu-mini-card`), inline code pills, and interactive hover surfaces.
+- **3-Tier Neutral Surface Elevation:**
+  - **Tier 1 — Base Canvas (`--bg: #070707`):** Deep near-pure black ground for the page canvas, hero, projects, contact section, and recessed form inputs inside elevated cards.
+  - **Tier 2 — Elevated Surface (`--surface: #111111`):** Distinct neutral charcoal plane for the Experience band (`.band--surface`), Field Profile dossier plate, contact form card, blog empty/article containers, code blocks, media frames, secondary buttons, icon controls, and site footer.
+  - **Tier 3 — Raised & Interactive (`--surface-raised: #181818`, `--surface-hover: #222222`):** Nested headers (`.dossier-head`, `.dossier-portrait`), education cards (`.edu-mini-card`), inline code pills, and interactive hover surfaces.
 - **Pure White Typography (WCAG AAA across all tiers):**
   - `--ink`, `--body-ink`, and `--muted` are all pure white (`#ffffff`, `16.4:1`–`18.9:1` contrast across tiers). Visual hierarchy comes from scale, font weight, monospace metadata styling, and spacing rather than dimmed grey text.
 - **Calibrated Blueprint Cobalt Accents:**
@@ -122,7 +122,7 @@ Dark mode uses a calm, zero-saturation neutral charcoal elevation ladder paired 
   - Boundaries rely on pure-white translucent `1px` hairlines (`--line: rgba(255, 255, 255, 0.12)`, `--line-strong: rgba(255, 255, 255, 0.22)`, `--line-hover: rgba(255, 255, 255, 0.4)`).
   - Elevated cards, buttons, and tag chips carry a faint top-edge inner highlight (`--edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.08)`, strengthening to `--edge-light-strong: inset 0 1px 0 rgba(255, 255, 255, 0.16)` on hover).
 - **Glassmorphism Header & Device Mockups:**
-  - The fixed header uses translucent neutral charcoal (`rgba(17, 17, 17, 0.86)`) with `backdrop-filter: blur(16px)` and a crisp bottom hairline.
+  - The fixed header uses translucent near-black (`rgba(7, 7, 7, 0.86)`) with `backdrop-filter: blur(16px)` and a crisp bottom hairline.
   - Inline SVG device mockups (`LaptopMockup`, `PhoneMockup`) disable ambient background glow gradients in dark mode, neutralize their browser bar (`#121212`) and screen backing (`#080808` / `#060606`), add a subtle `1px` light rim drop-shadow so dark bezels separate cleanly from the charcoal canvas, and apply a gentle `brightness(0.92) contrast(1.03)` filter to laptop screenshots (lifting to `0.98` on hover) to prevent harsh white-box glare.
 
 ## Typography
