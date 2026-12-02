@@ -11,20 +11,20 @@ colors:
   signal-blue: "#1d4ed8"
   signal-blue-strong: "#173fb0"
   primary-ink: "#ffffff"
-  dark-background: "#070707"
-  dark-surface: "#111111"
-  dark-surface-raised: "#181818"
+  dark-background: "#0b0b0b"
+  dark-surface: "#131313"
+  dark-surface-raised: "#1a1a1a"
   dark-surface-hover: "#222222"
-  dark-ink: "#ffffff"
-  dark-body-ink: "#ffffff"
-  dark-muted: "#ffffff"
-  dark-accent: "#2563eb"
-  dark-accent-hover: "#2e6df0"
-  dark-link: "#6ea0ff"
-  dark-link-hover: "#93baff"
-  dark-line: "rgba(255, 255, 255, 0.12)"
-  dark-line-strong: "rgba(255, 255, 255, 0.22)"
-  dark-edge-light: "inset 0 1px 0 rgba(255, 255, 255, 0.08)"
+  dark-ink: "#f2f2f2"
+  dark-body-ink: "#e2e2e2"
+  dark-muted: "#c8c8c8"
+  dark-accent: "#2558d4"
+  dark-accent-hover: "#2f66eb"
+  dark-link: "#79a6f6"
+  dark-link-hover: "#9cbdf9"
+  dark-line: "rgba(255, 255, 255, 0.08)"
+  dark-line-strong: "rgba(255, 255, 255, 0.13)"
+  dark-edge-light: "inset 0 1px 0 rgba(255, 255, 255, 0.05)"
   line: "rgba(10, 10, 10, 0.14)"
 typography:
   display:
@@ -109,20 +109,20 @@ A near-monochrome ink-on-paper base with two working accents, each colour assign
 Dark mode uses a calm, zero-saturation neutral charcoal elevation ladder paired with pure white (`#ffffff`) typography across every text role — never pitch-black voids, never slate/blue tints, and no grey font colors. Hierarchy is carried by type scale, weight, monospace vs. display pairing, and spacing, while blueprint cobalt accents pop cleanly. Every light-mode token in `:root` remains untouched; dark-mode refinements are strictly scoped to `:root[data-theme='dark']`.
 
 - **3-Tier Neutral Surface Elevation:**
-  - **Tier 1 — Base Canvas (`--bg: #070707`):** Unified near-pure black ground across every full-width section (hero, projects, experience, contact, footer) and recessed form inputs inside elevated cards, with no hero dot grid in dark mode.
-  - **Tier 2 — Elevated Surface (`--surface: #111111`):** Distinct neutral charcoal plane for bounded containers — Field Profile dossier plate, contact form card, blog empty/article containers, code blocks, media frames, secondary buttons, and icon controls.
-  - **Tier 3 — Raised & Interactive (`--surface-raised: #181818`, `--surface-hover: #222222`):** Nested headers (`.dossier-head`, `.dossier-portrait`), education cards (`.edu-mini-card`), inline code pills, and interactive hover surfaces.
-- **Pure White Typography (WCAG AAA across all tiers):**
-  - `--ink`, `--body-ink`, and `--muted` are all pure white (`#ffffff`, `16.4:1`–`18.9:1` contrast across tiers). Visual hierarchy comes from scale, font weight, monospace metadata styling, and spacing rather than dimmed grey text.
-- **Calibrated Blueprint Cobalt Accents:**
-  - `--action` / `--accent: #2563eb` (hover `#2e6df0`) for filled buttons and active borders (white label `5.16:1`, non-text UI `>= 3.6:1` on dark tiers).
-  - `--link: #6ea0ff` (hover `#93baff`) for blue text links, kickers, timeline spine/nodes, focus rings, and syntax keywords (`6.3:1`–`7.3:1` across all tiers).
-  - `--accent-tint: rgba(255, 255, 255, 0.12)` — pure neutral halo with zero blue background tints or ambient glow gradients in dark mode.
-- **Hairline Borders & Top-Edge Specular Highlights:**
-  - Boundaries rely on pure-white translucent `1px` hairlines (`--line: rgba(255, 255, 255, 0.12)`, `--line-strong: rgba(255, 255, 255, 0.22)`, `--line-hover: rgba(255, 255, 255, 0.4)`).
-  - Elevated cards, buttons, and tag chips carry a faint top-edge inner highlight (`--edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.08)`, strengthening to `--edge-light-strong: inset 0 1px 0 rgba(255, 255, 255, 0.16)` on hover).
+  - **Tier 1 — Base Canvas (`--bg: #0b0b0b`):** Unified near-black ground across every full-width section (hero, projects, experience, contact, footer) and recessed form inputs inside elevated cards, with no hero dot grid in dark mode.
+  - **Tier 2 — Elevated Surface (`--surface: #131313`):** Subtle neutral charcoal plane for bounded containers — Field Profile dossier plate, contact form card, blog empty/article containers, code blocks, media frames, secondary buttons, and icon controls.
+  - **Tier 3 — Raised & Interactive (`--surface-raised: #1a1a1a`, `--surface-hover: #222222`):** Nested headers (`.dossier-head`, `.dossier-portrait`), education cards (`.edu-mini-card`), inline code pills, and interactive hover surfaces.
+- **Soft Off-White Typography (WCAG AAA, Zero Glare):**
+  - `--ink: #f2f2f2` for headings, `--body-ink: #e2e2e2` for reading prose, and `--muted: #c8c8c8` for metadata (`11.7:1`–`17.7:1` contrast) — removes harsh `#ffffff`-on-black halation while keeping everything bright and legible.
+- **Calm Blueprint Cobalt Accents:**
+  - `--action` / `--accent: #2558d4` (hover `#2f66eb`) for filled buttons and active borders.
+  - `--link: #79a6f6` (hover `#9cbdf9`) for blue text links, kickers, timeline spine/nodes, focus rings, and syntax keywords (`>= 7.5:1`).
+  - `--accent-tint: rgba(255, 255, 255, 0.09)` — pure neutral halo with zero blue background tints or ambient glow gradients in dark mode.
+- **Whisper Hairlines & Subtle Top-Edge Highlights:**
+  - Boundaries use quiet white-alpha `1px` hairlines (`--line: rgba(255, 255, 255, 0.08)`, `--line-strong: rgba(255, 255, 255, 0.13)`, `--line-hover: rgba(255, 255, 255, 0.26)`).
+  - Elevated cards, buttons, and tag chips carry a faint top-edge inner highlight (`--edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.05)`, strengthening to `--edge-light-strong: inset 0 1px 0 rgba(255, 255, 255, 0.1)` on hover).
 - **Glassmorphism Header & Device Mockups:**
-  - The fixed header uses translucent near-black (`rgba(7, 7, 7, 0.86)`) with `backdrop-filter: blur(16px)` and a crisp bottom hairline.
+  - The fixed header uses translucent near-black (`rgba(11, 11, 11, 0.86)`) with `backdrop-filter: blur(16px)` and a quiet bottom hairline.
   - Inline SVG device mockups (`LaptopMockup`, `PhoneMockup`) disable ambient background glow gradients in dark mode, neutralize their browser bar (`#121212`) and screen backing (`#080808` / `#060606`), add a subtle `1px` light rim drop-shadow so dark bezels separate cleanly from the charcoal canvas, and apply a gentle `brightness(0.92) contrast(1.03)` filter to laptop screenshots (lifting to `0.98` on hover) to prevent harsh white-box glare.
 
 ## Typography

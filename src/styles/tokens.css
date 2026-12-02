@@ -89,41 +89,41 @@
   --reveal-y: 16px; /* entrance rise distance */
 }
 
-/* Dark mode: near-pure black canvas, crisp neutral elevation, pure white typography & calibrated cobalt */
+/* Dark mode: soft-contrast near-black canvas, whisper hairlines & calm cobalt */
 :root[data-theme='dark'] {
-  /* 3-tier neutral hierarchy: near-pure black canvas -> elevated charcoal -> raised/interactive */
-  --bg: #070707;
-  --surface: #111111;
-  --surface-raised: #181818;
+  /* 3-tier neutral hierarchy: deep near-black canvas -> subtle elevated cards -> raised/interactive */
+  --bg: #0b0b0b;
+  --surface: #131313;
+  --surface-raised: #1a1a1a;
   --surface-hover: #222222;
 
-  /* Pure white typography across all text roles (hierarchy via size, weight & spacing) */
-  --ink: #ffffff;
-  --body-ink: #ffffff;
-  --muted: #ffffff;
+  /* Soft off-white typography to eliminate halation while staying crisp (all WCAG AAA) */
+  --ink: #f2f2f2;
+  --body-ink: #e2e2e2;
+  --muted: #c8c8c8;
 
-  /* Calibrated blueprint cobalt for dark surfaces (non-text >= 3.6:1, text >= 6.3:1) */
-  --accent: #2563eb;
-  --accent-hover: #2e6df0;
-  --accent-ink: #ffffff;
-  --action: #2563eb;
-  --action-ink: #ffffff;
-  --link: #6ea0ff;
-  --link-hover: #93baff;
+  /* Calm blueprint cobalt for dark surfaces (non-text >= 3.3:1, text >= 7.5:1) */
+  --accent: #2558d4;
+  --accent-hover: #2f66eb;
+  --accent-ink: #f8f8f8;
+  --action: #2558d4;
+  --action-ink: #f8f8f8;
+  --link: #79a6f6;
+  --link-hover: #9cbdf9;
 
-  /* Neutral hairline borders & translucent hover fills (zero blue background tint) */
-  --line: rgba(255, 255, 255, 0.12);
-  --line-strong: rgba(255, 255, 255, 0.22);
-  --line-hover: rgba(255, 255, 255, 0.4);
-  --tint: rgba(255, 255, 255, 0.08);
-  --accent-tint: rgba(255, 255, 255, 0.12);
+  /* Whisper-quiet neutral hairlines & subtle hover fills (zero blue background tint) */
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.13);
+  --line-hover: rgba(255, 255, 255, 0.26);
+  --tint: rgba(255, 255, 255, 0.06);
+  --accent-tint: rgba(255, 255, 255, 0.09);
 
-  /* Depth via subtle neutral borders & top-edge inner highlights rather than muddy drop shadows */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 16px 40px -12px rgba(0, 0, 0, 0.6);
-  --edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --edge-light-strong: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  /* Quiet depth via soft borders & faint top-edge inner highlights */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 40px -12px rgba(0, 0, 0, 0.55);
+  --edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --edge-light-strong: inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 @media (max-width: 640px) {
