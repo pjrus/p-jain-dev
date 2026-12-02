@@ -234,9 +234,14 @@ html.m-enter .experience-spine-fill {
 }
 
 :root[data-theme='dark'] .edu-mini-card {
-  background: var(--surface-raised);
-  border-color: var(--line-strong);
+  background: var(--surface);
+  border-color: var(--line);
   box-shadow: var(--edge-light);
+  transition:
+    background-color var(--m-out) var(--ease),
+    border-color var(--m-out) var(--ease),
+    box-shadow var(--m-out) var(--ease),
+    transform var(--m-out) var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) {

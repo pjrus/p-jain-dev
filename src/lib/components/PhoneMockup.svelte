@@ -611,7 +611,7 @@
   }
 
   :global(:root[data-theme='dark']) .phone-reset-btn {
-    background: var(--surface);
+    background: var(--surface-raised);
     border-color: var(--line-strong);
     box-shadow: var(--edge-light);
   }

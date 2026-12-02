@@ -141,11 +141,6 @@
   border-color: #b11226;
 }
 
-:root[data-theme='dark'] .form-field input[aria-invalid='true'],
-:root[data-theme='dark'] .form-field textarea[aria-invalid='true'] {
-  border-color: #ff8a8a;
-}
-
 .field-error {
   color: #b11226;
   font-size: var(--t-label);
@@ -212,20 +207,27 @@
   }
 }
 
-/* Dark mode: elevated form plate, recessed inputs, hairline hover & calibrated error contrast */
+/* Dark mode: elevated form plate, distinct nested inputs, hairline hover & calibrated error contrast */
 :root[data-theme='dark'] .contact-lede {
   color: var(--body-ink);
 }
 
+:root[data-theme='dark'] .channel-row {
+  transition:
+    background-color var(--m-out) var(--ease),
+    border-color var(--m-out) var(--ease),
+    color var(--m-out) var(--ease);
+}
+
 :root[data-theme='dark'] .contact-form {
   background: var(--surface);
-  border-color: var(--line-strong);
+  border-color: var(--line);
   box-shadow: var(--edge-light), var(--shadow-md);
 }
 
 :root[data-theme='dark'] .form-field input,
 :root[data-theme='dark'] .form-field textarea {
-  background: var(--bg);
+  background: var(--surface-raised);
   border-color: var(--line-strong);
   color: var(--ink);
   caret-color: var(--link);
@@ -238,8 +240,14 @@
   }
 
   :root[data-theme='dark'] .channel-row:hover {
+    background: var(--surface-hover);
     border-bottom-color: rgba(110, 160, 255, 0.36);
   }
+}
+
+:root[data-theme='dark'] .form-field input[aria-invalid='true'],
+:root[data-theme='dark'] .form-field textarea[aria-invalid='true'] {
+  border-color: #ff8a8a;
 }
 
 :root[data-theme='dark'] .form-field input:focus-visible,

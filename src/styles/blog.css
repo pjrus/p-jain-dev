@@ -161,7 +161,7 @@
 /* Dark mode: elevated cards, hairline frames & prose contrast */
 :root[data-theme='dark'] .blog-empty {
   background: var(--surface);
-  border-color: var(--line-strong);
+  border-color: var(--line);
   box-shadow: var(--edge-light), var(--shadow-md);
 }
 
@@ -177,6 +177,6 @@
 
 :root[data-theme='dark'] .post-thumb {
   background: var(--surface);
-  border-color: var(--line-strong);
+  border-color: var(--line);
   box-shadow: var(--edge-light);
 }

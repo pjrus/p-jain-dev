@@ -195,7 +195,7 @@ html.m-enter:not(.m-enter-done) .char-reveal-char,
 /* Dark mode: elevated dossier plate with hairline borders and top-edge highlight */
 :root[data-theme='dark'] .dossier-plate {
   background: var(--surface);
-  border-color: var(--line-strong);
+  border-color: var(--line);
   box-shadow: var(--edge-light), var(--shadow-lg);
 }
 

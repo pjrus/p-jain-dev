@@ -161,19 +161,19 @@
 }
 
 :root[data-theme='dark'] .prose img {
-  border-color: var(--line-strong);
+  border-color: var(--line);
   box-shadow: var(--edge-light), var(--shadow-md);
 }
 
 :root[data-theme='dark'] .prose code {
   background: var(--surface-raised);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   color: var(--ink);
 }
 
 :root[data-theme='dark'] .prose pre {
   background: var(--surface);
-  border-color: var(--line-strong);
+  border-color: var(--line);
   box-shadow: var(--edge-light), var(--shadow-sm);
 }
 

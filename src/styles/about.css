@@ -52,6 +52,6 @@
 
 :root[data-theme='dark'] .about-figure {
   background: var(--surface);
-  border-color: var(--line-strong);
+  border-color: var(--line);
   box-shadow: var(--edge-light), var(--shadow-md);
 }

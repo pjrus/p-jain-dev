@@ -251,17 +251,16 @@
   }
 }
 
-/* Dark mode: soft near-black glassmorphism header, tactile icon controls & dialog depth */
+/* Dark mode: translucent black glassmorphism header, tactile icon controls & dialog depth */
 :root[data-theme='dark'] .site-header {
-  background: rgba(11, 11, 11, 0.86);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  border-bottom-color: rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.02), 0 1px 0 rgba(0, 0, 0, 0.4);
+  background: var(--bg-nav);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-nav);
 }
 
 :root[data-theme='dark'] .header-icon-btn {
-  background: var(--surface);
+  background: var(--surface-raised);
   border-color: var(--line-strong);
   box-shadow: var(--edge-light);
 }
@@ -275,7 +274,7 @@
 }
 
 :root[data-theme='dark'] .mobile-menu {
-  background: rgba(11, 11, 11, 0.96);
+  background: rgba(9, 9, 9, 0.96);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 }

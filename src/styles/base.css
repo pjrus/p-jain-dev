@@ -51,10 +51,15 @@ body {
 }
 
 :root[data-theme='dark'] .tag-list li {
-  background: var(--surface);
+  background: var(--surface-raised);
   border-color: var(--line-strong);
   color: var(--body-ink);
   box-shadow: var(--edge-light);
+  transition:
+    background-color var(--m-out) var(--ease),
+    border-color var(--m-out) var(--ease),
+    color var(--m-out) var(--ease),
+    transform var(--m-out) var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) {

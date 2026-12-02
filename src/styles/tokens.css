@@ -89,13 +89,17 @@
   --reveal-y: 16px; /* entrance rise distance */
 }
 
-/* Dark mode: soft-contrast near-black canvas, whisper hairlines & calm cobalt */
+/* Dark mode: deep neutral black canvas, distinct elevated surfaces & calm cobalt */
 :root[data-theme='dark'] {
-  /* 3-tier neutral hierarchy: deep near-black canvas -> subtle elevated cards -> raised/interactive */
-  --bg: #0b0b0b;
-  --surface: #131313;
-  --surface-raised: #1a1a1a;
+  /* 3-tier neutral hierarchy: deep neutral black -> elevated cards -> interactive/nested -> hover */
+  --bg: #090909;
+  --bg-nav: rgba(9, 9, 9, 0.82);
+  --surface: #121212;
+  --bg-surface: var(--surface);
+  --surface-raised: #191919;
+  --bg-elevated: var(--surface-raised);
   --surface-hover: #222222;
+  --bg-hover: var(--surface-hover);
 
   /* Soft off-white typography to eliminate halation while staying crisp (all WCAG AAA) */
   --ink: #f2f2f2;
@@ -111,10 +115,12 @@
   --link: #79a6f6;
   --link-hover: #9cbdf9;
 
-  /* Whisper-quiet neutral hairlines & subtle hover fills (zero blue background tint) */
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.13);
-  --line-hover: rgba(255, 255, 255, 0.26);
+  /* Crisp neutral hairlines & subtle hover fills (zero blue background tint) */
+  --border-nav: #1c1c1c;
+  --line: #1f1f1f;
+  --border: var(--line);
+  --line-strong: #2a2a2a;
+  --line-hover: #383838;
   --tint: rgba(255, 255, 255, 0.06);
   --accent-tint: rgba(255, 255, 255, 0.09);
 

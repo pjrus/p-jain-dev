@@ -57,8 +57,8 @@
 }
 
 :root[data-theme='dark'] .hero-headshot {
-  background: var(--surface-raised);
-  border-color: var(--line-strong);
+  background: var(--surface);
+  border-color: var(--line);
   box-shadow: var(--edge-light), var(--shadow-md);
 }
 
