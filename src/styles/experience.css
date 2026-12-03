@@ -256,16 +256,6 @@ html.m-enter .experience-spine-fill {
   background: rgba(255, 255, 255, 0.12);
 }
 
-:root[data-theme='dark'] .experience-spine-fill {
-  background: var(--link);
-}
-
-:root[data-theme='dark'] .experience-node {
-  border-color: var(--link);
-  background: var(--bg);
-}
-
 :root[data-theme='dark'] .experience-item.is-reached .experience-node {
-  background: var(--link);
   box-shadow: 0 0 0 3px var(--accent-tint);
 }

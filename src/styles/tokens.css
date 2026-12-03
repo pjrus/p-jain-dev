@@ -106,14 +106,14 @@
   --body-ink: #e2e2e2;
   --muted: #c8c8c8;
 
-  /* Screenshot cobalt for fills, with a lighter shade for readable links */
+  /* Cobalt accents and off-white link text */
   --accent: #2658d4;
   --accent-hover: var(--accent);
   --accent-ink: #f8f8f8;
   --action: var(--accent);
   --action-ink: #f8f8f8;
-  --link: #6e8ae1;
-  --link-hover: var(--link);
+  --link: var(--ink);
+  --link-hover: var(--action-ink);
 
   /* Crisp neutral hairlines & subtle hover fills (zero blue background tint) */
   --border-nav: #1c1c1c;

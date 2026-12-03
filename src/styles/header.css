@@ -208,6 +208,10 @@
   color: var(--link);
 }
 
+:root[data-theme='dark'] .mobile-menu-nav a[aria-current='page'] {
+  border-bottom-color: var(--action);
+}
+
 .mobile-menu-foot {
   margin-top: auto;
   display: grid;

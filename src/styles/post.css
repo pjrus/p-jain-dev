@@ -156,7 +156,7 @@
 }
 
 :root[data-theme='dark'] .prose blockquote {
-  border-left: 2px solid var(--link);
+  border-left: 2px solid var(--action);
   color: var(--muted);
 }
 

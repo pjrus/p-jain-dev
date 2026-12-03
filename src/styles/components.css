@@ -162,7 +162,7 @@ html.m-enter:not(.m-enter-done) .char-reveal-char,
   height: 8px;
   margin-right: 8px;
   border-radius: var(--r-pill);
-  background: var(--link);
+  background: var(--action);
   box-shadow: 0 0 0 3px var(--accent-tint);
   vertical-align: 1px;
 }

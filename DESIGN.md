@@ -22,8 +22,8 @@ colors:
   dark-muted: "#c8c8c8"
   dark-accent: "#2658d4"
   dark-accent-hover: "#2658d4"
-  dark-link: "#6e8ae1"
-  dark-link-hover: "#6e8ae1"
+  dark-link: "#f2f2f2"
+  dark-link-hover: "#f8f8f8"
   dark-line: "#1f1f1f"
   dark-line-strong: "#2a2a2a"
   dark-line-hover: "#383838"
@@ -92,7 +92,7 @@ A near-monochrome ink-on-paper base with two working accents, each colour assign
 ### Primary
 - **Signal Blue** (`#315ed6`): the system's one interactive colour — primary buttons, links, the contact panel, the experience-timeline rail and marker, emphasised words inside headings (`em`). If it's clickable or marks "you are here," it's this blue.
 
-**The Two-Blue Rule.** In dark mode, `--action` uses the reference cobalt (`#2658d4`) for button fills, rails and selection. The lighter `--link` (`#6e8ae1`) keeps links legible on charcoal and highlights primary button borders on hover.
+**Dark-mode accents.** The reference cobalt (`#2658d4`) is the only blue accent. It marks buttons, rails, selection and focus indicators. Links use off-white text on charcoal.
 
 ### Secondary
 - **Flare Coral** (`#ed6a4b`) and its text-safe deepening **Flare Coral Strong** (`#d13813`): an alert/status accent, never used for primary actions. Plain coral appears only in graphics-scale contexts (the hero status dot) where its lighter, warmer value doesn't carry a text-contrast obligation; Flare Coral Strong is the version used for small text and focus rings, because it clears 4.5:1 on both the canvas and white surfaces. **The Two-Coral Rule.** Never use plain `--accent` for text or a focus ring — use `--accent-strong` there; plain `--accent` is reserved for shapes large enough to not need the extra contrast margin.
@@ -118,7 +118,7 @@ Dark mode uses a calm, zero-saturation neutral charcoal elevation ladder paired 
 - **Soft Off-White Typography (WCAG AAA, Zero Glare):**
   - `--ink: #f2f2f2` for headings, `--body-ink: #e2e2e2` for reading prose, and `--muted: #c8c8c8` for metadata (`11.7:1`–`17.7:1` contrast) — removes harsh `#ffffff`-on-black halation while keeping everything bright and legible.
 - **Cobalt Accents:**
-  - `--action` and `--accent` use `#2658d4` for fills and focus indicators. `--link` and `--link-hover` use `#6e8ae1` for links and primary button hover borders.
+  - `--action` and `--accent` use `#2658d4` for fills, borders and focus indicators. `--link` and `--link-hover` use `--ink` and `--action-ink` respectively.
   - `--accent-tint: rgba(255, 255, 255, 0.09)` — pure neutral halo with zero blue background tints or ambient glow gradients in dark mode.
 - **Crisp Neutral Hairlines & Subtle Top-Edge Highlights:**
   - Resting card & section divider lines use `1px solid #1f1f1f` (`--line` / `--border`); neutral button, pill, and input borders use `#2a2a2a` (`--line-strong`), strengthening to `#383838` (`--line-hover`) on hover.
