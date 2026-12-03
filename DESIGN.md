@@ -22,8 +22,8 @@ colors:
   dark-muted: "#c8c8c8"
   dark-accent: "#2558d4"
   dark-accent-hover: "#2f66eb"
-  dark-link: "#79a6f6"
-  dark-link-hover: "#9cbdf9"
+  dark-link: "#2558d4"
+  dark-link-hover: "#2f66eb"
   dark-line: "#1f1f1f"
   dark-line-strong: "#2a2a2a"
   dark-line-hover: "#383838"
@@ -117,9 +117,8 @@ Dark mode uses a calm, zero-saturation neutral charcoal elevation ladder paired 
   - **Tier 3 — Interactive & Nested Surfaces (`--surface-raised` / `--bg-elevated: #191919`, `--surface-hover` / `--bg-hover: #222222`):** Neutral secondary buttons, navbar icon controls, tech stack pills, nested dossier headers/portraits, inline code pills, and contact form input fields (`#191919` inside the `#121212` contact card), lifting to `#222222` on hover for neutral buttons and interactive rows.
 - **Soft Off-White Typography (WCAG AAA, Zero Glare):**
   - `--ink: #f2f2f2` for headings, `--body-ink: #e2e2e2` for reading prose, and `--muted: #c8c8c8` for metadata (`11.7:1`–`17.7:1` contrast) — removes harsh `#ffffff`-on-black halation while keeping everything bright and legible.
-- **Calm Blueprint Cobalt Accents:**
-  - `--action` / `--accent: #2558d4` (hover `#2f66eb`) for filled buttons and active borders.
-  - `--link: #79a6f6` (hover `#9cbdf9`) for blue text links, kickers, timeline spine/nodes, focus rings, and syntax keywords (`>= 7.5:1`).
+- **Unified Blueprint Cobalt Accent:**
+  - `--action` / `--accent` / `--link: #2558d4` (hover `--accent-hover` / `--link-hover: #2f66eb`) across filled buttons, active borders, status dots, kickers, timeline spine/nodes, focus rings, and text links.
   - `--accent-tint: rgba(255, 255, 255, 0.09)` — pure neutral halo with zero blue background tints or ambient glow gradients in dark mode.
 - **Crisp Neutral Hairlines & Subtle Top-Edge Highlights:**
   - Resting card & section divider lines use `1px solid #1f1f1f` (`--line` / `--border`); neutral button, pill, and input borders use `#2a2a2a` (`--line-strong`), strengthening to `#383838` (`--line-hover`) on hover.

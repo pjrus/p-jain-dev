@@ -241,7 +241,7 @@
 
   :root[data-theme='dark'] .channel-row:hover {
     background: var(--surface-hover);
-    border-bottom-color: rgba(110, 160, 255, 0.36);
+    border-bottom-color: var(--action);
   }
 }
 

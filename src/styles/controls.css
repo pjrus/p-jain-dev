@@ -139,7 +139,7 @@
 
 :root[data-theme='dark'] .btn--primary {
   background: var(--action);
-  border-color: rgba(147, 197, 253, 0.28);
+  border-color: var(--action);
   color: var(--action-ink);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), var(--shadow-sm);
 }

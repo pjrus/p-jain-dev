@@ -247,7 +247,7 @@ html.m-enter .experience-spine-fill {
 @media (hover: hover) and (pointer: fine) {
   :root[data-theme='dark'] .edu-mini-card:hover {
     background: var(--surface-hover);
-    border-color: rgba(110, 160, 255, 0.55);
+    border-color: var(--action);
     box-shadow: var(--edge-light-strong), var(--shadow-md);
   }
 }
