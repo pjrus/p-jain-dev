@@ -252,6 +252,5 @@
 
 :root[data-theme='dark'] .form-field input:focus-visible,
 :root[data-theme='dark'] .form-field textarea:focus-visible {
-  border-color: var(--link);
-  outline-color: var(--link);
+  border-color: var(--action);
 }

@@ -352,7 +352,7 @@
   }
 
   .phone-canvas-host:focus-visible {
-    outline: 2px solid var(--link, #1d4ed8);
+    outline: 2px solid var(--action);
     outline-offset: 4px;
   }
 

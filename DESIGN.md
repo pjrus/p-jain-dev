@@ -118,7 +118,7 @@ Dark mode uses a calm, zero-saturation neutral charcoal elevation ladder paired 
 - **Soft Off-White Typography (WCAG AAA, Zero Glare):**
   - `--ink: #f2f2f2` for headings, `--body-ink: #e2e2e2` for reading prose, and `--muted: #c8c8c8` for metadata (`11.7:1`–`17.7:1` contrast) — removes harsh `#ffffff`-on-black halation while keeping everything bright and legible.
 - **Cobalt Accents:**
-  - `--action` and `--accent` use `#2658d4` for fills. `--link` and `--link-hover` use `#6e8ae1` for links, focus rings and primary button hover borders.
+  - `--action` and `--accent` use `#2658d4` for fills and focus indicators. `--link` and `--link-hover` use `#6e8ae1` for links and primary button hover borders.
   - `--accent-tint: rgba(255, 255, 255, 0.09)` — pure neutral halo with zero blue background tints or ambient glow gradients in dark mode.
 - **Crisp Neutral Hairlines & Subtle Top-Edge Highlights:**
   - Resting card & section divider lines use `1px solid #1f1f1f` (`--line` / `--border`); neutral button, pill, and input borders use `#2a2a2a` (`--line-strong`), strengthening to `#383838` (`--line-hover`) on hover.
