@@ -23,30 +23,6 @@ html.m-enter:not(.m-enter-done) [data-reveal-stagger] > *,
     transform var(--m-enter) var(--ease-enter) var(--reveal-delay, 0ms);
 }
 
-/* Contact rows keep their hover colour; the stagger delay applies to the entrance only */
-.reveal-ready [data-reveal-stagger] > .channel-row.is-visible {
-  transition:
-    opacity var(--m-enter) var(--ease-enter) var(--reveal-delay, 0ms),
-    transform var(--m-enter) var(--ease-enter) var(--reveal-delay, 0ms),
-    color var(--m-out) var(--ease);
-}
-
-:root[data-theme='dark'].reveal-ready [data-reveal-stagger] > .channel-row.is-visible {
-  transition:
-    opacity var(--m-enter) var(--ease-enter) var(--reveal-delay, 0ms),
-    transform var(--m-enter) var(--ease-enter) var(--reveal-delay, 0ms),
-    background-color var(--m-out) var(--ease),
-    border-color var(--m-out) var(--ease),
-    color var(--m-out) var(--ease);
-}
-
-/* Subtle secondary arrival for the right-hand contact form on desktop */
-@media (min-width: 860px) {
-  .contact-form[data-reveal] {
-    --reveal-delay: 80ms;
-  }
-}
-
 /* Reduced motion: every state change is instant and nothing waits on a transition */
 @media (prefers-reduced-motion: reduce) {
   *,

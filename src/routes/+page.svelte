@@ -380,52 +380,59 @@
   </div>
 </section>
 
-<!-- ACT 6: Grounded Contact & Closing Plate -->
 <section class="contact section" id="contact" aria-labelledby="contact-title">
-  <div class="wrap contact-grid">
-    <div class="contact-aside" data-reveal>
-      <h2 id="contact-title">Contact and portfolio links</h2>
-      <p class="contact-lede">
-        Open to graduate and junior full-stack engineering roles in Melbourne, as well as collaborations on accessible and impactful software products.
-      </p>
+  <div class="wrap">
+    <h2 id="contact-title">Contact and portfolio links</h2>
+    <p class="contact-lede">
+      Open to graduate and junior full-stack engineering roles in Melbourne, as well as collaborations on accessible and impactful software products.
+    </p>
 
-      <nav class="contact-channels" aria-label="Direct contact channels" data-reveal data-reveal-stagger="70">
-        <a class="channel-row" href="mailto:paarangatj@gmail.com">
-          <span class="channel-label">Email</span>
-          <span class="channel-value">paarangatj@gmail.com <ArrowIcon /></span>
-        </a>
-        <a
-          class="channel-row"
-          href="https://www.linkedin.com/in/paarangat-jain-6aa1321ba/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <span class="channel-label">
-            <IconLinkedin size={16} /> LinkedIn
-          </span>
-          <span class="channel-value">paarangat-jain <ArrowIcon /></span>
-        </a>
-        <a class="channel-row" href="https://github.com/pjrus" target="_blank" rel="noreferrer">
-          <span class="channel-label">
-            <IconGithub size={16} /> GitHub
-          </span>
-          <span class="channel-value">github.com/pjrus <ArrowIcon /></span>
-        </a>
-        <a
-          class="channel-row"
-          href={`${base}/Paarangat-Jain-Resume.pdf`}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <span class="channel-label">Résumé</span>
-          <span class="channel-value">Download PDF <ArrowIcon /></span>
-        </a>
-      </nav>
-    </div>
+    <nav class="contact-channels" aria-label="Direct contact channels">
+      <a class="channel-row" href="mailto:paarangatj@gmail.com">
+        <span class="channel-label">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <rect x="1.5" y="3" width="13" height="10" rx="1" />
+            <path d="m1.5 4 6.5 5 6.5-5" />
+          </svg>
+          Email
+        </span>
+        <span class="channel-value"><span>paarangatj@gmail.com</span> <ArrowIcon /></span>
+      </a>
+      <a
+        class="channel-row"
+        href="https://www.linkedin.com/in/paarangat-jain-6aa1321ba/"
+        target="_blank"
+        rel="noreferrer"
+      >
+        <span class="channel-label">
+          <IconLinkedin size={16} /> LinkedIn
+        </span>
+        <span class="channel-value"><span>paarangat-jain</span> <ArrowIcon /></span>
+      </a>
+      <a class="channel-row" href="https://github.com/pjrus" target="_blank" rel="noreferrer">
+        <span class="channel-label">
+          <IconGithub size={16} /> GitHub
+        </span>
+        <span class="channel-value"><span>github.com/pjrus</span> <ArrowIcon /></span>
+      </a>
+      <a
+        class="channel-row"
+        href={`${base}/Paarangat-Jain-Resume.pdf`}
+        target="_blank"
+        rel="noreferrer"
+      >
+        <span class="channel-label">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <path d="M3.5 1.5H9l3.5 3.5v9.5h-9zM9 1.5V5h3.5M5.5 8h5m-5 3h5" />
+          </svg>
+          Résumé
+        </span>
+        <span class="channel-value"><span>Download PDF</span> <ArrowIcon /></span>
+      </a>
+    </nav>
 
     <form
       class="contact-form"
-      data-reveal
       action="mailto:paarangatj@gmail.com"
       method="post"
       enctype="text/plain"
@@ -486,7 +493,7 @@
           Send message <ArrowIcon />
         </button>
         <p class="form-note">Opens your email app with the message filled in.</p>
-        <p class="form-status" role="status" aria-live="polite">{formStatus}</p>
+        <p class="form-status" class:sr-only={!formStatus} role="status" aria-live="polite">{formStatus}</p>
       </div>
     </form>
   </div>
