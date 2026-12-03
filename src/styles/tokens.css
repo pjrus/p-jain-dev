@@ -106,8 +106,9 @@
   --body-ink: #e2e2e2;
   --muted: #c8c8c8;
 
-  /* Cobalt accents and off-white link text */
+  /* Cobalt controls, lighter project and timeline accents, off-white links */
   --accent: #2658d4;
+  --accent-light: #6e8ae1;
   --accent-hover: var(--accent);
   --accent-ink: #f8f8f8;
   --action: var(--accent);

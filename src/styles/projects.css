@@ -97,7 +97,7 @@
 }
 
 .project-text .meta-label {
-  color: var(--link);
+  color: var(--accent-light, var(--link));
 }
 
 .project-index {

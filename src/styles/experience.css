@@ -112,7 +112,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  background: var(--action);
+  background: var(--accent-light, var(--action));
   transform-origin: 50% 0%;
   /* --sc-p is written by the JS fallback; full when JS or motion is off */
   transform: scaleY(var(--sc-p, 1));
@@ -175,14 +175,14 @@ html.m-enter .experience-spine-fill {
   width: 10px;
   height: 10px;
   border-radius: 0;
-  border: 2px solid var(--action);
+  border: 2px solid var(--accent-light, var(--action));
   background: var(--bg);
   transition: background-color var(--m-in) var(--ease);
 }
 
 /* Milestone reached: the spine head has passed this node */
 .experience-item.is-reached .experience-node {
-  background: var(--action);
+  background: var(--accent-light, var(--action));
 }
 
 .experience-item-top {

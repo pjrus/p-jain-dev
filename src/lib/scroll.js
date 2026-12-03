@@ -3,11 +3,11 @@ import Lenis from 'lenis';
 /** @typedef {() => void} ScrollSubscriber */
 
 /**
- * Tuned for a noticeably slower, deliberate, silky-smooth glide on desktop wheel/trackpad
- * while leaving mobile touch momentum, native scrollbar dragging, and keyboard scrolling intact.
+ * Desktop wheel and trackpad scrolling settles quickly after input.
+ * Touch, scrollbar dragging, and keyboard scrolling use native behavior.
  */
 export const SMOOTH_SCROLL_OPTIONS = {
-  lerp: 0.13,
+  lerp: 0.22,
   wheelMultiplier: 0.68,
   smoothWheel: true,
   syncTouch: false,
