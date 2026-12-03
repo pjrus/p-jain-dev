@@ -20,10 +20,10 @@ colors:
   dark-ink: "#f2f2f2"
   dark-body-ink: "#e2e2e2"
   dark-muted: "#c8c8c8"
-  dark-accent: "#2558d4"
-  dark-accent-hover: "#2f66eb"
-  dark-link: "#2558d4"
-  dark-link-hover: "#2f66eb"
+  dark-accent: "#2658d4"
+  dark-accent-hover: "#2658d4"
+  dark-link: "#6e8ae1"
+  dark-link-hover: "#6e8ae1"
   dark-line: "#1f1f1f"
   dark-line-strong: "#2a2a2a"
   dark-line-hover: "#383838"
@@ -92,7 +92,7 @@ A near-monochrome ink-on-paper base with two working accents, each colour assign
 ### Primary
 - **Signal Blue** (`#315ed6`): the system's one interactive colour — primary buttons, links, the contact panel, the experience-timeline rail and marker, emphasised words inside headings (`em`). If it's clickable or marks "you are here," it's this blue.
 
-**The Two-Blue Rule.** Signal blue has two roles: `--primary` for fills and graphics (button backgrounds, markers, rails, the portrait ring, selection) and `--primary-strong` for blue text (links, hover labels, stack titles, organisations, code keywords). In light mode both are `#315ed6`. In dark mode they split, because lightening the cobalt enough to read as text on black drains it into periwinkle: the fill is the brand hue lifted to a bright cobalt `#3667ed` so it holds its own on black (white labels 4.9:1, thin rails and markers near 4:1 against the canvas) while thin rails and markers keep 3:1 against the canvas, and the text blue is `#5397fc`, lifted only as far as AA needs and turned slightly toward azure to keep its chroma (6.1:1 on cards). Never set blue text with `--primary`.
+**The Two-Blue Rule.** In dark mode, `--action` uses the reference cobalt (`#2658d4`) for button fills, rails and selection. The lighter `--link` (`#6e8ae1`) keeps links legible on charcoal and highlights primary button borders on hover.
 
 ### Secondary
 - **Flare Coral** (`#ed6a4b`) and its text-safe deepening **Flare Coral Strong** (`#d13813`): an alert/status accent, never used for primary actions. Plain coral appears only in graphics-scale contexts (the hero status dot) where its lighter, warmer value doesn't carry a text-contrast obligation; Flare Coral Strong is the version used for small text and focus rings, because it clears 4.5:1 on both the canvas and white surfaces. **The Two-Coral Rule.** Never use plain `--accent` for text or a focus ring — use `--accent-strong` there; plain `--accent` is reserved for shapes large enough to not need the extra contrast margin.
@@ -117,8 +117,8 @@ Dark mode uses a calm, zero-saturation neutral charcoal elevation ladder paired 
   - **Tier 3 — Interactive & Nested Surfaces (`--surface-raised` / `--bg-elevated: #191919`, `--surface-hover` / `--bg-hover: #222222`):** Neutral secondary buttons, navbar icon controls, tech stack pills, nested dossier headers/portraits, inline code pills, and contact form input fields (`#191919` inside the `#121212` contact card), lifting to `#222222` on hover for neutral buttons and interactive rows.
 - **Soft Off-White Typography (WCAG AAA, Zero Glare):**
   - `--ink: #f2f2f2` for headings, `--body-ink: #e2e2e2` for reading prose, and `--muted: #c8c8c8` for metadata (`11.7:1`–`17.7:1` contrast) — removes harsh `#ffffff`-on-black halation while keeping everything bright and legible.
-- **Unified Blueprint Cobalt Accent:**
-  - `--action` / `--accent` / `--link: #2558d4` (hover `--accent-hover` / `--link-hover: #2f66eb`) across filled buttons, active borders, status dots, kickers, timeline spine/nodes, focus rings, and text links.
+- **Cobalt Accents:**
+  - `--action` and `--accent` use `#2658d4` for fills. `--link` and `--link-hover` use `#6e8ae1` for links, focus rings and primary button hover borders.
   - `--accent-tint: rgba(255, 255, 255, 0.09)` — pure neutral halo with zero blue background tints or ambient glow gradients in dark mode.
 - **Crisp Neutral Hairlines & Subtle Top-Edge Highlights:**
   - Resting card & section divider lines use `1px solid #1f1f1f` (`--line` / `--border`); neutral button, pill, and input borders use `#2a2a2a` (`--line-strong`), strengthening to `#383838` (`--line-hover`) on hover.

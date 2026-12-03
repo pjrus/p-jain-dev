@@ -106,14 +106,14 @@
   --body-ink: #e2e2e2;
   --muted: #c8c8c8;
 
-  /* Unified blueprint cobalt across fills, rails, dots, and links */
-  --accent: #2558d4;
-  --accent-hover: #2f66eb;
+  /* Screenshot cobalt for fills, with a lighter shade for readable links */
+  --accent: #2658d4;
+  --accent-hover: var(--accent);
   --accent-ink: #f8f8f8;
-  --action: #2558d4;
+  --action: var(--accent);
   --action-ink: #f8f8f8;
-  --link: #2558d4;
-  --link-hover: #2f66eb;
+  --link: #6e8ae1;
+  --link-hover: var(--link);
 
   /* Crisp neutral hairlines & subtle hover fills (zero blue background tint) */
   --border-nav: #1c1c1c;

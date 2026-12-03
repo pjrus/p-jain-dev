@@ -99,7 +99,7 @@ export const education = [
     institution: 'Monash University',
     location: 'Clayton, Victoria',
     award: 'Bachelor of Computer Science',
-    detail: 'Mathematics minor · WAM 73.8 · GPA 3.000',
+    detail: 'Mathematics minor · WAM 74.703 · GPA 3.045',
   },
   {
     period: 'Jan 2019 – Dec 2023',
