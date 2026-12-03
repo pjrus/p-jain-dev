@@ -108,7 +108,7 @@
 
   /* Cobalt controls, lighter project and timeline accents, off-white links */
   --accent: #2658d4;
-  --accent-light: #6e8ae1;
+  --accent-light: #528cff;
   --accent-hover: var(--accent);
   --accent-ink: #f8f8f8;
   --action: var(--accent);

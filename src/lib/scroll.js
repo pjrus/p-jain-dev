@@ -7,7 +7,7 @@ import Lenis from 'lenis';
  * Touch, scrollbar dragging, and keyboard scrolling use native behavior.
  */
 export const SMOOTH_SCROLL_OPTIONS = {
-  lerp: 0.22,
+  lerp: 0.25,
   wheelMultiplier: 0.68,
   smoothWheel: true,
   syncTouch: false,
