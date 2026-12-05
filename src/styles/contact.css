@@ -3,16 +3,8 @@
   background: var(--bg);
 }
 
-.contact-header {
-  display: grid;
-  gap: 14px;
-}
-
-.contact-lede {
-  max-width: var(--measure);
-  color: var(--muted);
-  font-size: var(--t-lead);
-  line-height: 1.55;
+.contact.section {
+  padding-block: clamp(48px, 5vw, 68px) clamp(44px, 4.5vw, 60px);
 }
 
 .contact-grid {
@@ -20,7 +12,19 @@
   grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
   gap: clamp(32px, 4vw, 56px);
   align-items: start;
-  margin-top: var(--s-6);
+  margin-top: var(--s-5);
+}
+
+.contact-info {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.contact-lede {
+  max-width: 40ch;
+  color: var(--muted);
+  font-size: var(--t-body);
+  line-height: 1.6;
 }
 
 .contact-channels {
@@ -33,7 +37,7 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--s-2);
-  min-height: 54px;
+  min-height: 48px;
   padding-block: var(--s-2);
   border-bottom: 1px solid var(--line);
   color: var(--ink);
@@ -130,7 +134,7 @@
 }
 
 .form-field textarea {
-  min-height: 136px;
+  min-height: 104px;
   resize: vertical;
 }
 
@@ -173,7 +177,6 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--s-4);
-  margin-top: var(--s-1);
 }
 
 .contact-submit {

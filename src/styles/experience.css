@@ -11,7 +11,7 @@
 }
 
 .experience.section {
-  padding-block: clamp(88px, 10vw, 144px);
+  padding-block: clamp(72px, 8vw, 112px) clamp(56px, 6vw, 80px);
 }
 
 .experience-grid {

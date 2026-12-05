@@ -6,10 +6,11 @@
 .hero {
   position: relative;
   /* Sized to content */
+  --hero-pad: clamp(49px, 5.2vw, 76px);
   display: flex;
   align-items: center;
-  padding-top: calc(var(--nav-h) + clamp(32px, 3.5vw, 48px));
-  padding-bottom: clamp(48px, 5vw, 72px);
+  padding-top: calc(var(--nav-h) + var(--hero-pad));
+  padding-bottom: var(--hero-pad);
   overflow: clip;
   background: var(--bg);
 }
@@ -199,7 +200,7 @@ html.m-enter-done .hero-stage {
 /* Separate tablet & mobile art direction */
 @media (max-width: 960px) {
   .hero {
-    padding-top: calc(var(--nav-h) + 40px);
+    --hero-pad: 40px;
   }
 
   .hero-inner {
@@ -219,7 +220,7 @@ html.m-enter-done .hero-stage {
 
 @media (max-width: 640px) {
   .hero {
-    padding-top: calc(var(--nav-h) + 32px);
+    --hero-pad: 32px;
   }
 
   .hero-inner {

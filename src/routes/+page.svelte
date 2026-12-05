@@ -382,61 +382,62 @@
 
 <section class="contact section" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
-    <div class="contact-header">
-      <h2 id="contact-title">Contact</h2>
-      <p class="contact-lede">
-        Open to graduate and junior full-stack engineering roles in Melbourne, as well as collaborations on accessible and impactful software products.
-      </p>
-    </div>
+    <h2 id="contact-title">Contact</h2>
 
     <div class="contact-grid">
-      <nav class="contact-channels" aria-label="Direct contact channels">
-        <a class="channel-link" href="mailto:paarangatj@gmail.com">
-          <span class="channel-label">
-            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-              <rect x="1.5" y="3" width="13" height="10" rx="1" />
-              <path d="m1.5 4 6.5 5 6.5-5" />
-            </svg>
-            Email
-          </span>
-          <span class="channel-value">paarangatj@<wbr />gmail.com</span>
-          <ArrowIcon />
-        </a>
-        <a
-          class="channel-link"
-          href="https://www.linkedin.com/in/paarangat-jain-6aa1321ba/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <span class="channel-label">
-            <IconLinkedin size={16} /> LinkedIn
-          </span>
-          <span class="channel-value">paarangat-jain</span>
-          <ArrowIcon />
-        </a>
-        <a class="channel-link" href="https://github.com/pjrus" target="_blank" rel="noreferrer">
-          <span class="channel-label">
-            <IconGithub size={16} /> GitHub
-          </span>
-          <span class="channel-value">github.com/pjrus</span>
-          <ArrowIcon />
-        </a>
-        <a
-          class="channel-link"
-          href={`${base}/Paarangat-Jain-Resume.pdf`}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <span class="channel-label">
-            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-              <path d="M3.5 1.5H9l3.5 3.5v9.5h-9zM9 1.5V5h3.5M5.5 8h5m-5 3h5" />
-            </svg>
-            Résumé
-          </span>
-          <span class="channel-value">Download PDF</span>
-          <ArrowIcon />
-        </a>
-      </nav>
+      <div class="contact-info">
+        <p class="contact-lede">
+          Open to graduate and junior full-stack engineering roles in Melbourne, as well as collaborations on accessible and impactful software products.
+        </p>
+
+        <nav class="contact-channels" aria-label="Direct contact channels">
+          <a class="channel-link" href="mailto:paarangatj@gmail.com">
+            <span class="channel-label">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                <rect x="1.5" y="3" width="13" height="10" rx="1" />
+                <path d="m1.5 4 6.5 5 6.5-5" />
+              </svg>
+              Email
+            </span>
+            <span class="channel-value">paarangatj@<wbr />gmail.com</span>
+            <ArrowIcon />
+          </a>
+          <a
+            class="channel-link"
+            href="https://www.linkedin.com/in/paarangat-jain-6aa1321ba/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span class="channel-label">
+              <IconLinkedin size={16} /> LinkedIn
+            </span>
+            <span class="channel-value">paarangat-jain</span>
+            <ArrowIcon />
+          </a>
+          <a class="channel-link" href="https://github.com/pjrus" target="_blank" rel="noreferrer">
+            <span class="channel-label">
+              <IconGithub size={16} /> GitHub
+            </span>
+            <span class="channel-value">github.com/pjrus</span>
+            <ArrowIcon />
+          </a>
+          <a
+            class="channel-link"
+            href={`${base}/Paarangat-Jain-Resume.pdf`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span class="channel-label">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                <path d="M3.5 1.5H9l3.5 3.5v9.5h-9zM9 1.5V5h3.5M5.5 8h5m-5 3h5" />
+              </svg>
+              Résumé
+            </span>
+            <span class="channel-value">Download PDF</span>
+            <ArrowIcon />
+          </a>
+        </nav>
+      </div>
 
       <form
         class="contact-form"
@@ -485,7 +486,7 @@
           <textarea
             id="contact-message"
             name="message"
-            rows="4"
+            rows="3"
             aria-invalid={messageError ? 'true' : undefined}
             aria-describedby={messageError ? 'contact-message-err' : undefined}
             required
