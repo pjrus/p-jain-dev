@@ -3,110 +3,27 @@
   background: var(--bg);
 }
 
+.contact-inner {
+  margin-inline: auto;
+}
+
+.contact-header {
+  text-align: center;
+}
+
 .contact-lede {
   max-width: var(--measure);
-  margin-top: 14px;
+  margin: 14px auto 0;
   color: var(--muted);
   font-size: var(--t-lead);
-  line-height: 1.5;
-}
-
-.contact-channels {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
-  margin-top: var(--s-6);
-  border-top: 1px solid var(--line);
-}
-
-.channel-link {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--s-2);
-  min-height: 48px;
-  padding-block: var(--s-2);
-  border-bottom: 1px solid var(--line);
-  color: var(--ink);
-  font-size: var(--t-body);
-  transition:
-    background-color var(--m-out) var(--ease),
-    color var(--m-out) var(--ease);
-}
-
-.channel-link:nth-child(odd) {
-  padding-inline-end: clamp(var(--s-2), 1.5vw, var(--s-4));
-  border-inline-end: 1px solid var(--line);
-}
-
-.channel-link:nth-child(even) {
-  padding-inline-start: clamp(var(--s-2), 1.5vw, var(--s-4));
-}
-
-.channel-label {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-2);
-  font-weight: 500;
-}
-
-.channel-label svg {
-  flex: none;
-}
-
-.channel-value,
-.channel-link > svg {
-  color: var(--muted);
-}
-
-.channel-value {
-  font-family: var(--font-mono);
-  font-size: var(--t-label);
-  text-align: right;
-  overflow-wrap: anywhere;
-  transition: color var(--m-out) var(--ease);
-}
-
-.channel-link:is(:hover, :focus-visible) {
-  background: var(--tint);
-  color: var(--link-hover);
-}
-
-.channel-link:focus-visible {
-  z-index: 1;
-}
-
-.channel-link:is(:hover, :focus-visible) > :is(.channel-value, svg) {
-  color: inherit;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .channel-link > svg {
-    transition: transform var(--m-out) var(--ease);
-  }
-
-  .channel-link:is(:hover, :focus-visible) > svg {
-    transform: translateX(3px);
-  }
-}
-
-@media (max-width: 640px) {
-  .channel-link {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-content: start;
-    row-gap: var(--s-1);
-  }
-
-  .channel-value {
-    grid-area: 2 / 1 / auto / -1;
-    text-align: start;
-  }
+  line-height: 1.55;
 }
 
 .contact-form {
   display: grid;
   gap: var(--s-4);
-  margin-top: var(--s-6);
+  width: 90%;
+  margin: var(--s-6) auto 0;
 }
 
 .form-row {
@@ -119,6 +36,7 @@
   display: grid;
   gap: 6px;
   align-content: start;
+  text-align: left;
 }
 
 .form-field label {
@@ -144,7 +62,7 @@
 }
 
 .form-field textarea {
-  min-height: 104px;
+  min-height: 128px;
   resize: vertical;
 }
 
@@ -185,23 +103,36 @@
 .form-actions {
   display: grid;
   gap: var(--s-2);
-  justify-items: start;
+  margin-top: var(--s-1);
+}
+
+.contact-submit {
+  width: 100%;
+  min-height: 48px;
 }
 
 .form-note {
   color: var(--muted);
   font-size: var(--t-label);
+  text-align: center;
 }
 
 .form-status {
   color: var(--ink);
   font-size: var(--t-small);
   font-weight: 500;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .contact-form {
+    width: 100%;
+  }
 }
 
 @media (max-width: 640px) {
-  .contact-submit {
-    width: 100%;
+  .form-row {
+    grid-template-columns: 1fr;
   }
 }
 

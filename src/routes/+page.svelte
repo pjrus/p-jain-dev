@@ -4,8 +4,6 @@
   import ArrowIcon from '$lib/components/ArrowIcon.svelte';
   import CharRevealText from '$lib/components/CharRevealText.svelte';
   import FieldProfile from '$lib/components/FieldProfile.svelte';
-  import IconGithub from '$lib/components/IconGithub.svelte';
-  import IconLinkedin from '$lib/components/IconLinkedin.svelte';
   import ProjectCard from '$lib/components/ProjectCard.svelte';
   import SeoHead from '$lib/components/SeoHead.svelte';
   import { buildContactMailto, validateContact } from '$lib/contact.js';
@@ -382,123 +380,79 @@
 
 <section class="contact section" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
-    <h2 id="contact-title">Contact and portfolio links</h2>
-    <p class="contact-lede">
-      Open to graduate and junior full-stack engineering roles in Melbourne, as well as collaborations on accessible and impactful software products.
-    </p>
+    <div class="contact-inner">
+      <div class="contact-header">
+        <h2 id="contact-title">Contact</h2>
+        <p class="contact-lede">
+          Open to graduate and junior full-stack engineering roles in Melbourne, as well as collaborations on accessible and impactful software products.
+        </p>
+      </div>
 
-    <form
-      class="contact-form"
-      action="mailto:paarangatj@gmail.com"
-      method="post"
-      enctype="text/plain"
-      novalidate
-      onsubmit={sendContactMessage}
-    >
-      <div class="form-row">
-        <div class="form-field">
-          <label for="contact-name">Name</label>
-          <input
-            id="contact-name"
-            name="name"
-            type="text"
-            autocomplete="name"
-            aria-invalid={nameError ? 'true' : undefined}
-            aria-describedby={nameError ? 'contact-name-err' : undefined}
-            required
-          />
-          {#if nameError}
-            <p id="contact-name-err" class="field-error">{nameError}</p>
-          {/if}
+      <form
+        class="contact-form"
+        action="mailto:paarangatj@gmail.com"
+        method="post"
+        enctype="text/plain"
+        novalidate
+        onsubmit={sendContactMessage}
+      >
+        <div class="form-row">
+          <div class="form-field">
+            <label for="contact-name">Name</label>
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              aria-invalid={nameError ? 'true' : undefined}
+              aria-describedby={nameError ? 'contact-name-err' : undefined}
+              required
+            />
+            {#if nameError}
+              <p id="contact-name-err" class="field-error">{nameError}</p>
+            {/if}
+          </div>
+
+          <div class="form-field">
+            <label for="contact-email">Email</label>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              aria-invalid={emailError ? 'true' : undefined}
+              aria-describedby={emailError ? 'contact-email-err' : undefined}
+              required
+            />
+            {#if emailError}
+              <p id="contact-email-err" class="field-error">{emailError}</p>
+            {/if}
+          </div>
         </div>
 
         <div class="form-field">
-          <label for="contact-email">Email</label>
-          <input
-            id="contact-email"
-            name="email"
-            type="email"
-            autocomplete="email"
-            aria-invalid={emailError ? 'true' : undefined}
-            aria-describedby={emailError ? 'contact-email-err' : undefined}
+          <label for="contact-message">Message</label>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows="4"
+            aria-invalid={messageError ? 'true' : undefined}
+            aria-describedby={messageError ? 'contact-message-err' : undefined}
             required
-          />
-          {#if emailError}
-            <p id="contact-email-err" class="field-error">{emailError}</p>
+          ></textarea>
+          {#if messageError}
+            <p id="contact-message-err" class="field-error">{messageError}</p>
           {/if}
         </div>
-      </div>
 
-      <div class="form-field">
-        <label for="contact-message">Message</label>
-        <textarea
-          id="contact-message"
-          name="message"
-          rows="3"
-          aria-invalid={messageError ? 'true' : undefined}
-          aria-describedby={messageError ? 'contact-message-err' : undefined}
-          required
-        ></textarea>
-        {#if messageError}
-          <p id="contact-message-err" class="field-error">{messageError}</p>
-        {/if}
-      </div>
-
-      <div class="form-actions">
-        <button class="btn btn--primary contact-submit" type="submit">
-          Send message <ArrowIcon />
-        </button>
-        <p class="form-note">Opens your email app with the message filled in.</p>
-        <p class="form-status" class:sr-only={!formStatus} role="status" aria-live="polite">{formStatus}</p>
-      </div>
-    </form>
-
-    <nav class="contact-channels" aria-label="Direct contact channels">
-      <a class="channel-link" href="mailto:paarangatj@gmail.com">
-        <span class="channel-label">
-          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-            <rect x="1.5" y="3" width="13" height="10" rx="1" />
-            <path d="m1.5 4 6.5 5 6.5-5" />
-          </svg>
-          Email
-        </span>
-        <span class="channel-value">paarangatj@<wbr />gmail.com</span>
-        <ArrowIcon />
-      </a>
-      <a
-        class="channel-link"
-        href="https://www.linkedin.com/in/paarangat-jain-6aa1321ba/"
-        target="_blank"
-        rel="noreferrer"
-      >
-        <span class="channel-label">
-          <IconLinkedin size={16} /> LinkedIn
-        </span>
-        <span class="channel-value">paarangat-jain</span>
-        <ArrowIcon />
-      </a>
-      <a class="channel-link" href="https://github.com/pjrus" target="_blank" rel="noreferrer">
-        <span class="channel-label">
-          <IconGithub size={16} /> GitHub
-        </span>
-        <span class="channel-value">github.com/pjrus</span>
-        <ArrowIcon />
-      </a>
-      <a
-        class="channel-link"
-        href={`${base}/Paarangat-Jain-Resume.pdf`}
-        target="_blank"
-        rel="noreferrer"
-      >
-        <span class="channel-label">
-          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-            <path d="M3.5 1.5H9l3.5 3.5v9.5h-9zM9 1.5V5h3.5M5.5 8h5m-5 3h5" />
-          </svg>
-          Résumé
-        </span>
-        <span class="channel-value">Download PDF</span>
-        <ArrowIcon />
-      </a>
-    </nav>
+        <div class="form-actions">
+          <button class="btn btn--primary contact-submit" type="submit">
+            Send message <ArrowIcon />
+          </button>
+          <p class="form-note">Opens your email app with the message filled in.</p>
+          <p class="form-status" class:sr-only={!formStatus} role="status" aria-live="polite">{formStatus}</p>
+        </div>
+      </form>
+    </div>
   </div>
 </section>
