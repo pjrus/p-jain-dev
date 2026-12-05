@@ -2,7 +2,6 @@
   import { onMount } from 'svelte';
   import { afterNavigate } from '$app/navigation';
   import { base } from '$app/paths';
-  import { page } from '$app/state';
   import IconGithub from './IconGithub.svelte';
   import IconLinkedin from './IconLinkedin.svelte';
   import ThemeIcon from './ThemeIcon.svelte';
@@ -57,12 +56,6 @@
     menuEl?.close();
     startSmoothScroll();
   }
-
-  const pathname = $derived(page.url.pathname.replace(/\/+$/, '') || '/');
-  const isBlog = $derived(
-    pathname === `${base}/blog` || pathname.startsWith(`${base}/blog/`),
-  );
-  const isAbout = $derived(pathname === `${base}/about`);
 </script>
 
 <header class="site-header">
@@ -80,8 +73,9 @@
     </a>
 
     <nav class="primary-nav" aria-label="Main navigation">
-      <a href={`${base}/about`} aria-current={isAbout ? 'page' : undefined}>About</a>
-      <a href={`${base}/blog`} aria-current={isBlog ? 'page' : undefined}>Blog</a>
+      <a href={`${base}/#projects`}>Projects</a>
+      <a href={`${base}/#experience`}>Experience</a>
+      <a href={`${base}/#contact`}>Contact</a>
     </nav>
 
     <div class="header-actions">
@@ -168,8 +162,9 @@
     </div>
 
     <nav class="mobile-menu-nav" aria-label="Mobile navigation">
-      <a href={`${base}/about`} aria-current={isAbout ? 'page' : undefined} onclick={closeMenu}>About</a>
-      <a href={`${base}/blog`} aria-current={isBlog ? 'page' : undefined} onclick={closeMenu}>Blog</a>
+      <a href={`${base}/#projects`} onclick={closeMenu}>Projects</a>
+      <a href={`${base}/#experience`} onclick={closeMenu}>Experience</a>
+      <a href={`${base}/#contact`} onclick={closeMenu}>Contact</a>
     </nav>
 
     <div class="mobile-menu-foot">

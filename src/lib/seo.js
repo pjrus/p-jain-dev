@@ -6,7 +6,7 @@ export const siteUrl = `https://www.p-jain.dev${base}`;
 export const siteName = 'Paarangat Jain';
 
 /**
- * Builds a canonical URL for a root-relative route or public asset, e.g. `/blog`.
+ * Builds a canonical URL for a root-relative route or public asset, e.g. `/about`.
  * @param {string} path
  */
 export function canonicalUrl(path = '/') {

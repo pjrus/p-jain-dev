@@ -1,13 +1,11 @@
-import { posts } from '$lib/posts.js';
 import { canonicalUrl } from '$lib/seo.js';
 
 export const prerender = true;
 
-const staticRoutes = ['/', '/about', '/blog'];
+const staticRoutes = ['/', '/about'];
 
 export function GET() {
-  const routes = [...staticRoutes, ...posts.map((post) => `/blog/${post.slug}`)];
-  const urls = routes
+  const urls = staticRoutes
     .map((route) => `  <url><loc>${canonicalUrl(route).replaceAll('&', '&amp;')}</loc></url>`)
     .join('\n');
 

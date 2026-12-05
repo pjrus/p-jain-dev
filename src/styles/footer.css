@@ -6,7 +6,7 @@
   border-top: 1px solid var(--line);
   background: var(--bg);
   color: var(--ink);
-  padding-block: 24px;
+  padding-block: 16px;
 }
 
 .footer-grid {
@@ -14,18 +14,27 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 24px 32px;
+  gap: 8px 24px;
 }
 
 .footer-identity {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+}
+
+.footer-name {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--t-small);
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 .footer-meta {
   color: var(--muted);
-  font-size: var(--t-small);
+  font-size: var(--t-label);
 }
 
 .footer-nav {

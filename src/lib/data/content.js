@@ -85,10 +85,10 @@ export const projects = [
     title: 'Portfolio website',
     kind: 'SvelteKit static site',
     description:
-      'The site you\'re on: a fully prerendered SvelteKit portfolio, deployed to GitHub Pages through GitHub Actions with no server at runtime. Projects, experience and a Markdown blog compiled with mdsvex share one design system, with light and dark themes and scroll-driven reveals and parallax that all respect reduced-motion settings and keyboard navigation.',
+      'The site you\'re on: a fully prerendered SvelteKit portfolio, deployed to GitHub Pages through GitHub Actions with no server at runtime. Projects, experience and contact share one design system, with light and dark themes and scroll-driven reveals and parallax that all respect reduced-motion settings and keyboard navigation.',
     image: `${base}/images/portfolio.png`,
     alt: 'Paarangat Jain personal portfolio homepage showing projects and engineering experience',
-    tags: ['SvelteKit', 'JavaScript', 'CSS', 'mdsvex', 'GitHub Actions', 'Accessibility'],
+    tags: ['SvelteKit', 'JavaScript', 'CSS', 'GitHub Actions', 'Accessibility'],
     github: 'https://github.com/pjrus/p-jain-dev',
   },
 ];

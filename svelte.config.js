@@ -1,12 +1,9 @@
 import adapter from '@sveltejs/adapter-static';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
-import { mdsvex } from 'mdsvex';
 
 /** @type {import('@sveltejs/kit').Config} */
 export default {
-  // Blog posts are Markdown files compiled to Svelte components by mdsvex.
-  extensions: ['.svelte', '.md'],
-  preprocess: [vitePreprocess(), mdsvex({ extensions: ['.md'] })],
+  preprocess: [vitePreprocess()],
 
   kit: {
     paths: {
