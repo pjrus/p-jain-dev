@@ -19,7 +19,7 @@
 .contact-lede {
   max-width: 40ch;
   color: var(--muted);
-  font-size: var(--t-lead);
+  font-size: var(--t-body);
   line-height: 1.55;
 }
 
@@ -33,12 +33,12 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--s-3);
-  min-height: 52px;
+  gap: var(--s-2);
+  min-height: 48px;
   padding-block: var(--s-2);
   border-bottom: 1px solid var(--line);
   color: var(--ink);
-  font-size: 1.0625rem;
+  font-size: var(--t-small);
   transition:
     background-color var(--m-out) var(--ease),
     color var(--m-out) var(--ease);
@@ -47,14 +47,14 @@
 .channel-label {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--s-2);
   font-weight: 500;
 }
 
 .channel-label svg {
   flex: none;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
 }
 
 .channel-value,
@@ -64,7 +64,7 @@
 
 .channel-value {
   font-family: var(--font-mono);
-  font-size: var(--t-small);
+  font-size: var(--t-label);
   text-align: right;
   overflow-wrap: anywhere;
   transition: color var(--m-out) var(--ease);
