@@ -381,13 +381,15 @@
 </section>
 
 <section class="contact section" id="contact" aria-labelledby="contact-title">
-  <div class="wrap contact-grid">
+  <div class="wrap">
     <div class="contact-header">
       <h2 id="contact-title">Contact</h2>
       <p class="contact-lede">
         Open to graduate and junior full-stack engineering roles in Melbourne, as well as collaborations on accessible and impactful software products.
       </p>
+    </div>
 
+    <div class="contact-grid">
       <nav class="contact-channels" aria-label="Direct contact channels">
         <a class="channel-link" href="mailto:paarangatj@gmail.com">
           <span class="channel-label">
@@ -435,72 +437,72 @@
           <ArrowIcon />
         </a>
       </nav>
+
+      <form
+        class="contact-form"
+        action="mailto:paarangatj@gmail.com"
+        method="post"
+        enctype="text/plain"
+        novalidate
+        onsubmit={sendContactMessage}
+      >
+        <div class="form-row">
+          <div class="form-field">
+            <label for="contact-name">Name</label>
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              aria-invalid={nameError ? 'true' : undefined}
+              aria-describedby={nameError ? 'contact-name-err' : undefined}
+              required
+            />
+            {#if nameError}
+              <p id="contact-name-err" class="field-error">{nameError}</p>
+            {/if}
+          </div>
+
+          <div class="form-field">
+            <label for="contact-email">Email</label>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              aria-invalid={emailError ? 'true' : undefined}
+              aria-describedby={emailError ? 'contact-email-err' : undefined}
+              required
+            />
+            {#if emailError}
+              <p id="contact-email-err" class="field-error">{emailError}</p>
+            {/if}
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="contact-message">Message</label>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows="4"
+            aria-invalid={messageError ? 'true' : undefined}
+            aria-describedby={messageError ? 'contact-message-err' : undefined}
+            required
+          ></textarea>
+          {#if messageError}
+            <p id="contact-message-err" class="field-error">{messageError}</p>
+          {/if}
+        </div>
+
+        <div class="form-actions">
+          <p class="form-note">Opens your email app with the message filled in.</p>
+          <button class="btn btn--primary contact-submit" type="submit">
+            Send message <ArrowIcon />
+          </button>
+        </div>
+        <p class="form-status" class:sr-only={!formStatus} role="status" aria-live="polite">{formStatus}</p>
+      </form>
     </div>
-
-    <form
-      class="contact-form"
-      action="mailto:paarangatj@gmail.com"
-      method="post"
-      enctype="text/plain"
-      novalidate
-      onsubmit={sendContactMessage}
-    >
-      <div class="form-row">
-        <div class="form-field">
-          <label for="contact-name">Name</label>
-          <input
-            id="contact-name"
-            name="name"
-            type="text"
-            autocomplete="name"
-            aria-invalid={nameError ? 'true' : undefined}
-            aria-describedby={nameError ? 'contact-name-err' : undefined}
-            required
-          />
-          {#if nameError}
-            <p id="contact-name-err" class="field-error">{nameError}</p>
-          {/if}
-        </div>
-
-        <div class="form-field">
-          <label for="contact-email">Email</label>
-          <input
-            id="contact-email"
-            name="email"
-            type="email"
-            autocomplete="email"
-            aria-invalid={emailError ? 'true' : undefined}
-            aria-describedby={emailError ? 'contact-email-err' : undefined}
-            required
-          />
-          {#if emailError}
-            <p id="contact-email-err" class="field-error">{emailError}</p>
-          {/if}
-        </div>
-      </div>
-
-      <div class="form-field">
-        <label for="contact-message">Message</label>
-        <textarea
-          id="contact-message"
-          name="message"
-          rows="4"
-          aria-invalid={messageError ? 'true' : undefined}
-          aria-describedby={messageError ? 'contact-message-err' : undefined}
-          required
-        ></textarea>
-        {#if messageError}
-          <p id="contact-message-err" class="field-error">{messageError}</p>
-        {/if}
-      </div>
-
-      <div class="form-actions">
-        <p class="form-note">Opens your email app with the message filled in.</p>
-        <button class="btn btn--primary contact-submit" type="submit">
-          Send message <ArrowIcon />
-        </button>
-      </div>
-      <p class="form-status" class:sr-only={!formStatus} role="status" aria-live="polite">{formStatus}</p>
-    </form>
   </div>
 </section>
