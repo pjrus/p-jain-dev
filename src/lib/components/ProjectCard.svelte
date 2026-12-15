@@ -64,7 +64,7 @@
         </a>
       {/if}
       {#if project.github}
-        <a class="btn project-btn project-btn--source" href={project.github} target="_blank" rel="noreferrer">
+        <a class="btn project-btn project-btn--source social--github" href={project.github} target="_blank" rel="noreferrer">
           Read source <ArrowIcon />
         </a>
       {/if}

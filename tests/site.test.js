@@ -67,15 +67,9 @@ test('built static site includes routes and has no blog or scrollcraft leftovers
   const heroMatch = indexHtml.match(/<h1[^>]*id="hero-title"[\s\S]*?<\/h1>/);
   assert.ok(heroMatch, 'index.html should include #hero-title');
   assert.ok(
-    heroMatch[0].includes('aria-label="Paarangat Jain, developer in Melbourne."'),
-    '#hero-title should preserve full plain-text aria-label'
+    heroMatch[0].includes('Paarangat Jain, developer in Melbourne.'),
+    '#hero-title should render plain heading text without span splitting'
   );
-  const wordMatches = heroMatch[0].match(/class="char-reveal-word[^"]*"/g) ?? [];
-  assert.equal(wordMatches.length, 5, '#hero-title should split into 5 word spans');
-  const charMatches = heroMatch[0].match(/class="char-reveal-char[^"]*"/g) ?? [];
-  assert.equal(charMatches.length, 35, '#hero-title should split into 35 character spans');
-  assert.ok(heroMatch[0].includes('--char-delay: 0ms'), 'first char should start at 0ms delay');
-  assert.ok(heroMatch[0].includes('--char-delay: 22ms'), 'second char should stagger by 22ms');
 
   assert.equal(indexHtml.includes('Pomo App'), false, 'index.html should hide the Pomo App project while unfeatured');
   assert.equal(

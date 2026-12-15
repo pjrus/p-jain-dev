@@ -38,12 +38,14 @@
   align-items: center;
   gap: var(--s-2);
   min-height: 48px;
-  padding-block: var(--s-2);
+  padding: var(--s-2) 10px;
+  margin-inline: -10px;
   border-bottom: 1px solid var(--line);
   color: var(--ink);
   font-size: var(--t-small);
   transition:
     background-color var(--m-out) var(--ease),
+    border-color var(--m-out) var(--ease),
     color var(--m-out) var(--ease);
 }
 

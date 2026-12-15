@@ -77,7 +77,7 @@
 
     <div class="header-actions">
       <a
-        class="header-icon-btn header-social-btn"
+        class="header-icon-btn header-social-btn social--linkedin"
         href="https://www.linkedin.com/in/paarangat-jain-6aa1321ba/"
         target="_blank"
         rel="noreferrer"
@@ -87,7 +87,7 @@
       </a>
 
       <a
-        class="header-icon-btn header-social-btn"
+        class="header-icon-btn header-social-btn social--github"
         href="https://github.com/pjrus"
         target="_blank"
         rel="noreferrer"
@@ -163,7 +163,7 @@
     <div class="mobile-menu-foot">
       <div class="mobile-menu-socials">
         <a
-          class="btn btn--secondary"
+          class="btn btn--secondary social--linkedin"
           href="https://www.linkedin.com/in/paarangat-jain-6aa1321ba/"
           target="_blank"
           rel="noreferrer"
@@ -172,7 +172,7 @@
           <IconLinkedin size={16} /> LinkedIn
         </a>
         <a
-          class="btn btn--secondary"
+          class="btn btn--secondary social--github"
           href="https://github.com/pjrus"
           target="_blank"
           rel="noreferrer"

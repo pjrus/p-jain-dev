@@ -89,10 +89,6 @@
   font-size: var(--t-small);
 }
 
-.experience-action {
-  margin-top: 4px;
-}
-
 .experience-ledger {
   position: relative;
   padding-left: 28px;
@@ -177,7 +173,24 @@ html.m-enter .experience-spine-fill {
   border-radius: 0;
   border: 2px solid var(--accent-light, var(--action));
   background: var(--bg);
-  transition: background-color var(--m-in) var(--ease);
+  transition:
+    background-color var(--m-in) var(--ease),
+    transform var(--m-in) var(--ease),
+    box-shadow var(--m-in) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .experience-item:hover .experience-node {
+    background: var(--accent-light, var(--action));
+    transform: scale(1.25);
+    box-shadow: 0 0 0 4px var(--accent-tint);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-item:hover .experience-node {
+    transform: none;
+  }
 }
 
 /* Milestone reached: the spine head has passed this node */

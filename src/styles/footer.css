@@ -26,7 +26,7 @@
 
 .footer-name {
   color: var(--ink);
-  font-family: var(--font-display);
+  font-family: var(--font-text);
   font-size: var(--t-small);
   font-weight: 500;
   letter-spacing: -0.02em;
@@ -65,6 +65,22 @@
     color: var(--ink);
     background-size: 100% 1px;
     transition-duration: var(--m-in);
+  }
+
+  .footer-nav a.social-link--linkedin:hover {
+    color: #0a66c2;
+  }
+
+  :root[data-theme='dark'] .footer-nav a.social-link--linkedin:hover {
+    color: #5ca8ff;
+  }
+
+  .footer-nav a.social-link--github:hover {
+    color: #09090b;
+  }
+
+  :root[data-theme='dark'] .footer-nav a.social-link--github:hover {
+    color: #ffffff;
   }
 }
 

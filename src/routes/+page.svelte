@@ -2,7 +2,6 @@
   import { onMount } from 'svelte';
   import { base } from '$app/paths';
   import ArrowIcon from '$lib/components/ArrowIcon.svelte';
-  import CharRevealText from '$lib/components/CharRevealText.svelte';
   import FieldProfile from '$lib/components/FieldProfile.svelte';
   import IconGithub from '$lib/components/IconGithub.svelte';
   import IconLinkedin from '$lib/components/IconLinkedin.svelte';
@@ -258,7 +257,7 @@
         loading="eager"
         fetchpriority="high"
       />
-      <CharRevealText id="hero-title" text="Paarangat Jain, developer in Melbourne." />
+      <h1 id="hero-title">Paarangat Jain, developer in Melbourne.</h1>
       <p class="hero-intro">
         Computer science student at Monash University building practical software products—from local-first web tools and AI-powered apps to full-stack and mobile applications.
       </p>
@@ -342,17 +341,6 @@
           </article>
         {/each}
       </div>
-
-      <div class="experience-action">
-        <a
-          class="btn btn--secondary"
-          href={`${base}/Paarangat-Jain-Resume.pdf`}
-          target="_blank"
-          rel="noreferrer"
-        >
-          View full résumé <ArrowIcon />
-        </a>
-      </div>
     </div>
 
     <div class="experience-ledger">
@@ -403,7 +391,7 @@
             <ArrowIcon />
           </a>
           <a
-            class="channel-link"
+            class="channel-link social--linkedin"
             href="https://www.linkedin.com/in/paarangat-jain-6aa1321ba/"
             target="_blank"
             rel="noreferrer"
@@ -414,7 +402,7 @@
             <span class="channel-value">paarangat-jain</span>
             <ArrowIcon />
           </a>
-          <a class="channel-link" href="https://github.com/pjrus" target="_blank" rel="noreferrer">
+          <a class="channel-link social--github" href="https://github.com/pjrus" target="_blank" rel="noreferrer">
             <span class="channel-label">
               <IconGithub size={16} /> GitHub
             </span>

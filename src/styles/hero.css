@@ -81,13 +81,9 @@
 
 .hero-copy h1 {
   max-width: 15ch;
-  color: #000000;
-  font-weight: 650;
-  letter-spacing: -0.038em;
-}
-
-:root[data-theme='dark'] .hero-copy h1 {
   color: var(--ink);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking-xl);
 }
 
 .hero-intro {

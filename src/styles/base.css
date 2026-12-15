@@ -95,7 +95,7 @@ footer {
   padding-bottom: clamp(64px, 8vw, 112px);
 }
 
-/* Headings: Geist 500 across sections, tighter Semibold in Hero */
+/* Headings: Mona Sans 500 (104% width axis) carried by display scale and tight tracking */
 h1,
 h2,
 h3,
@@ -103,6 +103,8 @@ h4 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: var(--display-weight);
+  font-stretch: 104%;
+  font-optical-sizing: auto;
   color: var(--ink);
   text-wrap: balance;
 }
