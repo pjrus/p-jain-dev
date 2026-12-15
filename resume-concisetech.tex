@@ -25,13 +25,14 @@
 \definecolor{ink}{HTML}{202124}
 \definecolor{muted}{HTML}{5F6368}
 
+\linespread{0.975}
 \pagestyle{empty}
 \color{ink}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
-\setlist[itemize]{leftmargin=1.25em,itemsep=0.75pt,topsep=0pt,partopsep=0pt,parsep=0pt,before=\vspace{2pt}}
+\setlist[itemize]{leftmargin=1.25em,itemsep=0pt,topsep=0pt,partopsep=0pt,parsep=0pt,before=\vspace{1pt}}
 \titleformat{\section}{\large\bfseries\color{ink}}{}{0pt}{}[\vspace{2.5pt}\titlerule]
-\titlespacing*{\section}{0pt}{11pt}{5pt}
+\titlespacing*{\section}{0pt}{8pt}{4pt}
 
 \newcommand{\resumeHeader}[2]{%
   {\centering
@@ -51,7 +52,8 @@
   \noindent\textit{\color{muted}#3}\par
 }
 
-\newcommand{\entrysep}{\vspace{7pt}}
+\newcommand{\entrysep}{\vspace{4pt}}
+\newcommand{\skillsep}{\\[1pt]}
 
 \begin{document}
 
@@ -127,5 +129,11 @@
   \item Implemented Perkins-style chord input with remappable shortcuts and clickable 3D keys to simulate braille typing.
   \item Built real-time controls for key diameter, indentation and incline to compare designs before physical prototyping.
 \end{itemize}
+
+\section{Technical Skills}
+\textbf{Programming Languages:} TypeScript, JavaScript, Python, SQL, MySQL, Haskell, PHP, R, HTML, CSS\skillsep
+\textbf{Frameworks \& Libraries:} React, Next.js, React Native, Expo, SvelteKit, Vite, Three.js, Tailwind CSS, Yjs\skillsep
+\textbf{Tools \& Infrastructure:} Git, GitHub Actions, Docker, Firebase, MongoDB, IndexedDB, MCP, Linux, VPS, Figma, Arduino\skillsep
+\textbf{Spoken Languages:} English (Fluent), Hindi (Fluent), Punjabi (Limited)
 
 \end{document}
