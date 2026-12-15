@@ -81,7 +81,7 @@ export const projects = [
   },
   {
     id: 'portfolio',
-    featured: true,
+    featured: false,
     title: 'Portfolio website',
     kind: 'SvelteKit static site',
     description:
