@@ -132,8 +132,11 @@ export const experience = [
     role: 'Web Developer',
     organisation: 'Ocean Connect',
     location: 'Remote',
-    summary:
-      'Volunteer web developer leading a visual redesign and rebuild of Ocean Connect’s website. Designed and presented multiple layout concepts to stakeholders, iterated on feedback, and remade the frontend design and structure to make community programmes and citizen science initiatives clearer and more accessible.',
+    summary: [
+      'Redesigned Ocean Connect’s website to improve navigation, structure, and accessibility across programs, events, and community initiatives.',
+      'Served as content addition manager, migrating and updating site content while integrating tools for memberships, donations, and the online store.',
+      'Finalised all redesign and content updates, currently saved unpublished ahead of final payment integration and launch.',
+    ],
   },
   {
     period: 'Feb 2026 – present',
