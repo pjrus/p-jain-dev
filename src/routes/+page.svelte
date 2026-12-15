@@ -51,7 +51,7 @@
   const SPINE_START = 0.6;
   const SPINE_END = 0.9;
   // Trigger scroll-in reveals once an element clears the bottom 32px of the viewport
-  // so entrances unfold deliberately at the slower wheel speed without popping prematurely.
+  // so entrances unfold cleanly without popping prematurely.
   const REVEAL_ROOT_MARGIN = '0px 0px -32px 0px';
 
   // Form validation state (validated on submit, never while typing)
