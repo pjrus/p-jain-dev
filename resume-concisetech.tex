@@ -25,14 +25,14 @@
 \definecolor{ink}{HTML}{202124}
 \definecolor{muted}{HTML}{5F6368}
 
-\linespread{0.975}
+\linespread{1.0}
 \pagestyle{empty}
 \color{ink}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
-\setlist[itemize]{leftmargin=1.25em,itemsep=0pt,topsep=0pt,partopsep=0pt,parsep=0pt,before=\vspace{1pt}}
+\setlist[itemize]{leftmargin=1.25em,itemsep=1pt,topsep=0pt,partopsep=0pt,parsep=0pt,before=\vspace{2pt}}
 \titleformat{\section}{\large\bfseries\color{ink}}{}{0pt}{}[\vspace{2.5pt}\titlerule]
-\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titlespacing*{\section}{0pt}{11pt}{5pt}
 
 \newcommand{\resumeHeader}[2]{%
   {\centering
@@ -52,7 +52,7 @@
   \noindent\textit{\color{muted}#3}\par
 }
 
-\newcommand{\entrysep}{\vspace{4pt}}
+\newcommand{\entrysep}{\vspace{7pt}}
 \newcommand{\skillsep}{\\[1pt]}
 
 \begin{document}
@@ -67,9 +67,9 @@
 \section{Education}
 \resumeEntry{Monash University}{Jan 2024 -- Jun 2027}{Bachelor of Computer Science (Mathematics Minor) \textbar{} WAM: 74.703, GPA: 3.045}{Clayton, VIC}
 \begin{itemize}
-  \item Key Units (AI \& Data): Deep Learning, Data Analytics, Modelling for Data Analysis
-  \item Key CS Units: Parallel Computing, Operating Systems, Databases, Object-Oriented Design, Algorithms \& Data Structures
-  \item Faculty of IT Student Volunteer, Monash Open Day 2026
+  \item Explored deep learning and data modelling through coursework in data analytics.
+  \item Studied parallel computing, operating systems, databases, object-oriented design, algorithms and data structures.
+  \item Volunteered with the Faculty of IT at Monash Open Day 2026.
 \end{itemize}
 \entrysep
 \resumeEntry{Viewbank College}{Jan 2019 -- Dec 2023}{Victorian Certificate of Education (VCE), ATAR: 90.15}{Rosanna, VIC}
@@ -77,57 +77,57 @@
 \section{Experience}
 \resumeEntry{Operations Officer}{Feb 2026 -- Present}{Monash Assistive Technology Team (MATT)}{Clayton, VIC}
 \begin{itemize}
-  \item I assist in developing and deploying AI automations, operational workflows, and custom Discord bots under the Processes \& Systems branch.
-  \item Collaborate with peers to build, test, and maintain automated systems, ensuring technical operations ran smoothly.
-  \item Aim to help team efficiency by streamlining internal communication and day-to-day operational workflows through creation of custom tooling.
+  \item Help build and deploy AI automations and custom Discord bots for the Processes \& Systems branch.
+  \item Collaborate with teammates to design, test and maintain automated workflows for day-to-day operations.
+  \item Develop internal tools to simplify team communication and reduce repetitive work.
 \end{itemize}
 \entrysep
 
 \resumeEntry{Project Coordinator -- Tactile Display}{Mar 2025 -- Present}{Monash Assistive Technology Team (MATT)}{Clayton, VIC}
 \begin{itemize}
-  \item I lead the Tactile Display Project under my role as a Project Coordinator, which focuses on building devices such as tactile displays and braille keyboards.
-  \item Built a web-based Braille keyboard visualiser to simulate hardware functionality and validate design logic before physical prototyping.
-  \item Led cross-team initiatives and school outreach demonstrations to showcase the tactile display project and drive user-centred assistive technology design.
+  \item Lead the Tactile Display Project, coordinating the design of tactile displays and braille keyboards.
+  \item Built a browser-based simulator to test braille keyboard behaviour and validate design decisions before prototyping.
+  \item Led cross-team initiatives and school demonstrations to show how tactile displays work and promote user-centred design.
 \end{itemize}
 \entrysep
 
 \resumeEntry{Web Developer}{Mar 2026 -- Present}{Ocean Connect}{Remote}
 \begin{itemize}
-  \item As a volunteer, I redesigned Ocean Connect's website to improve navigation, structure, and accessibility across programs, events, and community initiatives. The redesign was approved but has not yet been published.
-  \item Served as content addition manager, migrating and updating site content while integrating tools for memberships, donations, and the online store.
-  \item Finalised the site content ahead of payment integration and launch.
+  \item Redesigned Ocean Connect's website as a volunteer to make programs, events and community initiatives easier to find and access. Ocean Connect approved the redesign, which remains unpublished.
+  \item Managed content migration and updates across the site in preparation for launch.
+  \item Integrated tools for memberships, donations and the online store, with payment integration still pending.
 \end{itemize}
 \entrysep
 
 \resumeEntry{Full-Stack Engineering Intern}{Jun 2026 -- Sep 2026}{PlasmIT Vector}{Docklands, VIC (Remote)}
 \begin{itemize}
-  \item Developed mobile and Next.js full-stack web applications across frontend, backend and database components.
-  \item Collaborated on implementation, testing and technical documentation across the software development lifecycle (SDLC).
-  \item Delivered features and resolved cross-stack defects with the engineering team following agreed development practices.
+  \item Developed mobile and Next.js web applications across the user interface, backend and database layers.
+  \item Worked with engineers to implement, test and document new features.
+  \item Diagnosed and resolved defects across the application stack with the engineering team.
 \end{itemize}
 
 \section{Projects}
 \resumeProject{Skill-Issue (Skilliton)}{Feb 2026}{Next.js, TypeScript, Firebase, Genkit, Gemini, Tailwind CSS, Antigravity \textbar{} \href{https://github.com/pjrus/unihack-2026-final}{GitHub} \textbar{} \href{https://skilliton.ai.studio}{Live}}
 \begin{itemize}
-  \item Built an AI-powered peer-to-peer skill exchange web platform at UniHack 2026 for university students.
-  \item Developed the full-stack application with Next.js, TypeScript and Firebase Authentication with Google OAuth support.
-  \item Integrated an AI assistant using Google Genkit and Gemini for personalised skill recommendations and real-time chat.
+  \item Created a peer-to-peer platform at UniHack 2026 for university students to teach and learn skills from one another.
+  \item Integrated Google OAuth through Firebase Authentication in a full-stack Next.js and TypeScript application.
+  \item Built a real-time chat assistant with Genkit and Gemini to recommend skills to individual students.
 \end{itemize}
 \entrysep
 
 \resumeProject{Inkboard}{Sep 2026 -- Present}{TypeScript, Vite, IndexedDB, Yjs CRDT, MCP, WebSockets \textbar{} \href{https://github.com/pjrus/inkboard}{GitHub} \textbar{} \href{https://pjrus.github.io/inkboard/}{Live}}
 \begin{itemize}
-  \item Built a local-first infinite canvas for handwriting, typed notes and PDF annotation using IndexedDB and Yjs CRDTs.
-  \item Added a local MCP server (stdio, HTTP) exposing Zod-validated tools, PNG previews, PDF export and prompts.
-  \item Built a token-authenticated localhost WebSocket bridge for reversible live edits and an offline archive backend.
+  \item Developed a local-first infinite canvas for handwriting, typed notes and PDF annotation with IndexedDB and Yjs CRDTs.
+  \item Implemented a local MCP server over stdio and HTTP with Zod-validated tools, prompts, PNG previews and PDF export.
+  \item Enabled reversible live edits through a token-authenticated local WebSocket bridge and built an offline archive backend.
 \end{itemize}
 \entrysep
 
 \resumeProject{Braille Keyboard Visualiser}{Apr 2026 -- Present}{Next.js, React, Three.js, TypeScript, WebGL \textbar{} \href{https://github.com/pjrus/braille-keyboard-visualizer}{GitHub} \textbar{} \href{https://pjrus.github.io/braille-keyboard-visualizer/}{Live}}
 \begin{itemize}
-  \item Modelled five Hable-inspired braille keyboard layouts in Three.js and WebGL for MATT's Tactile Display Project.
-  \item Implemented Perkins-style chord input with remappable shortcuts and clickable 3D keys to simulate braille typing.
-  \item Built real-time controls for key diameter, indentation and incline to compare designs before physical prototyping.
+  \item Used Three.js and WebGL to model five Hable-inspired braille keyboard layouts for MATT's Tactile Display Project.
+  \item Simulated Perkins-style braille typing with clickable 3D keys and remappable keyboard shortcuts.
+  \item Added live controls for key diameter, indentation and incline to compare layouts before building physical prototypes.
 \end{itemize}
 
 \section{Technical Skills}
