@@ -124,8 +124,12 @@ export const experience = [
     role: 'Project Coordinator',
     organisation: 'Monash Assistive Technology Team',
     location: 'Clayton, Victoria, Australia',
-    summary:
-      'Lead collaboration with the academic supervisor to define goals and strategy for low-cost tactile and refreshable Braille displays, guiding project officers in developing accessibility technology. Design surveys for user-centred development, lead the supporting React Native mobile app, and received over 90% positive team feedback for leadership and communication.',
+    summary: [
+      'I lead the Tactile Display Project, which focuses on building devices such as tactile displays and braille keyboards.',
+      'I collaborated with our academic supervisor, Jim Smiley, to align milestones, user research, and overall project direction.',
+      'Built a web-based Braille keyboard visualiser to simulate hardware functionality and validate design logic before physical prototyping.',
+      'Led cross-team initiatives and school outreach demonstrations to showcase the tactile display project and drive user-centred assistive technology design.',
+    ],
   },
   {
     period: 'Mar 2026 – present',
