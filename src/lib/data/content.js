@@ -140,8 +140,11 @@ export const experience = [
     role: 'Operations Officer',
     organisation: 'Monash Assistive Technology Team',
     location: 'Clayton, Victoria, Australia',
-    summary:
-      'Assist with MATT’s technical operations to support delivery of accessibility-focused projects. Collaborate with peers on technical initiatives and internal processes while contributing to team coordination, communication and operational workflows.',
+    summary: [
+      'I assist in developing and deploying AI automations, operational workflows, and custom Discord bots under the Processes & Systems branch.',
+      'Collaborate with peers to build, test, and maintain automated systems, ensuring technical operations ran smoothly.',
+      'Aim to help team efficiency by streamlining internal communication and day-to-day operational workflows through creation of custom tooling.',
+    ],
   },
   {
     period: 'Mar 2026 – Jul 2026',

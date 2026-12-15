@@ -96,10 +96,6 @@
   min-width: 0;
 }
 
-.project-text .meta-label {
-  color: var(--accent-light, var(--link));
-}
-
 .project-index {
   color: var(--ink);
 }

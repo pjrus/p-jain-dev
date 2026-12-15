@@ -332,10 +332,10 @@
       </p>
 
       <div class="experience-education">
-        <p class="meta-label">Education</p>
+        <p class="meta-label eyebrow">Education</p>
         {#each education as item}
           <article class="edu-mini-card">
-            <p class="meta-label">{item.period}</p>
+            <p class="meta-label eyebrow">{item.period}</p>
             <h3>{item.institution}</h3>
             <p class="edu-award">{item.award}</p>
             <p class="edu-detail">{item.detail} · {item.location}</p>
@@ -372,7 +372,15 @@
               <span>{item.organisation}</span>
               <span class="experience-loc">({item.location})</span>
             </p>
-            <p class="experience-summary">{item.summary}</p>
+            {#if Array.isArray(item.summary)}
+              <ul class="experience-summary">
+                {#each item.summary as point}
+                  <li>{point}</li>
+                {/each}
+              </ul>
+            {:else}
+              <p class="experience-summary">{item.summary}</p>
+            {/if}
           </article>
         {/each}
       </div>

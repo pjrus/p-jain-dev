@@ -5,7 +5,7 @@
 
 <aside class="dossier-plate" aria-label="Paarangat Jain field profile">
   <header class="dossier-head">
-    <span class="dossier-kicker">Field profile</span>
+    <span class="dossier-kicker eyebrow">Field profile</span>
     <span class="dossier-location">Melbourne, AU</span>
   </header>
 

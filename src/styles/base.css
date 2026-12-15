@@ -224,6 +224,10 @@ a {
   color: var(--muted);
 }
 
+.eyebrow {
+  color: var(--accent-light, var(--accent));
+}
+
 /* Shared tag list */
 .tag-list {
   display: flex;

@@ -212,6 +212,11 @@ html.m-enter .experience-spine-fill {
   color: var(--muted);
 }
 
+ul.experience-summary {
+  padding-inline-start: 1.25em;
+  list-style: disc;
+}
+
 .experience-summary {
   margin-top: 4px;
   max-width: 66ch;

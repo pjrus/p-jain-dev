@@ -37,13 +37,13 @@ test('validateContact trims valid fields and buildContactMailto encodes URI comp
   assert.ok(href.includes('Email%3A%20ada%40example.com'));
 });
 
-test('smooth scroll options keep wheel damped, touch native, and rAF unified', () => {
+test('smooth scroll options keep wheel responsive, touch native, and rAF unified', () => {
   assert.equal(clamp01(-0.5), 0);
   assert.equal(clamp01(0.42), 0.42);
   assert.equal(clamp01(1.5), 1);
 
-  assert.ok(SMOOTH_SCROLL_OPTIONS.lerp >= 0.2 && SMOOTH_SCROLL_OPTIONS.lerp <= 0.25);
-    SMOOTH_SCROLL_OPTIONS.wheelMultiplier >= 0.6 && SMOOTH_SCROLL_OPTIONS.wheelMultiplier <= 0.75
+  assert.equal(SMOOTH_SCROLL_OPTIONS.lerp, 0.4);
+  assert.equal(SMOOTH_SCROLL_OPTIONS.wheelMultiplier, 0.88);
   assert.equal(SMOOTH_SCROLL_OPTIONS.smoothWheel, true);
   assert.equal(SMOOTH_SCROLL_OPTIONS.syncTouch, false);
   assert.equal(SMOOTH_SCROLL_OPTIONS.autoRaf, false);

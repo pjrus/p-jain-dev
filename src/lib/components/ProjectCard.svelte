@@ -47,7 +47,7 @@
   </div>
 
   <div class="project-text">
-    <p class="meta-label">
+    <p class="meta-label eyebrow">
       <span class="project-index">{String(index + 1).padStart(2, '0')}</span> / {project.kind}
     </p>
     <h3>{project.title}</h3>

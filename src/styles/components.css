@@ -57,7 +57,6 @@ html.m-enter:not(.m-enter-done) .char-reveal-char,
 }
 
 .dossier-kicker {
-  color: var(--ink);
   font-weight: 500;
 }
 
