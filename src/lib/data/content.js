@@ -124,34 +124,24 @@ export const experience = [
     role: 'Project Coordinator',
     organisation: 'Monash Assistive Technology Team',
     location: 'Clayton, Victoria, Australia',
-    summary: [
-      'I lead the Tactile Display Project, which focuses on building devices such as tactile displays and braille keyboards.',
-      'I collaborated with our academic supervisor, Jim Smiley, to align milestones, user research, and overall project direction.',
-      'Built a web-based Braille keyboard visualiser to simulate hardware functionality and validate design logic before physical prototyping.',
-      'Led cross-team initiatives and school outreach demonstrations to showcase the tactile display project and drive user-centred assistive technology design.',
-    ],
+    summary:
+      'Lead collaboration with the academic supervisor to define goals and strategy for low-cost tactile and refreshable Braille displays, guiding project officers in developing accessibility technology. Design surveys for user-centred development, lead the supporting React Native mobile app, and received over 90% positive team feedback for leadership and communication.',
   },
   {
     period: 'Mar 2026 – present',
     role: 'Web Developer',
     organisation: 'Ocean Connect',
     location: 'Remote',
-    summary: [
-      'Redesigned Ocean Connect’s website to improve navigation, structure, and accessibility across programs, events, and community initiatives.',
-      'Served as content addition manager, migrating and updating site content while integrating tools for memberships, donations, and the online store.',
-      'Finalised all redesign and content updates, currently saved unpublished ahead of final payment integration and launch.',
-    ],
+    summary:
+      'Volunteer web developer leading a visual redesign and rebuild of Ocean Connect’s website. Designed and presented multiple layout concepts to stakeholders, iterated on feedback, and remade the frontend design and structure to make community programmes and citizen science initiatives clearer and more accessible.',
   },
   {
     period: 'Feb 2026 – present',
     role: 'Operations Officer',
     organisation: 'Monash Assistive Technology Team',
     location: 'Clayton, Victoria, Australia',
-    summary: [
-      'I assist in developing and deploying AI automations, operational workflows, and custom Discord bots under the Processes & Systems branch.',
-      'Collaborate with peers to build, test, and maintain automated systems, ensuring technical operations ran smoothly.',
-      'Aim to help team efficiency by streamlining internal communication and day-to-day operational workflows through creation of custom tooling.',
-    ],
+    summary:
+      'Assist with MATT’s technical operations to support delivery of accessibility-focused projects. Collaborate with peers on technical initiatives and internal processes while contributing to team coordination, communication and operational workflows.',
   },
   {
     period: 'Mar 2026 – Jul 2026',

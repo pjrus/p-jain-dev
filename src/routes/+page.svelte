@@ -372,15 +372,7 @@
               <span>{item.organisation}</span>
               <span class="experience-loc">({item.location})</span>
             </p>
-            {#if Array.isArray(item.summary)}
-              <ul class="experience-summary">
-                {#each item.summary as point}
-                  <li>{point}</li>
-                {/each}
-              </ul>
-            {:else}
-              <p class="experience-summary">{item.summary}</p>
-            {/if}
+            <p class="experience-summary">{item.summary}</p>
           </article>
         {/each}
       </div>
