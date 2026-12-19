@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { education, projects, skills } from "../lib/data/content";
+import { experience, projects, skills } from "../lib/data/content";
 import { pageHead } from "../lib/head";
 export const Route = createFileRoute("/about")({
   head: () =>
@@ -11,6 +11,77 @@ export const Route = createFileRoute("/about")({
     ),
   component: About,
 });
+const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+const now = new Date();
+const thisMonth = now.getFullYear() * 12 + now.getMonth();
+function month(text: string) {
+  const [name, year] = text.split(" ");
+  return Number(year) * 12 + MONTHS.indexOf(name);
+}
+// Months as year*12 + index; a role's end is exclusive.
+const roles = experience
+  .map((e) => {
+    const [from, to] = e.period.split(" – ");
+    const ongoing = to === "present";
+    return {
+      ...e,
+      ongoing,
+      start: month(from),
+      end: ongoing ? thisMonth + 1 : month(to) + 1,
+    };
+  })
+  .sort((a, b) => a.start - b.start);
+const first = Math.floor(roles[0].start / 12) * 12;
+const last = Math.ceil(Math.max(...roles.map((r) => r.end)) / 3) * 3;
+const span = last - first;
+const pct = (m: number) => `${((m - first) / span) * 100}%`;
+const ticks = Array.from({ length: span / 3 + 1 }, (_, i) => first + i * 3);
+function Timeline() {
+  const vars = {
+    "--quarters": span / 3,
+    "--now": pct(thisMonth + 1),
+  } as React.CSSProperties;
+  return (
+    <div className="chart" style={vars}>
+      <div className="chart-row chart-axis" aria-hidden="true">
+        <div />
+        <div className="chart-track">
+          {ticks.map((t) => (
+            <span
+              key={t}
+              style={{ left: pct(t) }}
+              className={t % 12 ? undefined : "year"}
+            >
+              {t % 12 ? MONTHS[t % 12] : Math.floor(t / 12)}
+            </span>
+          ))}
+          <b>Now</b>
+        </div>
+      </div>
+      <ol>
+        {roles.map((r) => (
+          <li className="chart-row" key={r.role}>
+            <div className="chart-label">
+              <h3>{r.role}</h3>
+              <p>
+                {r.organisation} · {r.period}
+              </p>
+            </div>
+            <div className="chart-track" aria-hidden="true">
+              <span
+                className={r.ongoing ? "bar ongoing" : "bar"}
+                style={{
+                  left: pct(r.start),
+                  width: `${((r.end - r.start) / span) * 100}%`,
+                }}
+              />
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
 function About() {
   return (
     <main className="wrap page about" id="main-content">
@@ -70,18 +141,8 @@ function About() {
           <figcaption>Dharamshala, India</figcaption>
         </figure>
       </section>
-      <h2>Education</h2>
-      {education.map((e) => (
-        <article key={e.institution}>
-          <h3>{e.institution}</h3>
-          {e.period}
-          <p>
-            {e.award}
-            <br />
-            {e.detail}
-          </p>
-        </article>
-      ))}
+      <h2>Experience</h2>
+      <Timeline />
       <h2>Skills</h2>
       <dl className="skill-groups">
         {Object.entries(skills).map(([group, items]) => (

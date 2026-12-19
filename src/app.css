@@ -464,10 +464,6 @@ footer {
 .about h2 {
   margin: 80px 0 32px;
 }
-.about article {
-  border-top: 1px solid var(--line);
-  padding: 24px 0;
-}
 .photo {
   overflow: hidden;
   height: min(72svh, 620px);
@@ -1105,6 +1101,144 @@ nav a[aria-current="page"]:after {
   background: #090909eb;
   color: white;
   font-size: 14px;
+}
+.chart ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.chart-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 30%) 1fr;
+  gap: 32px;
+  align-items: center;
+}
+.chart li {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.chart-label h3 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.about .chart-label p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.chart-track {
+  position: relative;
+  height: 14px;
+  align-self: stretch;
+  /* quarter gridlines */
+  background: repeating-linear-gradient(
+    to right,
+    var(--line) 0 1px,
+    transparent 1px calc(100% / var(--quarters))
+  );
+}
+.chart li .chart-track {
+  margin-block: -16px;
+  height: auto;
+}
+.chart-track:after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: var(--now);
+  border-left: 1px dashed var(--blue);
+}
+.bar {
+  position: absolute;
+  top: 50%;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 99px;
+  background: var(--blue);
+  transform-origin: left;
+}
+.bar.ongoing {
+  border-radius: 99px 0 0 99px;
+  background: linear-gradient(to right, var(--blue) 70%, transparent);
+}
+.chart li:hover .bar {
+  background-color: var(--primary);
+}
+.chart-axis {
+  padding-bottom: 10px;
+}
+.chart-axis .chart-track {
+  background: none;
+  height: 20px;
+}
+.chart-axis .chart-track:after {
+  display: none;
+}
+.chart-axis span,
+.chart-axis b {
+  position: absolute;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.chart-axis span:first-child {
+  transform: none;
+}
+.chart-axis span:last-of-type {
+  transform: translateX(-100%);
+}
+.chart-axis b {
+  left: var(--now);
+  color: var(--blue);
+  font-weight: 600;
+  top: -22px;
+  transform: translateX(-100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar {
+    animation: grow 0.9s var(--ease) both;
+  }
+  .chart li:nth-child(2) .bar {
+    animation-delay: 0.08s;
+  }
+  .chart li:nth-child(3) .bar {
+    animation-delay: 0.16s;
+  }
+  .chart li:nth-child(4) .bar {
+    animation-delay: 0.24s;
+  }
+  .chart li:nth-child(5) .bar {
+    animation-delay: 0.32s;
+  }
+  .chart li:nth-child(6) .bar {
+    animation-delay: 0.4s;
+  }
+  @keyframes grow {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
+@media (max-width: 760px) {
+  .chart-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .chart-axis > div:first-child,
+  .chart-axis span:not(.year) {
+    display: none;
+  }
+  .chart-axis span.year:last-of-type {
+    display: block;
+  }
+  .chart li .chart-track {
+    margin: 0;
+    height: 14px;
+  }
 }
 .skill-groups > div {
   border-top: 1px solid var(--line);
