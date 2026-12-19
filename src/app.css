@@ -459,7 +459,13 @@ footer {
   padding-top: 18vh;
 }
 .about p {
-  margin: 18px 0;
+  margin: 12px 0;
+}
+.about h1 {
+  margin-bottom: 20px;
+}
+.about section .button {
+  margin-top: 12px;
 }
 .about h2 {
   margin: 80px 0 32px;
