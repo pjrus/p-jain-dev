@@ -23,6 +23,22 @@ export const Route = createFileRoute("/")({
 });
 const featured = projects.filter((p) => p.featured);
 const resume = "/Paarangat-Jain-Resume.pdf";
+const profile = [
+  {
+    label: "Availability",
+    value: "Open to graduate roles",
+    note: "from July 2027",
+    open: true,
+  },
+  { label: "Work rights", value: "Australian citizen" },
+  {
+    label: "Currently",
+    value: "Leading the Tactile Display Project",
+    note: "Monash Assistive Technology Team",
+  },
+  { label: "Stack", value: "TypeScript, React, React Native, Expo" },
+  { label: "Scope", value: "Web, mobile, AI tools" },
+];
 function Home() {
   return (
     <>
@@ -78,14 +94,29 @@ function Intro() {
             More about me <ArrowRight />
           </a>
         </div>
-        <figure className="photo">
-          <img
-            src="/images/dharamshala.jpg"
-            alt="The snow-covered Dhauladhar range above the town"
-            loading="lazy"
-          />
-          <figcaption>Dharamshala, India</figcaption>
-        </figure>
+        <aside className="profile" aria-label="Profile at a glance">
+          <div className="profile-head">
+            <span>Field profile</span>
+            <span>Melbourne, AU</span>
+          </div>
+          <div className="profile-id">
+            <p className="profile-title">Computer Science, Monash</p>
+            <p>Maths minor · graduating July 2027</p>
+            <p className="profile-role">Full-stack and mobile software</p>
+          </div>
+          <dl>
+            {profile.map((row) => (
+              <div key={row.label}>
+                <dt>{row.label}</dt>
+                <dd>
+                  {row.open && <span className="dot" aria-hidden="true" />}
+                  {row.value}
+                  {row.note && <span>{row.note}</span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
       </section>
     </div>
   );

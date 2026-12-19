@@ -474,7 +474,7 @@ footer {
   padding-top: clamp(56px, 8vh, 110px);
 }
 .intro section {
-  grid-template-columns: minmax(0, 1fr) clamp(240px, 26vw, 380px);
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 32vw, 460px);
   gap: clamp(40px, 5vw, 80px);
   align-items: stretch;
   margin-bottom: 0;
@@ -485,27 +485,88 @@ footer {
 .intro p {
   line-height: 1.65;
 }
-.intro .photo {
-  position: relative;
-  top: auto;
-  height: auto;
+.profile {
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--line);
-  transition: border-color 0.2s;
+  background: var(--surface);
 }
-.intro .photo:hover {
-  border-color: var(--edge);
+.profile-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 22px;
+  border-bottom: 2px solid var(--blue);
+  color: var(--muted);
+  font-size: 15px;
 }
-.intro .photo:hover img {
-  transform: none;
+.profile-head span:first-child {
+  color: var(--blue);
 }
-.intro .photo img {
-  object-position: 50% 22%;
+.intro .profile p {
+  margin: 0;
+  line-height: 1.45;
+}
+.profile-id {
+  padding: 20px 22px;
+  color: var(--muted);
+}
+.intro .profile .profile-title {
+  color: var(--ink);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.intro .profile .profile-role {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--blue);
+  font-size: 15px;
+}
+.profile dl {
+  flex: 1;
+  display: grid;
+  grid-auto-rows: 1fr;
+}
+.profile dl div {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 12px;
+  align-content: center;
+  padding: 14px 22px;
+  border-top: 1px solid var(--line);
+}
+.profile dt {
+  color: var(--muted);
+  font-size: 15px;
+}
+.profile dd {
+  margin: 0;
+  line-height: 1.4;
+}
+.profile dd span:not(.dot) {
+  display: block;
+  color: var(--muted);
+  font-size: 15px;
 }
 @media (max-width: 760px) {
-  .intro .photo {
-    order: -1;
-    height: 225px;
+  .profile dl {
+    grid-auto-rows: auto;
   }
+  .profile dl div {
+    grid-template-columns: 92px 1fr;
+    padding: 14px 18px;
+  }
+}
+.profile .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+  vertical-align: 2px;
 }
 .photo {
   overflow: hidden;
