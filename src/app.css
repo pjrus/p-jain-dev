@@ -474,8 +474,8 @@ footer {
   padding-top: clamp(56px, 8vh, 110px);
 }
 .intro section {
-  grid-template-columns: minmax(0, 62ch) minmax(320px, 1fr);
-  gap: clamp(40px, 6vw, 96px);
+  grid-template-columns: minmax(0, 1fr) clamp(240px, 26vw, 380px);
+  gap: clamp(40px, 5vw, 80px);
   align-items: stretch;
   margin-bottom: 0;
 }
@@ -483,7 +483,6 @@ footer {
   margin: 0 0 clamp(26px, 4vh, 54px);
 }
 .intro p {
-  max-width: 62ch;
   line-height: 1.65;
 }
 .intro .photo {
@@ -498,6 +497,9 @@ footer {
 }
 .intro .photo:hover img {
   transform: none;
+}
+.intro .photo img {
+  object-position: 50% 22%;
 }
 @media (max-width: 760px) {
   .intro .photo {
