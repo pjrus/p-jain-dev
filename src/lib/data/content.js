@@ -184,3 +184,66 @@ export const skills = {
   "Systems and hardware": ["Arduino", "Haskell", "Docker & Linux VPS"],
   Accessibility: ["WCAG & Accessibility", "User Research"],
 };
+
+// About page timeline. Facts only: no awards or metrics that aren't on the résumé.
+export const milestones = [
+  {
+    date: "Dec 2023",
+    title: "Finished VCE with an ATAR of 90.15",
+    detail: "Viewbank College, Rosanna.",
+  },
+  {
+    date: "Jan 2024",
+    title: "Started Computer Science at Monash",
+    detail: "Bachelor of Computer Science with a Mathematics minor.",
+  },
+  {
+    date: "Mar 2025",
+    title: "Joined the Monash Assistive Technology Team",
+    detail:
+      "Designed and tested tactile display parts for blind and low-vision users.",
+  },
+  {
+    date: "Aug 2025",
+    title: "Took the lead on the Tactile Display Project",
+    detail:
+      "Became Project Coordinator for a low-cost refreshable Braille display.",
+  },
+  {
+    date: "Feb 2026",
+    title: "Built Skilliton at UniHack 2026",
+    detail:
+      "A skill exchange where a Gemini assistant suggests who could teach you.",
+    project: "skilliton",
+  },
+  {
+    date: "Mar 2026",
+    title: "Started rebuilding Ocean Connect’s website",
+    detail: "Volunteer redesign, approved by the Ocean Connect team.",
+  },
+  {
+    date: "Apr 2026",
+    title: "Released the Braille Keyboard Visualiser",
+    detail:
+      "A 3D model to compare keyboard layouts before building a prototype.",
+    project: "braille-visualiser",
+  },
+  {
+    date: "Jun 2026",
+    title: "Full-stack internship at PlasmIT Vector",
+    detail:
+      "Built mobile and Next.js apps across the interface, backend and database.",
+  },
+  {
+    date: "Sep 2026",
+    title: "Launched Inkboard",
+    detail: "A local-first canvas for handwriting, notes and PDF annotation.",
+    project: "inkboard",
+  },
+  {
+    date: "Jul 2027",
+    title: "Graduating from Monash",
+    detail: "Looking for graduate full-stack roles in Melbourne.",
+    upcoming: true,
+  },
+];

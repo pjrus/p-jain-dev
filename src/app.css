@@ -1102,142 +1102,129 @@ nav a[aria-current="page"]:after {
   color: white;
   font-size: 14px;
 }
-.chart ol {
+.milestones,
+.milestones ol {
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.chart-row {
+.year-group {
   display: grid;
-  grid-template-columns: minmax(220px, 30%) 1fr;
+  grid-template-columns: minmax(160px, 24%) 1fr;
   gap: 32px;
-  align-items: center;
-}
-.chart li {
   border-top: 1px solid var(--line);
-  padding: 16px 0;
+  padding-top: 28px;
 }
-.chart-label h3 {
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.3;
-}
-.about .chart-label p {
-  margin: 2px 0 0;
-  font-size: 14px;
+.year {
+  position: sticky;
+  top: 14vh;
+  align-self: start;
+  font: 400 clamp(48px, 5vw, 80px)/1 News;
+  letter-spacing: -0.05em;
   color: var(--muted);
 }
-.chart-track {
+.year-group:has(.milestone:hover) .year {
+  color: var(--ink);
+}
+.year-group > ol {
   position: relative;
-  height: 14px;
-  align-self: stretch;
-  /* quarter gridlines */
-  background: repeating-linear-gradient(
-    to right,
-    var(--line) 0 1px,
-    transparent 1px calc(100% / var(--quarters))
-  );
+  border-left: 1px solid var(--line);
+  padding-bottom: 40px;
 }
-.chart li .chart-track {
-  margin-block: -16px;
-  height: auto;
+.milestone {
+  position: relative;
+  padding: 0 0 36px 32px;
+  max-width: 60ch;
 }
-.chart-track:after {
+.milestone:before {
   content: "";
   position: absolute;
-  inset-block: 0;
-  left: var(--now);
-  border-left: 1px dashed var(--blue);
-}
-.bar {
-  position: absolute;
-  top: 50%;
-  height: 12px;
-  margin-top: -6px;
-  border-radius: 99px;
+  left: -5px;
+  top: 0.5em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
   background: var(--blue);
-  transform-origin: left;
+  box-shadow: 0 0 0 4px var(--paper);
 }
-.bar.ongoing {
-  border-radius: 99px 0 0 99px;
-  background: linear-gradient(to right, var(--blue) 70%, transparent);
+.milestone.upcoming:before {
+  background: var(--paper);
+  box-shadow:
+    inset 0 0 0 1.5px var(--blue),
+    0 0 0 4px var(--paper);
 }
-.chart li:hover .bar {
-  background-color: var(--primary);
-}
-.chart-axis {
-  padding-bottom: 10px;
-}
-.chart-axis .chart-track {
-  background: none;
-  height: 20px;
-}
-.chart-axis .chart-track:after {
-  display: none;
-}
-.chart-axis span,
-.chart-axis b {
-  position: absolute;
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
+.when {
+  display: block;
+  font-size: 14px;
   color: var(--muted);
-  transform: translateX(-50%);
-  white-space: nowrap;
+  min-height: 0;
 }
-.chart-axis span:first-child {
-  transform: none;
-}
-.chart-axis span:last-of-type {
-  transform: translateX(-100%);
-}
-.chart-axis b {
-  left: var(--now);
-  color: var(--blue);
+.milestone h4 {
+  margin: 2px 0 4px;
+  font-size: clamp(20px, 1.6vw, 25px);
   font-weight: 600;
-  top: -22px;
-  transform: translateX(-100%);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .bar {
-    animation: grow 0.9s var(--ease) both;
-  }
-  .chart li:nth-child(2) .bar {
-    animation-delay: 0.08s;
-  }
-  .chart li:nth-child(3) .bar {
-    animation-delay: 0.16s;
-  }
-  .chart li:nth-child(4) .bar {
-    animation-delay: 0.24s;
-  }
-  .chart li:nth-child(5) .bar {
-    animation-delay: 0.32s;
-  }
-  .chart li:nth-child(6) .bar {
-    animation-delay: 0.4s;
-  }
-  @keyframes grow {
-    from {
-      transform: scaleX(0);
+.about .milestone p {
+  margin: 0;
+  color: var(--muted);
+}
+.milestone .text {
+  color: var(--blue);
+  min-height: 36px;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .year-group {
+      view-timeline: --year block;
+    }
+    .year-group > ol:before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 -1px;
+      width: 1px;
+      background: var(--blue);
+      transform-origin: top;
+      animation: fill linear both;
+      animation-timeline: --year;
+      animation-range: cover 15% cover 65%;
+    }
+    .year {
+      animation: lit linear both;
+      animation-timeline: --year;
+    }
+    @keyframes fill {
+      from {
+        transform: scaleY(0);
+      }
+    }
+    @keyframes lit {
+      30%,
+      70% {
+        color: var(--ink);
+      }
+    }
+    .milestone {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    @keyframes rise {
+      from {
+        opacity: 0.25;
+        transform: translateY(16px);
+      }
     }
   }
 }
 @media (max-width: 760px) {
-  .chart-row {
+  .year-group {
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 16px;
   }
-  .chart-axis > div:first-child,
-  .chart-axis span:not(.year) {
-    display: none;
-  }
-  .chart-axis span.year:last-of-type {
-    display: block;
-  }
-  .chart li .chart-track {
-    margin: 0;
-    height: 14px;
+  .year {
+    position: static;
   }
 }
 .skill-groups > div {

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { experience, projects, skills } from "../lib/data/content";
+import { milestones, projects, skills } from "../lib/data/content";
 import { pageHead } from "../lib/head";
 export const Route = createFileRoute("/about")({
   head: () =>
@@ -11,75 +11,43 @@ export const Route = createFileRoute("/about")({
     ),
   component: About,
 });
-const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
-const now = new Date();
-const thisMonth = now.getFullYear() * 12 + now.getMonth();
-function month(text: string) {
-  const [name, year] = text.split(" ");
-  return Number(year) * 12 + MONTHS.indexOf(name);
+const years = new Map<string, typeof milestones>();
+for (const m of milestones) {
+  const year = m.date.split(" ")[1];
+  years.set(year, [...(years.get(year) ?? []), m]);
 }
-// Months as year*12 + index; a role's end is exclusive.
-const roles = experience
-  .map((e) => {
-    const [from, to] = e.period.split(" – ");
-    const ongoing = to === "present";
-    return {
-      ...e,
-      ongoing,
-      start: month(from),
-      end: ongoing ? thisMonth + 1 : month(to) + 1,
-    };
-  })
-  .sort((a, b) => a.start - b.start);
-const first = Math.floor(roles[0].start / 12) * 12;
-const last = Math.ceil(Math.max(...roles.map((r) => r.end)) / 3) * 3;
-const span = last - first;
-const pct = (m: number) => `${((m - first) / span) * 100}%`;
-const ticks = Array.from({ length: span / 3 + 1 }, (_, i) => first + i * 3);
 function Timeline() {
-  const vars = {
-    "--quarters": span / 3,
-    "--now": pct(thisMonth + 1),
-  } as React.CSSProperties;
   return (
-    <div className="chart" style={vars}>
-      <div className="chart-row chart-axis" aria-hidden="true">
-        <div />
-        <div className="chart-track">
-          {ticks.map((t) => (
-            <span
-              key={t}
-              style={{ left: pct(t) }}
-              className={t % 12 ? undefined : "year"}
-            >
-              {t % 12 ? MONTHS[t % 12] : Math.floor(t / 12)}
-            </span>
-          ))}
-          <b>Now</b>
-        </div>
-      </div>
-      <ol>
-        {roles.map((r) => (
-          <li className="chart-row" key={r.role}>
-            <div className="chart-label">
-              <h3>{r.role}</h3>
-              <p>
-                {r.organisation} · {r.period}
-              </p>
-            </div>
-            <div className="chart-track" aria-hidden="true">
-              <span
-                className={r.ongoing ? "bar ongoing" : "bar"}
-                style={{
-                  left: pct(r.start),
-                  width: `${((r.end - r.start) / span) * 100}%`,
-                }}
-              />
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
+    <ol className="milestones">
+      {[...years].map(([year, items]) => (
+        <li key={year} className="year-group">
+          <h3 className="year">{year}</h3>
+          <ol>
+            {items.map((m) => {
+              const project = projects.find((p) => p.id === m.project);
+              return (
+                <li
+                  key={m.title}
+                  className={m.upcoming ? "milestone upcoming" : "milestone"}
+                >
+                  <span className="when">
+                    {m.date.split(" ")[0]}
+                    {m.upcoming && " · upcoming"}
+                  </span>
+                  <h4>{m.title}</h4>
+                  <p>{m.detail}</p>
+                  {project?.visit && (
+                    <a className="text" href={project.visit}>
+                      See {project.title} <ArrowUpRight />
+                    </a>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </li>
+      ))}
+    </ol>
   );
 }
 function About() {
@@ -141,7 +109,7 @@ function About() {
           <figcaption>Dharamshala, India</figcaption>
         </figure>
       </section>
-      <h2>Experience</h2>
+      <h2>Milestones</h2>
       <Timeline />
       <h2>Skills</h2>
       <dl className="skill-groups">
