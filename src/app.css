@@ -1264,6 +1264,3 @@ nav a[aria-current="page"]:after {
     padding: 18px 20px;
   }
 }
-.milestones + .text {
-  margin-top: 56px;
-}

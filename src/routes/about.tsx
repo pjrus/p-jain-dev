@@ -127,9 +127,6 @@ function About() {
       </section>
       <h2>Milestones</h2>
       <Timeline />
-      <a className="text" href="/#contact">
-        Get in touch <ArrowUpRight />
-      </a>
     </main>
   );
 }
