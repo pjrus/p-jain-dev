@@ -41,11 +41,11 @@ The combination — hardware-adjacent assistive technology, real production empl
 
 ## Capabilities and Constraints
 
-**Current implementation:** a prerendered SvelteKit site with dedicated home, About and blog routes. The homepage composes the hero, selected work, experience log and contact sections; `src/lib/data/content.js` is the single source of truth for project and experience data; `src/app.css` holds the token layer and shared styling. Reusable components live in `src/lib/components/`.
+**Current implementation:** TanStack Start prerenders the homepage and About route. Project and experience data live in `src/lib/data/content.js`, shared styles in `src/app.css` and route components in `src/routes/`.
 
 **Content model:** each project carries `title`, `description`, `problem`, `architecture`, `outcome`, `image`, `alt`, `tags`, and optional `github` / `visit` links. The problem/architecture/outcome triad is deliberate depth — future surfaces should use it rather than reduce projects to blurbs. Each experience entry carries `period`, `role`, `organisation`, `location`, and `summary`.
 
-**Planned:** a writing/blog section — posts on accessibility, assistive technology, and engineering. This will introduce real routes to a currently single-page app, so it needs an index, per-post routes, and a content pipeline. **Open decision:** the routing and content approach for this (client-side routing vs. adopting SvelteKit; markdown pipeline vs. otherwise) is not settled and must not be assumed.
+**Planned:** A writing section covering accessibility, assistive technology and engineering. The publishing workflow remains undecided.
 
 **Explicitly not planned:** per-project case-study pages and a revived algorithm-visualiser playground were considered and are not on the roadmap. Do not build toward them.
 
@@ -79,7 +79,7 @@ The combination — hardware-adjacent assistive technology, real production empl
 2. **The one-minute skim is the design target.** A hiring visitor must leave with the right impression without scrolling to the end. Depth rewards the interested; it is never the price of the basics.
 3. **Accessibility is the proof, not the pitch.** The site is the first artefact of his accessibility work a visitor encounters. If it fails its own standard, the positioning collapses.
 4. **Specific beats impressive.** Named projects, real stacks, actual roles and dates. The tactile display work and healthcare employment are the differentiators — surface them, don't bury them in a uniform grid.
-5. **Content is data.** `src/data/content.js` stays the single source of truth. New surfaces consume the content model; they do not hard-code copy that belongs in it.
+5. **Content is data.** `src/lib/data/content.js` stays the single source of truth. New surfaces consume the content model; they do not hard-code copy that belongs in it.
 
 ## Accessibility & Inclusion
 

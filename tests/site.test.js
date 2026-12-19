@@ -1,80 +1,157 @@
 // @ts-nocheck
-import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
-import test from 'node:test';
-import { buildContactMailto, validateContact } from '../src/lib/contact.js';
-import { clamp01 } from '../src/lib/scroll.js';
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import test from "node:test";
+import { buildContactMailto, validateContact } from "../src/lib/contact.js";
 
-const ROOT = path.resolve(import.meta.dirname, '..');
-const BUILD_DIR = path.join(ROOT, 'build');
+const ROOT = path.resolve(import.meta.dirname, "..");
+const BUILD_DIR = path.join(ROOT, "dist/client");
 
-test('validateContact rejects missing or invalid fields', () => {
-  const empty = validateContact({ name: '   ', email: 'not-an-email', message: '' });
+test("validateContact rejects missing or invalid fields", () => {
+  const empty = validateContact({
+    name: "   ",
+    email: "not-an-email",
+    message: "",
+  });
   assert.equal(empty.valid, false);
   assert.ok(empty.nameError);
   assert.ok(empty.emailError);
   assert.ok(empty.messageError);
 });
 
-test('validateContact trims valid fields and buildContactMailto encodes URI components', () => {
+test("validateContact trims valid fields and buildContactMailto encodes URI components", () => {
   const res = validateContact({
-    name: '  Ada Lovelace ',
-    email: ' ada@example.com ',
-    message: 'Hello & welcome!',
+    name: "  Ada Lovelace ",
+    email: " ada@example.com ",
+    message: "Hello & welcome!",
   });
   assert.equal(res.valid, true);
   assert.deepEqual(res.trimmed, {
-    name: 'Ada Lovelace',
-    email: 'ada@example.com',
-    message: 'Hello & welcome!',
+    name: "Ada Lovelace",
+    email: "ada@example.com",
+    message: "Hello & welcome!",
   });
 
   const href = buildContactMailto(res.trimmed);
-  assert.ok(href.startsWith('mailto:paarangatj@gmail.com?subject='));
-  assert.ok(href.includes('Portfolio%20enquiry%20from%20Ada%20Lovelace'));
-  assert.ok(href.includes('Hello%20%26%20welcome!'));
-  assert.ok(href.includes('Email%3A%20ada%40example.com'));
+  assert.ok(href.startsWith("mailto:paarangatj@gmail.com?subject="));
+  assert.ok(href.includes("Portfolio%20enquiry%20from%20Ada%20Lovelace"));
+  assert.ok(href.includes("Hello%20%26%20welcome!"));
+  assert.ok(href.includes("Email%3A%20ada%40example.com"));
 });
 
-test('clamp01 constrains scroll progress to [0, 1]', () => {
-  assert.equal(clamp01(-0.5), 0);
-  assert.equal(clamp01(0.42), 0.42);
-  assert.equal(clamp01(1.5), 1);
-});
+test("built static site includes routes and has no blog or scrollcraft leftovers", () => {
+  assert.ok(
+    fs.existsSync(BUILD_DIR),
+    "Expected dist/client/ directory — run `npm run build` first",
+  );
 
-test('built static site includes routes and has no blog or scrollcraft leftovers', () => {
-  assert.ok(fs.existsSync(BUILD_DIR), 'Expected build/ directory — run `npm run build` first');
-
-  const indexHtml = fs.readFileSync(path.join(BUILD_DIR, 'index.html'), 'utf8');
-  const aboutHtml = fs.readFileSync(path.join(BUILD_DIR, 'about.html'), 'utf8');
-  const sitemapXml = fs.readFileSync(path.join(BUILD_DIR, 'sitemap.xml'), 'utf8');
-  const robotsTxt = fs.readFileSync(path.join(BUILD_DIR, 'robots.txt'), 'utf8');
+  const indexHtml = fs.readFileSync(path.join(BUILD_DIR, "index.html"), "utf8");
+  const aboutHtml = fs.readFileSync(
+    path.join(BUILD_DIR, "about/index.html"),
+    "utf8",
+  );
+  const sitemapXml = fs.readFileSync(
+    path.join(BUILD_DIR, "sitemap.xml"),
+    "utf8",
+  );
+  const robotsTxt = fs.readFileSync(path.join(BUILD_DIR, "robots.txt"), "utf8");
 
   for (const [name, html] of [
-    ['index.html', indexHtml],
-    ['about.html', aboutHtml],
+    ["index.html", indexHtml],
+    ["about/index.html", aboutHtml],
   ]) {
-    assert.ok(!html.includes('scrollcraft'), `${name} should not reference scrollcraft`);
+    assert.ok(
+      !html.includes("scrollcraft"),
+      `${name} should not reference scrollcraft`,
+    );
   }
 
-  assert.equal(fs.existsSync(path.join(BUILD_DIR, 'blog.html')), false, 'blog.html should not be prerendered');
-  assert.ok(robotsTxt.includes('Sitemap: https://www.p-jain.dev/sitemap.xml'));
-  assert.ok(sitemapXml.includes('<loc>https://www.p-jain.dev</loc>'));
-  assert.ok(sitemapXml.includes('<loc>https://www.p-jain.dev/about</loc>'));
-  assert.equal(sitemapXml.includes('/blog'), false, 'sitemap.xml should not include /blog');
+  assert.equal(
+    fs.existsSync(path.join(BUILD_DIR, "blog.html")),
+    false,
+    "blog.html should not be prerendered",
+  );
+  assert.ok(robotsTxt.includes("Sitemap: https://www.p-jain.dev/sitemap.xml"));
+  assert.ok(sitemapXml.includes("<loc>https://www.p-jain.dev</loc>"));
+  assert.ok(sitemapXml.includes("<loc>https://www.p-jain.dev/about</loc>"));
+  assert.equal(
+    sitemapXml.includes("/blog"),
+    false,
+    "sitemap.xml should not include /blog",
+  );
 
   const heroMatch = indexHtml.match(/<h1[^>]*id="hero-title"[\s\S]*?<\/h1>/);
-  assert.ok(heroMatch, 'index.html should include #hero-title');
+  assert.ok(heroMatch, "index.html should include #hero-title");
   assert.ok(
-    heroMatch[0].includes('Paarangat Jain, developer in Melbourne.'),
-    '#hero-title should render plain heading text without span splitting'
+    heroMatch[0].replace(/<[^>]+>/g, "").includes("Paarangat Jain"),
+    "#hero-title should render plain heading text with the full name",
   );
 
-  assert.equal(indexHtml.includes('Pomo App'), false, 'index.html should hide the Pomo App project while unfeatured');
   assert.equal(
-    fs.existsSync(path.join(BUILD_DIR, 'images', 'pomo-app.svg')),
-    true,
-    'build/images/pomo-app.svg should be kept in build output'
+    indexHtml.includes("Pomo App"),
+    false,
+    "index.html should hide the Pomo App project while unfeatured",
   );
+  assert.equal(
+    fs.existsSync(path.join(BUILD_DIR, "images", "pomo-app.svg")),
+    true,
+    "dist/client/images/pomo-app.svg should be kept in build output",
+  );
+});
+
+test("Pages artifact contains all public assets referenced by both routes", () => {
+  for (const name of ["index.html", "about/index.html"]) {
+    const html = fs.readFileSync(path.join(BUILD_DIR, name), "utf8");
+    for (const [, asset] of html.matchAll(
+      /(?:href|src)="(\/(?:assets|images)\/[^"]+|\/[^"]+\.pdf)"/g,
+    )) {
+      assert.ok(fs.existsSync(path.join(BUILD_DIR, asset)), asset);
+    }
+    assert.match(html, /<title>[^<]*Paarangat Jain/);
+  }
+  assert.equal(
+    fs.readFileSync(path.join(BUILD_DIR, "CNAME"), "utf8").trim(),
+    "www.p-jain.dev",
+  );
+  assert.ok(fs.existsSync(path.join(BUILD_DIR, "404.html")));
+});
+
+test("Homepage exposes the portrait, experience timeline and separate contact section", () => {
+  const html = fs.readFileSync(path.join(BUILD_DIR, "index.html"), "utf8");
+  assert.match(html, /class="portrait"[^>]*href="\/about"/);
+  assert.match(html, /class="timeline"/);
+  assert.ok(!html.includes("<details"));
+  assert.ok(
+    html.indexOf('id="contact"') > 0 &&
+      html.indexOf('id="contact"') < html.indexOf("<footer"),
+  );
+  assert.match(html, /download=""/);
+});
+
+test("Summit leads straight into skills and the featured project cards", () => {
+  const html = fs.readFileSync(path.join(BUILD_DIR, "index.html"), "utf8");
+  assert.doesNotMatch(html, /ranges(-small)?\.webp|pinned-chapters/);
+  const hero = html.indexOf('class="hero summit"');
+  const skills = html.indexOf('class="skills"');
+  const track = html.indexOf('id="project-track"');
+  assert.ok(hero >= 0 && hero < skills && skills < track);
+  const strip = html.slice(skills, track);
+  assert.equal(strip.match(/<ul/g)?.length, 2);
+  assert.match(strip, /<ul aria-hidden="true"/);
+  assert.equal(html.match(/class="project"/g)?.length, 4);
+});
+test("About includes graduation and MATT responsibilities", () => {
+  const html = fs.readFileSync(
+    path.join(BUILD_DIR, "about/index.html"),
+    "utf8",
+  );
+  for (const fact of [
+    "July 2027",
+    "minor in Mathematics",
+    "Tactile Display Project",
+    "digital experience",
+    "deep learning",
+  ])
+    assert.ok(html.includes(fact), fact);
 });

@@ -10,7 +10,7 @@ export function validateContact({ name, email, message }) {
   const nameError = trimmedName ? '' : 'Write your name.';
   const emailError = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)
     ? ''
-    : 'Write an email address with an @ symbol.';
+    : 'Enter a complete email address, such as name@example.com.';
   const messageError = trimmedMessage
     ? ''
     : 'Write a short note about what you would like to discuss.';

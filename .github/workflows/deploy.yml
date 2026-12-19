@@ -43,7 +43,7 @@ jobs:
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: build
+          path: dist/client
 
   deploy:
     name: Deploy website
