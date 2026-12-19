@@ -470,6 +470,23 @@ footer {
 .about h2 {
   margin: 80px 0 32px;
 }
+.intro {
+  padding-top: clamp(72px, 10vh, 140px);
+}
+.intro section {
+  margin-bottom: 0;
+}
+.intro h2 {
+  margin: 0 0 20px;
+}
+.intro .photo {
+  height: min(54svh, 465px);
+}
+@media (max-width: 760px) {
+  .intro .photo {
+    height: 225px;
+  }
+}
 .photo {
   overflow: hidden;
   height: min(72svh, 620px);
@@ -550,7 +567,7 @@ footer {
     gap: 44px;
   }
   .photo {
-    position: static;
+    position: relative;
     height: 300px;
   }
   .about h1 em {
