@@ -471,19 +471,37 @@ footer {
   margin: 80px 0 32px;
 }
 .intro {
-  padding-top: clamp(72px, 10vh, 140px);
+  padding-top: clamp(56px, 8vh, 110px);
 }
 .intro section {
+  --gap: clamp(14px, 1.6vw, 28px);
+  grid-template-columns: 1fr calc((100% - 2 * var(--gap)) / 3);
+  gap: var(--gap);
   margin-bottom: 0;
 }
 .intro h2 {
-  margin: 0 0 20px;
+  margin: 0 0 clamp(26px, 4vh, 54px);
+}
+.intro p {
+  max-width: 62ch;
+  line-height: 1.65;
 }
 .intro .photo {
-  height: min(54svh, 465px);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--line);
+  transition: border-color 0.2s;
+}
+.intro .photo:hover {
+  border-color: var(--edge);
+}
+.intro .photo:hover img {
+  transform: none;
 }
 @media (max-width: 760px) {
   .intro .photo {
+    order: -1;
+    aspect-ratio: auto;
     height: 225px;
   }
 }
@@ -568,6 +586,7 @@ footer {
   }
   .photo {
     position: relative;
+    top: auto;
     height: 300px;
   }
   .about h1 em {
@@ -968,6 +987,7 @@ footer {
     font-size: 15px;
   }
 }
+#about,
 #projects,
 #experience > .wrap {
   border-bottom: 1px solid var(--line);
