@@ -1102,66 +1102,105 @@ nav a[aria-current="page"]:after {
   color: white;
   font-size: 14px;
 }
-.milestones,
-.milestones ol {
+.milestones {
+  --dot: 11px;
+  position: relative;
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 8px 0;
 }
-.year-group {
-  display: grid;
-  grid-template-columns: minmax(160px, 24%) 1fr;
-  gap: 32px;
-  border-top: 1px solid var(--line);
-  padding-top: 28px;
+.milestones:before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--line);
 }
 .year {
-  position: sticky;
-  top: 14vh;
-  align-self: start;
-  font: 400 clamp(48px, 5vw, 80px)/1 News;
-  letter-spacing: -0.05em;
-  color: var(--muted);
-}
-.year-group:has(.milestone:hover) .year {
-  color: var(--ink);
-}
-.year-group > ol {
   position: relative;
-  border-left: 1px solid var(--line);
-  padding-bottom: 40px;
+  display: flex;
+  justify-content: center;
+  margin: 40px 0 8px;
+}
+.year:first-child {
+  margin-top: 0;
+}
+.year h3 {
+  padding: 4px 16px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 .milestone {
   position: relative;
-  padding: 0 0 36px 32px;
-  max-width: 60ch;
+  display: flex;
+  width: 50%;
+  padding-right: 48px;
+  justify-content: flex-end;
+  margin-block: 12px;
 }
+.milestone.right {
+  margin-left: 50%;
+  padding: 0 0 0 48px;
+  justify-content: flex-start;
+}
+/* dot on the spine, level with the card's centre */
 .milestone:before {
   content: "";
   position: absolute;
-  left: -5px;
-  top: 0.5em;
-  width: 9px;
-  height: 9px;
+  top: 50%;
+  right: calc(var(--dot) / -2);
+  width: var(--dot);
+  height: var(--dot);
+  margin-top: calc(var(--dot) / -2);
   border-radius: 50%;
   background: var(--blue);
-  box-shadow: 0 0 0 4px var(--paper);
+  box-shadow: 0 0 0 5px var(--paper);
+  z-index: 1;
+}
+.milestone.right:before {
+  right: auto;
+  left: calc(var(--dot) / -2);
 }
 .milestone.upcoming:before {
   background: var(--paper);
   box-shadow:
-    inset 0 0 0 1.5px var(--blue),
-    0 0 0 4px var(--paper);
+    inset 0 0 0 2px var(--blue),
+    0 0 0 5px var(--paper);
+}
+.milestone article {
+  width: min(100%, 440px);
+  padding: 22px 26px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition: border-color 0.2s;
+}
+.milestone article:hover {
+  border-color: var(--edge);
+}
+.milestone.upcoming article {
+  border-style: dashed;
 }
 .when {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 14px;
-  color: var(--muted);
-  min-height: 0;
+  font-weight: 600;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+.when svg {
+  width: 17px;
+  height: 17px;
 }
 .milestone h4 {
-  margin: 2px 0 4px;
-  font-size: clamp(20px, 1.6vw, 25px);
+  margin: 10px 0 4px;
+  font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.25;
@@ -1169,81 +1208,62 @@ nav a[aria-current="page"]:after {
 .about .milestone p {
   margin: 0;
   color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
 }
 .milestone .text {
+  margin-top: 8px;
   color: var(--blue);
   min-height: 36px;
+  font-size: 15px;
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .year-group {
-      view-timeline: --year block;
-    }
-    .year-group > ol:before {
-      content: "";
-      position: absolute;
-      inset: 0 auto 0 -1px;
-      width: 1px;
-      background: var(--blue);
-      transform-origin: top;
-      animation: fill linear both;
-      animation-timeline: --year;
-      animation-range: cover 15% cover 65%;
-    }
-    .year {
-      animation: lit linear both;
-      animation-timeline: --year;
-    }
-    @keyframes fill {
-      from {
-        transform: scaleY(0);
-      }
-    }
-    @keyframes lit {
-      30%,
-      70% {
-        color: var(--ink);
-      }
-    }
-    .milestone {
-      animation: rise linear both;
+    .milestone article {
+      animation: slide-left linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 60%;
+      animation-range: entry 0% entry 70%;
     }
-    @keyframes rise {
+    .milestone.right article {
+      animation-name: slide-right;
+    }
+    @keyframes slide-left {
       from {
-        opacity: 0.25;
-        transform: translateY(16px);
+        opacity: 0;
+        transform: translateX(-24px);
+      }
+    }
+    @keyframes slide-right {
+      from {
+        opacity: 0;
+        transform: translateX(24px);
       }
     }
   }
 }
 @media (max-width: 760px) {
-  .year-group {
-    grid-template-columns: 1fr;
-    gap: 16px;
+  .milestones:before {
+    left: 6px;
   }
   .year {
-    position: static;
+    justify-content: flex-start;
+  }
+  .milestone,
+  .milestone.right {
+    width: auto;
+    margin-left: 6px;
+    padding: 0 0 0 28px;
+    justify-content: flex-start;
+  }
+  .milestone:before,
+  .milestone.right:before {
+    right: auto;
+    left: calc(var(--dot) / -2);
+  }
+  .milestone article {
+    padding: 18px 20px;
   }
 }
-.skill-groups > div {
-  border-top: 1px solid var(--line);
-  padding: 18px 0;
-  display: grid;
-  grid-template-columns: minmax(155px, 24%) 1fr;
-  gap: 16px;
-}
-.skill-groups dt {
-  font-weight: 600;
-}
-.skill-groups dd {
-  margin: 0;
-  color: var(--muted);
-}
-@media (max-width: 600px) {
-  .skill-groups > div {
-    grid-template-columns: 1fr;
-    gap: 5px;
-  }
+.milestones + .text {
+  margin-top: 56px;
 }

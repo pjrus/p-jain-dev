@@ -1,52 +1,68 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
-import { milestones, projects, skills } from "../lib/data/content";
+import {
+  ArrowUpRight,
+  BriefcaseBusiness,
+  Code,
+  GraduationCap,
+  Users,
+} from "lucide-react";
+import { milestones, projects } from "../lib/data/content";
 import { pageHead } from "../lib/head";
 export const Route = createFileRoute("/about")({
   head: () =>
     pageHead(
       "About Paarangat Jain",
-      "My work on assistive technology at Monash University, education and technical skills.",
+      "My work on assistive technology at Monash University, and milestones from school to graduation.",
       "/about",
     ),
   component: About,
 });
-const years = new Map<string, typeof milestones>();
-for (const m of milestones) {
-  const year = m.date.split(" ")[1];
-  years.set(year, [...(years.get(year) ?? []), m]);
-}
+const icons = {
+  study: GraduationCap,
+  work: BriefcaseBusiness,
+  lead: Users,
+  project: Code,
+};
 function Timeline() {
+  let year = "";
   return (
     <ol className="milestones">
-      {[...years].map(([year, items]) => (
-        <li key={year} className="year-group">
-          <h3 className="year">{year}</h3>
-          <ol>
-            {items.map((m) => {
-              const project = projects.find((p) => p.id === m.project);
-              return (
-                <li
-                  key={m.title}
-                  className={m.upcoming ? "milestone upcoming" : "milestone"}
-                >
-                  <span className="when">
-                    {m.date.split(" ")[0]}
-                    {m.upcoming && " · upcoming"}
-                  </span>
-                  <h4>{m.title}</h4>
-                  <p>{m.detail}</p>
-                  {project?.visit && (
-                    <a className="text" href={project.visit}>
-                      See {project.title} <ArrowUpRight />
-                    </a>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-        </li>
-      ))}
+      {milestones.flatMap((m, i) => {
+        const project = projects.find((p) => p.id === m.project);
+        const Icon = icons[m.kind as keyof typeof icons];
+        const items = [];
+        const y = m.date.split(" ")[1];
+        if (y !== year) {
+          year = y;
+          items.push(
+            <li className="year" key={year}>
+              <h3>{year}</h3>
+            </li>,
+          );
+        }
+        items.push(
+          <li
+            key={m.title}
+            className={`milestone ${i % 2 ? "right" : "left"}${m.upcoming ? " upcoming" : ""}`}
+          >
+            <article>
+              <span className="when">
+                <Icon aria-hidden="true" />
+                {m.date}
+                {m.upcoming && " · upcoming"}
+              </span>
+              <h4>{m.title}</h4>
+              <p>{m.detail}</p>
+              {project?.visit && (
+                <a className="text" href={project.visit}>
+                  See {project.title} <ArrowUpRight />
+                </a>
+              )}
+            </article>
+          </li>,
+        );
+        return items;
+      })}
     </ol>
   );
 }
@@ -111,15 +127,6 @@ function About() {
       </section>
       <h2>Milestones</h2>
       <Timeline />
-      <h2>Skills</h2>
-      <dl className="skill-groups">
-        {Object.entries(skills).map(([group, items]) => (
-          <div key={group}>
-            <dt>{group}</dt>
-            <dd>{items.join(" · ")}</dd>
-          </div>
-        ))}
-      </dl>
       <a className="text" href="/#contact">
         Get in touch <ArrowUpRight />
       </a>

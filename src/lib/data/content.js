@@ -169,48 +169,37 @@ export const experience = [
   },
 ];
 
-export const skills = {
-  "Web and data": [
-    "TypeScript",
-    "React",
-    "Next.js",
-    "SvelteKit",
-    "Three.js",
-    "IndexedDB & CRDTs",
-    "SQL & MongoDB",
-  ],
-  Mobile: ["React Native", "Expo"],
-  "Applied AI": ["Python", "Gemini & Genkit"],
-  "Systems and hardware": ["Arduino", "Haskell", "Docker & Linux VPS"],
-  Accessibility: ["WCAG & Accessibility", "User Research"],
-};
-
 // About page timeline. Facts only: no awards or metrics that aren't on the résumé.
 export const milestones = [
   {
     date: "Dec 2023",
+    kind: "study",
     title: "Finished VCE with an ATAR of 90.15",
     detail: "Viewbank College, Rosanna.",
   },
   {
     date: "Jan 2024",
+    kind: "study",
     title: "Started Computer Science at Monash",
     detail: "Bachelor of Computer Science with a Mathematics minor.",
   },
   {
     date: "Mar 2025",
+    kind: "work",
     title: "Joined the Monash Assistive Technology Team",
     detail:
       "Designed and tested tactile display parts for blind and low-vision users.",
   },
   {
     date: "Aug 2025",
+    kind: "lead",
     title: "Took the lead on the Tactile Display Project",
     detail:
       "Became Project Coordinator for a low-cost refreshable Braille display.",
   },
   {
     date: "Feb 2026",
+    kind: "project",
     title: "Built Skilliton at UniHack 2026",
     detail:
       "A skill exchange where a Gemini assistant suggests who could teach you.",
@@ -218,11 +207,13 @@ export const milestones = [
   },
   {
     date: "Mar 2026",
+    kind: "work",
     title: "Started rebuilding Ocean Connect’s website",
     detail: "Volunteer redesign, approved by the Ocean Connect team.",
   },
   {
     date: "Apr 2026",
+    kind: "project",
     title: "Released the Braille Keyboard Visualiser",
     detail:
       "A 3D model to compare keyboard layouts before building a prototype.",
@@ -230,18 +221,21 @@ export const milestones = [
   },
   {
     date: "Jun 2026",
+    kind: "work",
     title: "Full-stack internship at PlasmIT Vector",
     detail:
       "Built mobile and Next.js apps across the interface, backend and database.",
   },
   {
     date: "Sep 2026",
+    kind: "project",
     title: "Launched Inkboard",
     detail: "A local-first canvas for handwriting, notes and PDF annotation.",
     project: "inkboard",
   },
   {
     date: "Jul 2027",
+    kind: "study",
     title: "Graduating from Monash",
     detail: "Looking for graduate full-stack roles in Melbourne.",
     upcoming: true,
