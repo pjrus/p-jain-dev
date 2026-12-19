@@ -474,9 +474,9 @@ footer {
   padding-top: clamp(56px, 8vh, 110px);
 }
 .intro section {
-  --gap: clamp(14px, 1.6vw, 28px);
-  grid-template-columns: 1fr calc((100% - 2 * var(--gap)) / 3);
-  gap: var(--gap);
+  grid-template-columns: minmax(0, 62ch) minmax(320px, 1fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: stretch;
   margin-bottom: 0;
 }
 .intro h2 {
@@ -487,8 +487,9 @@ footer {
   line-height: 1.65;
 }
 .intro .photo {
+  position: relative;
+  top: auto;
   height: auto;
-  aspect-ratio: 4 / 5;
   border: 1px solid var(--line);
   transition: border-color 0.2s;
 }
@@ -501,7 +502,6 @@ footer {
 @media (max-width: 760px) {
   .intro .photo {
     order: -1;
-    aspect-ratio: auto;
     height: 225px;
   }
 }
