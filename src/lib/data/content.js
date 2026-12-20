@@ -6,7 +6,7 @@ export const projects = [
     title: "Skilliton",
     kind: "UniHack 2026 web app",
     description:
-      "A skill exchange built at UniHack 2026 with Antigravity, Next.js and Firebase. Students list what they can teach and what they want to learn. A Gemini assistant suggests partners and helps them arrange a swap.",
+      "A peer-to-peer skill exchange built at UniHack 2026, created mainly with Antigravity and hosted via AI Studio. Students sign in with Google, share what they can teach and what they want to learn, and get matched with partners for skill swaps. A Genkit and Gemini assistant suggests personalised matches and chats in real time, running on a Next.js and Firebase stack.",
     image: `/images/skill-issue.png`,
     width: 2048,
     height: 1168,
@@ -28,7 +28,7 @@ export const projects = [
     title: "Inkboard",
     kind: "Local-first canvas app",
     description:
-      "A canvas for handwriting, typed notes and PDF annotation. Inkboard stores boards in IndexedDB and merges edits with Yjs. An optional local bridge lets AI assistants make changes you can undo.",
+      "A local-first infinite canvas for handwriting, typed notes and PDF annotation. Boards live in IndexedDB on a Yjs CRDT model, so edits merge cleanly and nothing leaves your device. A built-in MCP server lets AI assistants read, preview and export boards, and an opt-in, token-authenticated loopback bridge streams their edits live and reversibly.",
     image: `/images/inkboard.png`,
     width: 1600,
     height: 1000,
@@ -43,7 +43,7 @@ export const projects = [
     title: "Braille Keyboard Visualiser",
     kind: "3D assistive hardware tool",
     description:
-      "Test five Braille keyboard layouts in a 3D model. Adjust the angle and size of the keys, then try Perkins-style chords before making a physical prototype. I built the visualiser with React and Three.js.",
+      "A 3D visualiser for exploring Hable-inspired braille keyboard layouts in the browser. Switch between five layouts, from Triangular to Chameleon, and tune key indent, incline angle and key diameter live. Type with Perkins-style chords on clickable 3D dots, remap shortcuts, and save PNG screenshots from preset camera angles, all rendered in Three.js.",
     image: `/images/visualiser.png`,
     width: 2880,
     height: 1800,
@@ -58,7 +58,7 @@ export const projects = [
     title: "Ressie",
     kind: "Local-first LaTeX tool",
     description:
-      "Write a résumé in a form and see the typeset PDF as you type. A WebAssembly engine compiles LaTeX in the browser, so your details stay on your device.",
+      "A local-first resume builder that turns simple form fields into polished LaTeX, with no LaTeX knowledge needed. A WebAssembly TeX engine compiles in the browser as you type, giving a live PDF preview across four templates including Jake's Resume and Awesome-CV. Reorder sections by drag and drop, tag and duplicate resumes, and export .tex or PDF.",
     image: `/images/ressie.png`,
     width: 1024,
     height: 640,

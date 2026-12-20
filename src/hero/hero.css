@@ -79,7 +79,7 @@
   font-size: 15px;
 }
 .hero.summit {
-  min-height: max(675px, 100svh);
+  min-height: max(620px, 86svh);
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 1fr auto;
   padding-top: clamp(86px, 11.5svh, 124px);
@@ -90,11 +90,11 @@
   display: flex;
   align-items: center;
   flex-direction: column;
-  padding-block: clamp(16px, 3svh, 36px);
+  padding-block: clamp(8px, 1.5svh, 20px);
   min-width: 0;
 }
 .summit .portrait {
-  width: clamp(92px, 13.5svh, 152px);
+  width: clamp(120px, 20svh, 200px);
   box-shadow:
     0 0 0 4px var(--paper),
     0 0 0 5px var(--line);
@@ -397,7 +397,7 @@
     width: 52px;
   }
   .hero.summit {
-    min-height: max(660px, 100svh);
+    min-height: max(600px, 88svh);
     padding: 84px 0 0;
   }
   .summit-copy {
@@ -411,7 +411,7 @@
     display: block;
   }
   .summit .portrait {
-    width: clamp(82px, 11.8svh, 118px);
+    width: clamp(104px, 15svh, 148px);
   }
   .summit .status {
     margin-top: 14px;
@@ -521,9 +521,11 @@
   }
 }
 @media (max-width: 760px) and (max-height: 790px) {
-  .hero,
-  .hero.summit {
+  .hero {
     min-height: max(630px, 100svh);
+  }
+  .hero.summit {
+    min-height: max(580px, 88svh);
   }
   .hero:is(.braille, .sketch, .workbench, .letter) {
     padding-block: 86px 24px;
@@ -574,7 +576,7 @@
     font-size: min(16vw, 8.8svh);
   }
   .summit .portrait {
-    width: 78px;
+    width: 100px;
   }
   .summit .status {
     margin-top: 12px;

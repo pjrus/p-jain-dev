@@ -134,7 +134,7 @@ test("Summit leads straight into skills and the featured project cards", () => {
   assert.doesNotMatch(html, /ranges(-small)?\.webp|pinned-chapters/);
   const hero = html.indexOf('class="hero summit"');
   const skills = html.indexOf('class="skills"');
-  const track = html.indexOf('id="project-track"');
+  const track = html.indexOf('class="project-list"');
   assert.ok(hero >= 0 && hero < skills && skills < track);
   const strip = html.slice(skills, track);
   assert.equal(strip.match(/<ul/g)?.length, 2);

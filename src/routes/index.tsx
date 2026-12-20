@@ -6,10 +6,9 @@ import {
   Mail,
   FileText,
   ArrowRight,
-  ArrowLeft,
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { projects, experience, education } from "../lib/data/content";
 import { pageHead } from "../lib/head";
 import { buildContactMailto, validateContact } from "../lib/contact";
@@ -23,22 +22,6 @@ export const Route = createFileRoute("/")({
 });
 const featured = projects.filter((p) => p.featured);
 const resume = "/Paarangat-Jain-Resume.pdf";
-const profile = [
-  {
-    label: "Availability",
-    value: "Open to graduate roles",
-    note: "from July 2027",
-    open: true,
-  },
-  { label: "Work rights", value: "Australian citizen" },
-  {
-    label: "Currently",
-    value: "Leading the Tactile Display Project",
-    note: "Monash Assistive Technology Team",
-  },
-  { label: "Stack", value: "TypeScript, React, React Native, Expo" },
-  { label: "Scope", value: "Web, mobile, AI tools" },
-];
 function Home() {
   return (
     <>
@@ -65,10 +48,10 @@ function Intro() {
   return (
     <div className="wrap page about intro" id="about">
       <section aria-labelledby="about-title">
+        <h2 id="about-title">
+          About <em>me</em>
+        </h2>
         <div>
-          <h2 id="about-title">
-            About <em>me</em>
-          </h2>
           <p>
             I’m Paarangat, a Computer Science student at Monash University in
             Melbourne, minoring in Mathematics and graduating in July 2027. Most
@@ -79,12 +62,14 @@ function Intro() {
           <p>
             I also lead the companion app and help run operations across the
             team, so one day I’m writing React Native and the next I’m working
-            out what to ask in a user survey. Beyond MATT, I build full-stack web
-            and mobile apps, and I like the problems underneath them.{" "}
-            <a href={link("inkboard")}>Inkboard</a> had me merging edits to a
-            handwritten page while keeping notes on the device, and{" "}
-            <a href={link("skilliton")}>Skilliton</a>, built at UniHack, had me
-            asking when an AI suggestion is actually useful.
+            out what to ask in a user survey.
+          </p>
+          <p>
+            Beyond MATT, I build full-stack web and mobile apps.{" "}
+            <a href={link("inkboard")}>Inkboard</a> is a local-first canvas for
+            handwriting, typed notes and PDF annotation that merges edits with
+            Yjs, and <a href={link("skilliton")}>Skilliton</a>, built at
+            UniHack, had me asking when an AI suggestion is actually useful.
           </p>
           <p>
             Outside uni, I’m usually trying a new Melbourne restaurant, watching
@@ -94,29 +79,14 @@ function Intro() {
             More about me <ArrowRight />
           </a>
         </div>
-        <aside className="profile" aria-label="Profile at a glance">
-          <div className="profile-head">
-            <span>Field profile</span>
-            <span>Melbourne, AU</span>
-          </div>
-          <div className="profile-id">
-            <p className="profile-title">Computer Science, Monash</p>
-            <p>Maths minor · graduating July 2027</p>
-            <p className="profile-role">Full-stack and mobile software</p>
-          </div>
-          <dl>
-            {profile.map((row) => (
-              <div key={row.label}>
-                <dt>{row.label}</dt>
-                <dd>
-                  {row.open && <span className="dot" aria-hidden="true" />}
-                  {row.value}
-                  {row.note && <span>{row.note}</span>}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </aside>
+        <figure className="photo">
+          <img
+            src="/images/dharamshala.jpg"
+            alt="The snow-covered Dhauladhar range above the town"
+            loading="lazy"
+          />
+          <figcaption>Dharamshala, India</figcaption>
+        </figure>
       </section>
     </div>
   );
@@ -164,120 +134,49 @@ function Experience() {
     </section>
   );
 }
+const host = (url: string) =>
+  url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 function Projects() {
-  const track = useRef<HTMLDivElement>(null);
-  const [ends, setEnds] = useState({ start: true, end: false });
-  useEffect(() => {
-    const el = track.current!;
-    const measure = () => {
-      const start = el.scrollLeft <= 1;
-      const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1;
-      setEnds((old) =>
-        old.start === start && old.end === end ? old : { start, end },
-      );
-    };
-    const observer = new ResizeObserver(measure);
-    observer.observe(el);
-    el.addEventListener("scroll", measure);
-    return () => {
-      observer.disconnect();
-      el.removeEventListener("scroll", measure);
-    };
-  }, []);
-  function move(direction: number) {
-    if (direction < 0 ? ends.start : ends.end) return;
-    const el = track.current!;
-    const [first, second] = el.children;
-    if (second)
-      el.scrollBy({
-        left:
-          direction *
-          (second.getBoundingClientRect().left -
-            first.getBoundingClientRect().left),
-      });
-  }
-  function revealCard(target: EventTarget | null) {
-    const scroller = track.current;
-    if (!scroller || !(target instanceof Element)) return;
-    const card = target.closest(".project");
-    if (!(card instanceof HTMLElement)) return;
-    const frame = scroller.getBoundingClientRect();
-    const box = card.getBoundingClientRect();
-    if (box.left >= frame.left - 1 && box.right <= frame.right + 1) return;
-    scroller.style.scrollBehavior = "auto";
-    scroller.scrollLeft += box.left - frame.left;
-  }
   return (
     <section
       className="wrap page"
       id="projects"
       aria-labelledby="projects-title"
     >
-      <div className="project-heading">
-        <h2 id="projects-title">
-          Selected <em>projects</em>
-        </h2>
-        <div className="project-controls">
-          <button
-            aria-label="Previous project"
-            aria-controls="project-track"
-            aria-disabled={ends.start}
-            onClick={(event) => {
-              if (ends.start) event.preventDefault();
-              else move(-1);
-              event.currentTarget.focus();
-            }}
-          >
-            <ArrowLeft />
-          </button>
-          <button
-            aria-label="Next project"
-            aria-controls="project-track"
-            aria-disabled={ends.end}
-            onClick={(event) => {
-              if (ends.end) event.preventDefault();
-              else move(1);
-              event.currentTarget.focus();
-            }}
-          >
-            <ArrowRight />
-          </button>
-        </div>
-      </div>
-      <div
-        className="project-track"
-        id="project-track"
-        role="group"
-        aria-label="Featured projects"
-        ref={track}
-        onFocus={(event) => revealCard(event.target)}
-        onBlur={(event) => {
-          const next = event.relatedTarget;
-          if (next instanceof Node && event.currentTarget.contains(next))
-            return;
-          event.currentTarget.style.scrollBehavior = "";
-        }}
-      >
+      <h2 id="projects-title">
+        Selected <em>projects</em>
+      </h2>
+      <div className="project-list">
         {featured.map((p) => (
           <article className="project" key={p.id}>
-            <img
-              src={p.image}
-              srcSet={
-                p.width
-                  ? `${p.image.replace(".png", "-small.webp")} 680w, ${p.image} ${p.width}w`
-                  : undefined
-              }
-              sizes="(max-width: 760px) 88vw, 29vw"
-              alt={p.alt}
-              width={p.width}
-              height={p.height}
-              loading="lazy"
-            />
+            <div className="shot">
+              <div className="shot-bar" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+                <span>{host(p.visit ?? p.github)}</span>
+              </div>
+              <div className="shot-view">
+                <img
+                  src={p.image}
+                  srcSet={
+                    p.width
+                      ? `${p.image.replace(".png", "-small.webp")} 680w, ${p.image} ${p.width}w`
+                      : undefined
+                  }
+                  sizes="(max-width: 760px) 92vw, 30vw"
+                  alt={p.alt}
+                  width={p.width}
+                  height={p.height}
+                  loading="lazy"
+                />
+              </div>
+            </div>
             <div className="project-copy">
               <h3>{p.title}</h3>
               <p>{p.description}</p>
               <ul>
-                {p.tags.slice(0, 4).map((t) => (
+                {p.tags.map((t) => (
                   <li key={t}>{t}</li>
                 ))}
               </ul>
