@@ -503,11 +503,10 @@ footer {
 .intro .photo img {
   object-position: 22% 50%;
 }
+/* Phones skip the home About section; the About page still has it all. */
 @media (max-width: 760px) {
-  .intro .photo {
-    order: -1;
-    height: 240px;
-    min-height: 0;
+  .intro {
+    display: none;
   }
 }
 .photo {
