@@ -143,13 +143,17 @@ function Projects() {
       id="projects"
       aria-labelledby="projects-title"
     >
-      <h2 id="projects-title">
+      <h2 id="projects-title" className="sr-only">
         Selected <em>projects</em>
       </h2>
       <div className="project-list">
         {featured.map((p) => (
           <article className="project" key={p.id}>
-            <div className="shot">
+            <a
+              className="shot"
+              href={p.visit ?? p.github}
+              aria-label={`Open ${p.title}`}
+            >
               <div className="shot-bar" aria-hidden="true">
                 <i />
                 <i />
@@ -171,7 +175,7 @@ function Projects() {
                   loading="lazy"
                 />
               </div>
-            </div>
+            </a>
             <div className="project-copy">
               <h3>{p.title}</h3>
               <p>{p.description}</p>

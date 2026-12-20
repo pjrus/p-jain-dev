@@ -22,8 +22,10 @@
   gap: 6%;
 }
 .hero h1 {
-  font: 400 min(8.25vw, 15svh, 148px)/0.96 News;
-  letter-spacing: -0.065em;
+  font:
+    600 min(8.25vw, 15svh, 148px)/0.96 Hanken,
+    sans-serif;
+  letter-spacing: -0.05em;
   margin: 34px 0 18px;
 }
 .hero p {
