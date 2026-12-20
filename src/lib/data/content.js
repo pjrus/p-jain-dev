@@ -58,7 +58,7 @@ export const projects = [
     title: "Ressie",
     kind: "Local-first LaTeX tool",
     description:
-      "A local-first resume builder that turns simple form fields into polished LaTeX, with no LaTeX knowledge needed. A WebAssembly TeX engine compiles in the browser as you type, giving a live PDF preview across four templates including Jake's Resume and Awesome-CV. Reorder sections by drag and drop, tag and duplicate resumes, and export .tex or PDF.",
+      "A local-first resume builder that turns simple form fields into polished LaTeX, with no LaTeX knowledge needed. A WebAssembly TeX engine compiles in the browser as you type, with a live PDF preview across four templates including Jake's Resume and Awesome-CV. A local MCP server and a WebMCP interface let AI assistants like Claude and Codex edit sections, tailor a resume to a job ad and check it for ATS, and an opt-in loopback bridge shows their edits live in the preview.",
     image: `/images/ressie.png`,
     width: 1024,
     height: 640,
@@ -69,6 +69,7 @@ export const projects = [
       "JavaScript",
       "LaTeX",
       "WebAssembly",
+      "MCP",
       "Local-first",
     ],
     github: "https://github.com/pjrus/ressie",

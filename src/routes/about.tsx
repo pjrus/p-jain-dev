@@ -110,8 +110,9 @@ function About() {
             , which suggests students who could teach each other a skill.
           </p>
           <p>
-            Outside uni, I’m usually trying a new Melbourne restaurant, watching
-            a K-drama or catching the latest Marvel film.
+            Outside uni, I’m usually trying a new Melbourne restaurant,
+            rewatching a cult classic (anything by Scorsese or Nolan) or
+            catching the latest Marvel film.
           </p>
           <a className="button" href="/Paarangat-Jain-Resume.pdf">
             Read résumé <ArrowUpRight />

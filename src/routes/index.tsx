@@ -72,8 +72,9 @@ function Intro() {
             UniHack, had me asking when an AI suggestion is actually useful.
           </p>
           <p>
-            Outside uni, I’m usually trying a new Melbourne restaurant, watching
-            a K-drama or catching the latest Marvel film.
+            Outside uni, I’m usually trying a new Melbourne restaurant,
+            rewatching a cult classic (anything by Scorsese or Nolan) or
+            catching the latest Marvel film.
           </p>
           <a className="text" href="/about">
             More about me <ArrowRight />
@@ -143,9 +144,7 @@ function Projects() {
       id="projects"
       aria-labelledby="projects-title"
     >
-      <h2 id="projects-title" className="sr-only">
-        Selected <em>projects</em>
-      </h2>
+      <h2 id="projects-title">Projects</h2>
       <div className="project-list">
         {featured.map((p) => (
           <article className="project" key={p.id}>

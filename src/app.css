@@ -842,14 +842,6 @@ footer {
 .skip:not(:focus) {
   clip-path: inset(50%);
 }
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  white-space: nowrap;
-  clip-path: inset(50%);
-}
 
 .skills {
   border-block: 1px solid var(--line);
