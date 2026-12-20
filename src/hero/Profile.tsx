@@ -1,6 +1,5 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { SkillsMarquee } from "../lib/SkillsMarquee";
-import { Portrait, resume } from "./shared";
 
 const facts = [
   ["Availability", "Open to graduate roles", "from July 2027"],
@@ -9,7 +8,7 @@ const facts = [
   ["Scope", "Web, mobile, AI tools"],
 ];
 
-export function Profile() {
+export function Hero() {
   return (
     <section className="hero profile" data-hero="">
       <div className="wrap profile-grid" data-enter="">
@@ -30,7 +29,7 @@ export function Profile() {
             </a>
             <a
               className="button outline"
-              href={resume}
+              href="/Paarangat-Jain-Resume.pdf"
               target="_blank"
               rel="noreferrer"
             >
@@ -44,7 +43,14 @@ export function Profile() {
             <span>Melbourne, AU</span>
           </div>
           <div className="card-id">
-            <Portrait />
+            <span className="portrait">
+              <img
+                src="/images/paarangat-jain.webp"
+                alt="Paarangat Jain"
+                width="300"
+                height="300"
+              />
+            </span>
             <div>
               <strong>Monash University</strong>
               <span>B. Computer Science (Maths minor)</span>
