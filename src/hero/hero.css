@@ -399,7 +399,7 @@
     width: 52px;
   }
   .hero.summit {
-    min-height: max(600px, 88svh);
+    min-height: max(640px, 100svh);
     padding: 84px 0 0;
   }
   .summit-copy {
@@ -413,7 +413,7 @@
     display: block;
   }
   .summit .portrait {
-    width: clamp(104px, 15svh, 148px);
+    width: clamp(150px, 22svh, 200px);
   }
   .summit .status {
     margin-top: 14px;
@@ -527,7 +527,7 @@
     min-height: max(630px, 100svh);
   }
   .hero.summit {
-    min-height: max(580px, 88svh);
+    min-height: max(600px, 100svh);
   }
   .hero:is(.braille, .sketch, .workbench, .letter) {
     padding-block: 86px 24px;
@@ -578,7 +578,7 @@
     font-size: min(16vw, 8.8svh);
   }
   .summit .portrait {
-    width: 100px;
+    width: 140px;
   }
   .summit .status {
     margin-top: 12px;
