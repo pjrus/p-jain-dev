@@ -1,9 +1,8 @@
-import { useEffect, useState } from "react";
-import { ArrowDown, ArrowUpRight, Globe2 } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 export const resume = "/Paarangat-Jain-Resume.pdf";
 export function Portrait() {
   return (
-    <a className="portrait" href="/about" aria-label="About Paarangat Jain">
+    <a className="portrait" href="/about/" aria-label="About Paarangat Jain">
       <img
         src="/images/paarangat-jain.webp"
         alt="Paarangat Jain"
@@ -47,35 +46,6 @@ export function Byline() {
       <div>
         Paarangat Jain<span>Software developer</span>
       </div>
-    </div>
-  );
-}
-export function useMelbourneTime() {
-  const [time, setTime] = useState("");
-  useEffect(() => {
-    const clock = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Australia/Melbourne",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-    const update = () => setTime(clock.format(new Date()));
-    update();
-    const id = setInterval(update, 10000);
-    return () => clearInterval(id);
-  }, []);
-  return time;
-}
-export function Edge() {
-  const time = useMelbourneTime();
-  return (
-    <div className="wrap bottom">
-      <a href="#projects">
-        <ArrowDown />
-        Scroll to explore
-      </a>
-      <span>
-        <Globe2 /> Melbourne, AU {time && " · " + time}
-      </span>
     </div>
   );
 }

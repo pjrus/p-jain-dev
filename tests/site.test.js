@@ -73,8 +73,8 @@ test("built static site includes routes and has no blog or scrollcraft leftovers
     "blog.html should not be prerendered",
   );
   assert.ok(robotsTxt.includes("Sitemap: https://www.p-jain.dev/sitemap.xml"));
-  assert.ok(sitemapXml.includes("<loc>https://www.p-jain.dev</loc>"));
-  assert.ok(sitemapXml.includes("<loc>https://www.p-jain.dev/about</loc>"));
+  assert.ok(sitemapXml.includes("<loc>https://www.p-jain.dev/</loc>"));
+  assert.ok(sitemapXml.includes("<loc>https://www.p-jain.dev/about/</loc>"));
   assert.equal(
     sitemapXml.includes("/blog"),
     false,
@@ -119,7 +119,7 @@ test("Pages artifact contains all public assets referenced by both routes", () =
 
 test("Homepage exposes the portrait, experience timeline and separate contact section", () => {
   const html = fs.readFileSync(path.join(BUILD_DIR, "index.html"), "utf8");
-  assert.match(html, /class="portrait"[^>]*href="\/about"/);
+  assert.match(html, /class="portrait"[^>]*href="\/about\/"/);
   assert.match(html, /class="timeline"/);
   assert.ok(!html.includes("<details"));
   assert.ok(
@@ -129,16 +129,13 @@ test("Homepage exposes the portrait, experience timeline and separate contact se
   assert.match(html, /download=""/);
 });
 
-test("Summit leads straight into skills and the featured project cards", () => {
+test("Profile hero leads straight into the featured project cards", () => {
   const html = fs.readFileSync(path.join(BUILD_DIR, "index.html"), "utf8");
   assert.doesNotMatch(html, /ranges(-small)?\.webp|pinned-chapters/);
-  const hero = html.indexOf('class="hero summit"');
-  const skills = html.indexOf('class="skills"');
+  assert.doesNotMatch(html, /class="skills"|id="about"/);
+  const hero = html.indexOf('class="hero profile"');
   const track = html.indexOf('class="project-list"');
-  assert.ok(hero >= 0 && hero < skills && skills < track);
-  const strip = html.slice(skills, track);
-  assert.equal(strip.match(/<ul/g)?.length, 2);
-  assert.match(strip, /<ul aria-hidden="true"/);
+  assert.ok(hero >= 0 && hero < track);
   assert.equal(html.match(/class="project"/g)?.length, 4);
 });
 test("About includes graduation and MATT responsibilities", () => {
@@ -154,4 +151,23 @@ test("About includes graduation and MATT responsibilities", () => {
     "deep learning",
   ])
     assert.ok(html.includes(fact), fact);
+});
+
+test("Each page has its own canonical URL, share tags and Person data", () => {
+  for (const [name, url] of [
+    ["index.html", "https://www.p-jain.dev/"],
+    ["about/index.html", "https://www.p-jain.dev/about/"],
+  ]) {
+    const html = fs.readFileSync(path.join(BUILD_DIR, name), "utf8");
+    assert.ok(html.includes(`<link rel="canonical" href="${url}"`), name);
+    assert.ok(html.includes(`property="og:url" content="${url}"`), name);
+    assert.match(html, /name="description" content="[^"]{50,160}"/);
+    assert.ok(html.includes("/images/paarangat-jain.jpg"), name);
+    const ld = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/);
+    assert.ok(ld, `${name} has JSON-LD`);
+    const graph = JSON.parse(ld[1])["@graph"];
+    assert.equal(graph[0].name, "Paarangat Jain");
+    assert.equal(graph[1]["@id"], url);
+  }
+  assert.ok(fs.existsSync(path.join(BUILD_DIR, "images/paarangat-jain.jpg")));
 });

@@ -264,10 +264,6 @@ p {
   color: var(--ink);
   font-size: 15px;
 }
-.hero .bottom {
-  position: absolute;
-  inset: auto 0 3%;
-}
 .bottom a:hover {
   color: var(--muted);
 }
@@ -473,42 +469,6 @@ footer {
 .about h2 {
   margin: 80px 0 32px;
 }
-.intro {
-  padding-top: clamp(56px, 8vh, 110px);
-}
-.intro section {
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  gap: clamp(26px, 4vh, 54px) clamp(40px, 5vw, 80px);
-  align-items: stretch;
-  margin-bottom: 0;
-}
-.intro h2 {
-  grid-column: 1 / -1;
-  margin: 0;
-}
-.intro p {
-  line-height: 1.65;
-}
-.intro p:first-child {
-  margin-top: 0;
-}
-.intro .photo {
-  position: relative;
-  top: auto;
-  height: auto;
-  min-height: 320px;
-  margin-bottom: 6px;
-  border-radius: 8px;
-}
-.intro .photo img {
-  object-position: 22% 50%;
-}
-/* Phones skip the home About section; the About page still has it all. */
-@media (max-width: 760px) {
-  .intro {
-    display: none;
-  }
-}
 .photo {
   overflow: hidden;
   height: min(72svh, 620px);
@@ -597,18 +557,6 @@ footer {
   .about h1 em {
     display: inline;
   }
-  .hero .bottom {
-    bottom: 10px;
-  }
-}
-@media (max-width: 480px) {
-  .hero .bottom a {
-    font-size: 0;
-  }
-  .hero .bottom a svg {
-    width: 24px;
-    height: 24px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -669,17 +617,26 @@ footer {
   white-space: nowrap;
 }
 .background h3 {
-  margin: 44px 0 4px;
+  margin: 44px 0 16px;
   font-size: 15px;
   font-weight: 600;
   color: var(--muted);
 }
 .school {
-  padding: 18px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  transition:
+    border-color 0.2s,
+    translate 0.3s var(--ease);
 }
-.school:last-child {
-  border-bottom: 0;
+.school + .school {
+  margin-top: 12px;
+}
+.school:hover {
+  border-color: var(--edge);
+  translate: 0 -2px;
 }
 .school h4 {
   font-size: 21px;
@@ -842,148 +799,6 @@ footer {
   clip-path: inset(50%);
 }
 
-.skills {
-  border-block: 1px solid var(--line);
-  background: var(--surface);
-  text-align: left;
-}
-.skills-inner {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-block: 6px;
-}
-.skills-window {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 4%,
-    black 96%,
-    transparent
-  );
-}
-.skills-window:focus-visible {
-  outline-offset: -3px;
-}
-.skills-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 47s linear infinite;
-}
-.skills ul,
-.project ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-}
-.skills ul {
-  min-width: 100vw;
-  justify-content: space-around;
-}
-.skills li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  white-space: nowrap;
-  padding: 8px clamp(16px, 1.7vw, 30px);
-  font-size: clamp(15px, 1.1vw, 17px);
-  letter-spacing: -0.025em;
-}
-.skills li svg {
-  color: var(--muted);
-  width: 1.2em;
-  height: 1.2em;
-}
-.skills button {
-  border: 1px solid var(--edge);
-  border-radius: 50%;
-  width: 44px;
-  justify-content: center;
-  flex: none;
-}
-.skills button {
-  border-color: transparent;
-  color: var(--muted);
-}
-.skills button svg {
-  width: 16px;
-  height: 16px;
-}
-.skills button:hover svg {
-  transform: none;
-}
-.skills button:hover {
-  background: var(--hover);
-  color: var(--ink);
-}
-@keyframes marquee {
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-.skills[data-expanded="true"] {
-  & .skills-inner {
-    align-items: flex-start;
-  }
-  & .skills-window {
-    mask-image: none;
-    overflow: visible;
-    width: 100%;
-  }
-  & .skills-track {
-    width: 100%;
-    animation: none;
-  }
-  & ul {
-    min-width: 0;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-  & li {
-    min-width: 0;
-    max-width: 100%;
-    white-space: normal;
-    padding: 6px 10px;
-    font-size: 15px;
-  }
-  & li svg {
-    flex: none;
-  }
-  & ul[aria-hidden="true"] {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce), (scripting: none) {
-  .skills button,
-  .skills ul[aria-hidden="true"] {
-    display: none;
-  }
-  .skills-window {
-    width: 100%;
-    mask-image: none;
-    overflow: visible;
-  }
-  .skills-track {
-    width: 100%;
-    animation: none;
-  }
-  .skills ul {
-    min-width: 0;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .skills li {
-    white-space: normal;
-    padding: 6px 10px;
-    font-size: 15px;
-  }
-}
-#about,
 #projects,
 #experience > .wrap {
   border-bottom: 1px solid var(--line);
@@ -1123,6 +938,10 @@ footer {
   color: var(--muted);
 }
 .project ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
   flex-wrap: wrap;
   gap: 6px 14px;
   color: var(--muted);
@@ -1146,9 +965,6 @@ footer {
   width: 16px;
 }
 @media (max-width: 760px) {
-  .skills-inner {
-    padding-block: 3px;
-  }
   #projects {
     max-width: 500px;
   }

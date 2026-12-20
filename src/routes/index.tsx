@@ -27,7 +27,6 @@ function Home() {
     <>
       <main id="main-content">
         <Hero />
-        <Intro />
         <Projects />
         <Experience />
         <Contact />
@@ -41,55 +40,6 @@ function Home() {
         </div>
       </footer>
     </>
-  );
-}
-function Intro() {
-  const link = (id: string) => projects.find((p) => p.id === id)?.visit;
-  return (
-    <div className="wrap page about intro" id="about">
-      <section aria-labelledby="about-title">
-        <h2 id="about-title">
-          About <em>me</em>
-        </h2>
-        <div>
-          <p>
-            I’m Paarangat, a Computer Science student at Monash University in
-            Melbourne, minoring in Mathematics and graduating in July 2027. Most
-            of my time goes into the Monash Assistive Technology Team (MATT),
-            where I lead the Tactile Display Project: a low-cost refreshable
-            Braille display for blind and low-vision users.
-          </p>
-          <p>
-            I also lead the companion app and help run operations across the
-            team, so one day I’m writing React Native and the next I’m working
-            out what to ask in a user survey.
-          </p>
-          <p>
-            Beyond MATT, I build full-stack web and mobile apps.{" "}
-            <a href={link("inkboard")}>Inkboard</a> is a local-first canvas for
-            handwriting, typed notes and PDF annotation that merges edits with
-            Yjs, and <a href={link("skilliton")}>Skilliton</a>, built at
-            UniHack, had me asking when an AI suggestion is actually useful.
-          </p>
-          <p>
-            Outside uni, I’m usually trying a new Melbourne restaurant,
-            rewatching a cult classic (anything by Scorsese or Nolan) or
-            catching the latest Marvel film.
-          </p>
-          <a className="text" href="/about">
-            More about me <ArrowRight />
-          </a>
-        </div>
-        <figure className="photo">
-          <img
-            src="/images/dharamshala.jpg"
-            alt="The snow-covered Dhauladhar range above the town"
-            loading="lazy"
-          />
-          <figcaption>Dharamshala, India</figcaption>
-        </figure>
-      </section>
-    </div>
   );
 }
 function Experience() {
