@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { SkillsMarquee } from "../lib/SkillsMarquee";
 import { Portrait, resume } from "./shared";
 
 const facts = [
@@ -14,8 +15,11 @@ export function Profile() {
       <div className="wrap profile-grid" data-enter="">
         <div className="profile-copy">
           <h1 id="hero-title">
-            Paarangat <br />
-            Jain, developer <br />
+            <em>
+              Paarangat <br />
+              Jain
+            </em>
+            , developer <br />
             in Melbourne.
           </h1>
           <p>
@@ -33,7 +37,7 @@ export function Profile() {
               target="_blank"
               rel="noreferrer"
             >
-              Read my résumé <ArrowUpRight />
+              Read my résumé (PDF) <ArrowUpRight />
             </a>
           </div>
         </div>
@@ -64,6 +68,7 @@ export function Profile() {
           </dl>
         </div>
       </div>
+      <SkillsMarquee />
     </section>
   );
 }

@@ -50,9 +50,6 @@
   object-fit: cover;
   transition: transform 0.4s var(--ease);
 }
-.portrait:hover img {
-  transform: scale(1.03);
-}
 .byline {
   display: flex;
   align-items: center;
@@ -1018,12 +1015,13 @@ body:has(.hero:not(.profile)) .nav {
 /* Published hero: headline and actions beside a profile card. Phones
    centre everything, lift the photo to the top and drop the card frame. */
 .hero.profile {
-  display: block;
+  display: flex;
+  flex-direction: column;
   min-height: 0;
-  padding-block: clamp(120px, 17vh, 168px) clamp(72px, 10vh, 140px);
-  border-bottom: 1px solid var(--line);
+  padding: calc(clamp(82px, 12vh, 120px) + clamp(40px, 5.5vh, 64px)) 0 0;
 }
 .profile-grid {
+  padding-bottom: clamp(56px, 7.5vh, 92px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
   align-items: center;
@@ -1032,13 +1030,16 @@ body:has(.hero:not(.profile)) .nav {
 .hero.profile h1 {
   font-size: clamp(48px, 5.4vw, 100px);
   line-height: 0.98;
-  margin: 0 0 clamp(24px, 3vh, 36px);
+  margin: 0 0 clamp(20px, 2.6vh, 30px);
+}
+.hero.profile h1 em {
+  margin-left: 0;
 }
 .hero.profile p {
   max-width: 50ch;
 }
 .hero.profile .actions {
-  margin-top: clamp(28px, 4vh, 40px);
+  margin-top: clamp(24px, 3.2vh, 34px);
   gap: 12px;
 }
 .hero.profile .button {
@@ -1061,7 +1062,7 @@ body:has(.hero:not(.profile)) .nav {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  padding: 16px 24px;
+  padding: 14px 24px;
   border-bottom: 2px solid var(--blue);
   color: var(--muted);
   font:
@@ -1075,7 +1076,7 @@ body:has(.hero:not(.profile)) .nav {
   display: flex;
   align-items: center;
   gap: 20px;
-  padding: 24px;
+  padding: 20px 24px;
   border-bottom: 1px solid var(--line);
 }
 .hero.profile .card-id .portrait {
@@ -1112,13 +1113,13 @@ body:has(.hero:not(.profile)) .nav {
   display: grid;
   grid-template-columns: 128px minmax(0, 1fr);
   gap: 16px;
-  padding: 18px 24px;
+  align-items: baseline;
+  padding: 15px 24px;
 }
 .profile-card dl > div + div {
   border-top: 1px solid var(--line);
 }
 .profile-card dt {
-  padding-top: 2px;
   color: var(--muted);
   font:
     13px/1.6 ui-monospace,
@@ -1152,13 +1153,14 @@ body:has(.hero:not(.profile)) .nav {
 }
 @media (max-width: 760px) {
   .hero.profile {
-    padding-block: 104px 56px;
+    padding: 96px 0 0;
   }
   .profile-grid {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 0;
+    padding-bottom: 34px;
     text-align: center;
   }
   .profile-copy {
@@ -1174,8 +1176,8 @@ body:has(.hero:not(.profile)) .nav {
   }
   .hero.profile .card-id .portrait {
     order: -1;
-    width: clamp(160px, 48vw, 220px);
-    margin-bottom: 32px;
+    width: clamp(112px, 32vw, 140px);
+    margin-bottom: 24px;
     border-radius: 50%;
     box-shadow:
       0 0 0 4px var(--paper),
@@ -1200,10 +1202,10 @@ body:has(.hero:not(.profile)) .nav {
   }
   .profile-card dl {
     display: grid;
-    gap: 24px;
+    gap: 20px;
     width: 100%;
-    margin-top: 40px;
-    padding-top: 32px;
+    margin-top: 34px;
+    padding-top: 28px;
     border-top: 1px solid var(--line);
   }
   .profile-card dl > div,

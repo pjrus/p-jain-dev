@@ -126,7 +126,7 @@ export const experience = [
     organisation: "PlasmIT Vector",
     location: "Docklands, Victoria, Australia · Remote",
     summary:
-      "Built mobile and Next.js apps across the interface, backend and database. Worked with the team to test features, document changes and fix bugs across the stack.",
+      "Built mobile and Next.js web applications across the user interface, backend and database layers. Worked with engineers to implement, test and document new features, diagnose and resolve defects across the stack, and follow agreed development practices.",
   },
   {
     period: "Aug 2025 – present",
@@ -134,7 +134,7 @@ export const experience = [
     organisation: "Monash Assistive Technology Team",
     location: "Clayton, Victoria, Australia",
     summary:
-      "I coordinate development of low-cost refreshable Braille displays, design user surveys and lead work on the companion React Native app.",
+      "I lead the Tactile Display Project, collaborating with our academic supervisor and project officers to design low-cost refreshable Braille displays and Braille keyboards. I also built a browser-based simulator to validate layout decisions before prototyping, design user surveys, lead development of the companion React Native app, and run school demonstrations to promote user-centred design.",
   },
   {
     period: "Mar 2026 – present",
@@ -142,7 +142,7 @@ export const experience = [
     organisation: "Ocean Connect",
     location: "Remote",
     summary:
-      "I volunteer with Ocean Connect to rebuild its website. I presented layouts to the team and used their feedback to make community programmes and citizen science projects easier to find.",
+      "I volunteer with Ocean Connect to lead a full visual redesign and rebuild of its public website so community programmes, events and citizen science projects are easier to find. I presented multiple UI layout concepts to stakeholders, iterated on feedback to reach an approved direction (still unpublished), managed content migration, and integrated tools for memberships, donations and the online store while payment integration remains pending.",
   },
   {
     period: "Feb 2026 – present",
@@ -150,7 +150,7 @@ export const experience = [
     organisation: "Monash Assistive Technology Team",
     location: "Clayton, Victoria, Australia",
     summary:
-      "I help organise technical work across the team’s accessibility projects and keep project officers up to date on delivery.",
+      "I help build and deploy AI automations, custom Discord bots and internal tools for the Processes & Systems branch to simplify team communication and reduce repetitive work. Alongside teammates, I design, test and maintain automated workflows and help keep technical operations and project delivery running smoothly across the team’s accessibility projects.",
   },
   {
     period: "Mar 2026 – Jul 2026",
@@ -158,7 +158,7 @@ export const experience = [
     organisation: "Monash Assistive Technology Team",
     location: "Clayton, Victoria, Australia",
     summary:
-      "Worked with schools supporting students with disabilities to plan workshops and kept in touch with school staff between programmes.",
+      "Worked with schools supporting students with disabilities to plan workshops and demonstrate how tactile displays work in person. Kept in touch with school staff between programmes to coordinate scheduling, gather feedback and promote user-centred accessibility design.",
   },
   {
     period: "Mar 2025 – Aug 2025",
@@ -166,7 +166,7 @@ export const experience = [
     organisation: "Monash Assistive Technology Team",
     location: "Clayton, Victoria, Australia",
     summary:
-      "Designed and tested tactile display components for blind and low-vision users alongside other project officers and our academic supervisor.",
+      "Collaborated with our academic supervisor and fellow project officers to brainstorm accessibility solutions for blind and low-vision users. Designed, developed and tested early tactile display components and helped document findings to guide the next iteration of the hardware.",
   },
 ];
 

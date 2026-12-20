@@ -2,14 +2,14 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 export const resume = "/Paarangat-Jain-Resume.pdf";
 export function Portrait() {
   return (
-    <a className="portrait" href="/about/" aria-label="About Paarangat Jain">
+    <span className="portrait">
       <img
         src="/images/paarangat-jain.webp"
         alt="Paarangat Jain"
         width="300"
         height="300"
       />
-    </a>
+    </span>
   );
 }
 export function Available() {

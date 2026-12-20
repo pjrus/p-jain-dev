@@ -119,14 +119,14 @@ test("Pages artifact contains all public assets referenced by both routes", () =
 
 test("Homepage exposes the portrait, experience timeline and separate contact section", () => {
   const html = fs.readFileSync(path.join(BUILD_DIR, "index.html"), "utf8");
-  assert.match(html, /class="portrait"[^>]*href="\/about\/"/);
+  assert.match(html, /<span class="portrait"/);
   assert.match(html, /class="timeline"/);
   assert.ok(!html.includes("<details"));
   assert.ok(
     html.indexOf('id="contact"') > 0 &&
       html.indexOf('id="contact"') < html.indexOf("<footer"),
   );
-  assert.match(html, /download=""/);
+  assert.match(html, /Paarangat-Jain-Resume\.pdf"[^>]*target="_blank"/);
 });
 
 test("Profile hero leads straight into the featured project cards", () => {

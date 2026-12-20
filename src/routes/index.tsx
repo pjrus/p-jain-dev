@@ -27,6 +27,7 @@ function Home() {
     <>
       <main id="main-content">
         <Hero />
+        <Intro />
         <Projects />
         <Experience />
         <Contact />
@@ -40,6 +41,44 @@ function Home() {
         </div>
       </footer>
     </>
+  );
+}
+function Intro() {
+  return (
+    <div className="wrap page about intro" id="about">
+      <section aria-labelledby="about-title">
+        <h2 id="about-title">
+          About <em>me</em>
+        </h2>
+        <div>
+          <p>
+            I’m Paarangat, a Computer Science student at Monash University in
+            Melbourne with a soft spot for software that feels genuinely useful.
+            I enjoy switching between big-picture thinking and hands-on
+            tinkering—whether that’s collaborating on accessibility work with
+            the Monash Assistive Technology Team or figuring out what to ask in
+            a user survey.
+          </p>
+          <p>
+            Away from my laptop, I’m usually hunting down a new Melbourne
+            restaurant, rewatching a cult classic (anything by Scorsese or
+            Nolan), or catching the latest Marvel film. If you want the full
+            story of how I got here, I’ve put a bit more on the next page.
+          </p>
+          <a className="text" href="/about">
+            More about me <ArrowRight />
+          </a>
+        </div>
+        <figure className="photo">
+          <img
+            src="/images/dharamshala.jpg"
+            alt="The snow-covered Dhauladhar range above the town"
+            loading="lazy"
+          />
+          <figcaption>Dharamshala, India</figcaption>
+        </figure>
+      </section>
+    </div>
   );
 }
 function Experience() {
@@ -68,10 +107,11 @@ function Experience() {
           ))}
         </div>
         <div className="timeline">
+          <h3 className="sr-only">Work</h3>
           {experience.map((e) => (
             <article className="job" key={e.role}>
               <div className="position">
-                <h3>{e.role}</h3>
+                <h4>{e.role}</h4>
                 <span className="period">{e.period}</span>
               </div>
               <div className="organisation">
@@ -101,7 +141,7 @@ function Projects() {
             <a
               className="shot"
               href={p.visit ?? p.github}
-              aria-label={`Open ${p.title}`}
+              tabIndex={-1}
             >
               <div className="shot-bar" aria-hidden="true">
                 <i />
@@ -196,9 +236,9 @@ function Contact() {
               GitHub<span>github.com/pjrus</span>
               <ArrowRight />
             </a>
-            <a href={resume} download>
+            <a href={resume} target="_blank" rel="noreferrer">
               <FileText />
-              Résumé<span>Download PDF</span>
+              Résumé<span>Open PDF</span>
               <ArrowRight />
             </a>
           </div>
@@ -236,7 +276,7 @@ function Contact() {
                       errors?.[`${field}Error`] ? `${field}-error` : undefined
                     }
                     required
-                    rows={5}
+                    rows={4}
                   />
                 ) : (
                   <input
@@ -252,7 +292,7 @@ function Contact() {
                   />
                 )}
                 {errors?.[`${field}Error`] ? (
-                  <span id={`${field}-error`} role="alert">
+                  <span id={`${field}-error`}>
                     {errors[`${field}Error`]}
                   </span>
                 ) : null}
