@@ -15,11 +15,8 @@ export function Profile() {
       <div className="wrap profile-grid" data-enter="">
         <div className="profile-copy">
           <h1 id="hero-title">
-            <em>
-              Paarangat <br />
-              Jain
-            </em>
-            , developer <br />
+            Paarangat <br />
+            Jain, <em>developer</em> <br />
             in Melbourne.
           </h1>
           <p>

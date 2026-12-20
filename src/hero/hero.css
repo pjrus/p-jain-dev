@@ -1176,7 +1176,7 @@ body:has(.hero:not(.profile)) .nav {
   }
   .hero.profile .card-id .portrait {
     order: -1;
-    width: clamp(112px, 32vw, 140px);
+    width: clamp(156px, 42vw, 192px);
     margin-bottom: 24px;
     border-radius: 50%;
     box-shadow:
