@@ -450,7 +450,7 @@ footer {
   padding: 22px 0;
 }
 .about {
-  padding-top: clamp(120px, 17vh, 168px);
+  padding-top: clamp(100px, 13vh, 128px);
 }
 .about p {
   margin: 12px 0;
@@ -578,7 +578,7 @@ footer {
     gap: 6px;
   }
   .about {
-    padding-top: 104px;
+    padding-top: 84px;
   }
   .about section {
     grid-template-columns: 1fr;
