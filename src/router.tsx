@@ -4,6 +4,8 @@ export function getRouter() {
   return createRouter({
     routeTree,
     scrollRestoration: true,
+    // Static hosts serve about/index.html at /about/, so URLs keep the slash.
+    trailingSlash: "always",
     rewrite: {
       input: ({ url }) => {
         // Static hosts may expose a directory index by its full filename.

@@ -123,7 +123,7 @@ export function Garden() {
 
 const keys = [
   { name: "Projects", href: "#projects", Icon: Layers },
-  { name: "About me", href: "/about", Icon: UserRound },
+  { name: "About me", href: "/about/", Icon: UserRound },
   { name: "Résumé", href: resume, Icon: FileDown },
   { name: "Contact", href: "#contact", Icon: Mail },
 ];

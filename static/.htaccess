@@ -7,6 +7,9 @@ AddDefaultCharset UTF-8
   RewriteCond %{HTTP_HOST} ^p-jain\.dev$ [NC]
   RewriteRule ^ https://www.p-jain.dev%{REQUEST_URI} [R=301,L]
 
+  # The old site served /about.html and listed /about in its sitemap.
+  RewriteRule ^about(\.html)?$ /about/ [R=301,L]
+
   # 301 redirect plain HTTP on www to HTTPS
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP_HOST} ^www\.p-jain\.dev$ [NC]

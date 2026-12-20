@@ -5,9 +5,12 @@ export default defineConfig({
   publicDir: "static",
   plugins: [
     tanstackStart({
+      // Listed by hand so prerender and sitemap use the served, slashed URLs.
+      pages: [{ path: "/" }, { path: "/about/" }],
+      sitemap: { host: "https://www.p-jain.dev" },
       prerender: {
         enabled: true,
-        autoStaticPathsDiscovery: true,
+        autoStaticPathsDiscovery: false,
         crawlLinks: false,
       },
     }),

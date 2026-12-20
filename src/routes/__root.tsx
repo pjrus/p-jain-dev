@@ -52,7 +52,7 @@ function Root() {
     return () => desktop.removeEventListener("change", close);
   }, []);
   return (
-    <html lang="en" data-type="service" suppressHydrationWarning>
+    <html lang="en-AU" data-type="service" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -92,7 +92,7 @@ function Root() {
           >
             <a href="/#projects">Projects</a>
             <a href="/#experience">Experience</a>
-            <a href="/about" aria-current={onAbout ? "page" : undefined}>
+            <a href="/about/" aria-current={onAbout ? "page" : undefined}>
               About me
             </a>
           </nav>

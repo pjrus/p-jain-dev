@@ -13,7 +13,7 @@ export const Route = createFileRoute("/about")({
     pageHead(
       "About Paarangat Jain",
       "My work on assistive technology at Monash University, and milestones from school to graduation.",
-      "/about",
+      "/about/",
     ),
   component: About,
 });
