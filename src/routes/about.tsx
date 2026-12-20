@@ -1,71 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  ArrowUpRight,
-  BriefcaseBusiness,
-  Code,
-  GraduationCap,
-  Users,
-} from "lucide-react";
-import { milestones, projects } from "../lib/data/content";
+import { ArrowUpRight } from "lucide-react";
+import { projects } from "../lib/data/content";
 import { pageHead } from "../lib/head";
 export const Route = createFileRoute("/about")({
   head: () =>
     pageHead(
       "About Paarangat Jain",
-      "My work on assistive technology at Monash University, and milestones from school to graduation.",
+      "My work on assistive technology at Monash University.",
       "/about/",
     ),
   component: About,
 });
-const icons = {
-  study: GraduationCap,
-  work: BriefcaseBusiness,
-  lead: Users,
-  project: Code,
-};
-function Timeline() {
-  let year = "";
-  return (
-    <ol className="milestones">
-      {milestones.flatMap((m, i) => {
-        const project = projects.find((p) => p.id === m.project);
-        const Icon = icons[m.kind as keyof typeof icons];
-        const items = [];
-        const y = m.date.split(" ")[1];
-        if (y !== year) {
-          year = y;
-          items.push(
-            <li className="year" key={year}>
-              <h3>{year}</h3>
-            </li>,
-          );
-        }
-        items.push(
-          <li
-            key={m.title}
-            className={`milestone ${i % 2 ? "right" : "left"}${m.upcoming ? " upcoming" : ""}`}
-          >
-            <article>
-              <span className="when">
-                <Icon aria-hidden="true" />
-                {m.date}
-                {m.upcoming && " · upcoming"}
-              </span>
-              <h4>{m.title}</h4>
-              <p>{m.detail}</p>
-              {project?.visit && (
-                <a className="text" href={project.visit}>
-                  See {project.title} <ArrowUpRight />
-                </a>
-              )}
-            </article>
-          </li>,
-        );
-        return items;
-      })}
-    </ol>
-  );
-}
 function About() {
   return (
     <main className="wrap page about" id="main-content">
@@ -126,8 +71,6 @@ function About() {
           <figcaption>Dharamshala, India</figcaption>
         </figure>
       </section>
-      <h2>Milestones</h2>
-      <Timeline />
     </main>
   );
 }
