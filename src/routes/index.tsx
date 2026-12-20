@@ -15,7 +15,7 @@ import { buildContactMailto, validateContact } from "../lib/contact";
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
-      "Paarangat Jain — Software Developer in Melbourne",
+      "Paarangat Jain, Software Developer in Melbourne",
       "Monash computer science student building web and mobile apps and assistive technology. Explore my projects and experience in Melbourne.",
     ),
   component: Home,
@@ -52,12 +52,12 @@ function Intro() {
         </h2>
         <div>
           <p>
-            I’m Paarangat, a Computer Science student at Monash University in
-            Melbourne with a soft spot for software that feels genuinely useful.
-            I enjoy switching between big-picture thinking and hands-on
-            tinkering—whether that’s collaborating on accessibility work with
-            the Monash Assistive Technology Team or figuring out what to ask in
-            a user survey.
+            Hey, thanks for stopping by! I’m a Computer Science student at
+            Monash University in Melbourne, and what really drives me is making
+            a difference. I love building things that are genuinely useful and
+            showing up for causes I care about, whether that’s accessibility
+            work with the Monash Assistive Technology Team or volunteering with
+            Ocean Connect to support marine life.
           </p>
           <p>
             Away from my laptop, I’m usually hunting down a new Melbourne
@@ -134,13 +134,7 @@ function Projects() {
       id="projects"
       aria-labelledby="projects-title"
     >
-      <div className="projects-head">
-        <h2 id="projects-title">Projects</h2>
-        <p>
-          Selected web, mobile and assistive technology work—from hackathon
-          builds to local-first tools and 3D hardware visualisers.
-        </p>
-      </div>
+      <h2 id="projects-title">Projects</h2>
       <div className="project-list">
         {featured.map((p) => (
           <article className="project" key={p.id}>
@@ -163,7 +157,7 @@ function Projects() {
                       ? `${p.image.replace(".png", "-small.webp")} 680w, ${p.image} ${p.width}w`
                       : undefined
                   }
-                  sizes="(max-width: 760px) 92vw, 30vw"
+                  sizes="(max-width: 760px) 92vw, 35vw"
                   alt={p.alt}
                   width={p.width}
                   height={p.height}

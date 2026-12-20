@@ -21,7 +21,7 @@ export function Profile() {
           </h1>
           <p>
             Computer science student at Monash University building practical
-            software products—from local-first web tools and AI-powered apps to
+            software products, from local-first web tools and AI-powered apps to
             full-stack and mobile applications.
           </p>
           <div className="actions">
@@ -46,8 +46,8 @@ export function Profile() {
           <div className="card-id">
             <Portrait />
             <div>
-              <strong>Paarangat Jain</strong>
-              <span>Monash CS (Maths minor)</span>
+              <strong>Monash University</strong>
+              <span>B. Computer Science (Maths minor)</span>
               <b>Full-stack &amp; mobile software</b>
             </div>
           </div>

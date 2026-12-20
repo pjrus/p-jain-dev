@@ -121,22 +121,6 @@ export const education = [
 
 export const experience = [
   {
-    period: "Jun 2026 – Sep 2026",
-    role: "Full-Stack Engineering Intern",
-    organisation: "PlasmIT Vector",
-    location: "Docklands, Victoria, Australia · Remote",
-    summary:
-      "Built mobile and Next.js web applications across the user interface, backend and database layers. Worked with engineers to implement, test and document new features, diagnose and resolve defects across the stack, and follow agreed development practices.",
-  },
-  {
-    period: "Aug 2025 – present",
-    role: "Project Coordinator",
-    organisation: "Monash Assistive Technology Team",
-    location: "Clayton, Victoria, Australia",
-    summary:
-      "I lead the Tactile Display Project, collaborating with our academic supervisor and project officers to design low-cost refreshable Braille displays and Braille keyboards. I also built a browser-based simulator to validate layout decisions before prototyping, design user surveys, lead development of the companion React Native app, and run school demonstrations to promote user-centred design.",
-  },
-  {
     period: "Mar 2026 – present",
     role: "Web Developer",
     organisation: "Ocean Connect",
@@ -151,6 +135,22 @@ export const experience = [
     location: "Clayton, Victoria, Australia",
     summary:
       "I help build and deploy AI automations, custom Discord bots and internal tools for the Processes & Systems branch to simplify team communication and reduce repetitive work. Alongside teammates, I design, test and maintain automated workflows and help keep technical operations and project delivery running smoothly across the team’s accessibility projects.",
+  },
+  {
+    period: "Aug 2025 – present",
+    role: "Project Coordinator",
+    organisation: "Monash Assistive Technology Team",
+    location: "Clayton, Victoria, Australia",
+    summary:
+      "I lead the Tactile Display Project, collaborating with our academic supervisor and project officers to design low-cost refreshable Braille displays and Braille keyboards. I also built a browser-based simulator to validate layout decisions before prototyping, design user surveys, lead development of the companion React Native app, and run school demonstrations to promote user-centred design.",
+  },
+  {
+    period: "Jun 2026 – Sep 2026",
+    role: "Full-Stack Engineering Intern",
+    organisation: "PlasmIT Vector",
+    location: "Docklands, Victoria, Australia · Remote",
+    summary:
+      "Built mobile and Next.js web applications across the user interface, backend and database layers. Worked with engineers to implement, test and document new features, diagnose and resolve defects across the stack, and follow agreed development practices.",
   },
   {
     period: "Mar 2026 – Jul 2026",
