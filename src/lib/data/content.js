@@ -60,8 +60,8 @@ export const projects = [
     description:
       "My personal portfolio website, built since 2025 to bring together shipped projects, experience and background in one fast, accessible place. Prerendered as a static site with TanStack Start, React, TypeScript and Vite, it supports light and dark themes, keyboard navigation, skip links, reduced-motion preferences and client-side contact form validation. Route-level SEO metadata, JSON-LD structured data and an auto-generated sitemap are checked in CI and deployed to GitHub Pages.",
     image: `/images/portfolio.png`,
-    width: 1024,
-    height: 640,
+    width: 1600,
+    height: 1000,
     alt: "Paarangat Jain personal portfolio homepage showing the hero introduction, field profile card and projects section",
     tags: ["React", "TypeScript", "TanStack Start", "Vite", "GitHub Pages"],
     github: "https://github.com/pjrus/p-jain-dev",
