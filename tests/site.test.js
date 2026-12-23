@@ -129,13 +129,15 @@ test("Homepage exposes the portrait, experience timeline and separate contact se
   assert.match(html, /Paarangat-Jain-Resume\.pdf"[^>]*target="_blank"/);
 });
 
-test("Profile hero leads straight into the featured project cards", () => {
+test("Profile hero includes the skills marquee and leads into the intro and featured project cards", () => {
   const html = fs.readFileSync(path.join(BUILD_DIR, "index.html"), "utf8");
   assert.doesNotMatch(html, /ranges(-small)?\.webp|pinned-chapters/);
-  assert.doesNotMatch(html, /class="skills"|id="about"/);
+  assert.match(html, /class="skills"/);
+  assert.match(html, /id="about"/);
   const hero = html.indexOf('class="hero profile"');
+  const about = html.indexOf('id="about"');
   const track = html.indexOf('class="project-list"');
-  assert.ok(hero >= 0 && hero < track);
+  assert.ok(hero >= 0 && hero < about && about < track);
   assert.equal(html.match(/class="project"/g)?.length, 4);
 });
 test("About includes graduation and MATT responsibilities", () => {

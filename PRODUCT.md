@@ -26,7 +26,7 @@ Accessibility is not a stated value on this site — it is the substance of the 
 
 - Project coordinator on the Monash Assistive Technology Team, leading development of **affordable tactile displays** for blind and low-vision users, plus the React Native software that drives them — grounded in user interviews and user-centred design.
 - Outreach and operations officer for the same team, building partnerships with schools.
-- Shipped, linkable products, not coursework: Ressie (local-first LaTeX resume builder), Skilliton (UniHack 2026), Trackie (local-first job application workspace), and a Pomodoro timer.
+- Shipped, linkable products, not coursework: Skilliton (UniHack 2026), this personal portfolio website, Braille Keyboard Visualiser, Inkboard (local-first infinite canvas), Trackie (local-first job application workspace), and a Pomodoro timer.
 - Paid industry experience in healthcare software (PlasmIT Vector), taking mobile work from requirements through to production delivery.
 
 The combination — hardware-adjacent assistive technology, real production employment, and independently shipped products — is the position. The work spans software and physical hardware, which most portfolios in this category cannot show.
@@ -43,13 +43,11 @@ The combination — hardware-adjacent assistive technology, real production empl
 
 **Current implementation:** TanStack Start prerenders the homepage and About route. Project and experience data live in `src/lib/data/content.js`, shared styles in `src/app.css` and route components in `src/routes/`.
 
-**Content model:** each project carries `title`, `description`, `problem`, `architecture`, `outcome`, `image`, `alt`, `tags`, and optional `github` / `visit` links. The problem/architecture/outcome triad is deliberate depth — future surfaces should use it rather than reduce projects to blurbs. Each experience entry carries `period`, `role`, `organisation`, `location`, and `summary`.
+**Content model:** each project carries `id`, `featured` (optional), `title`, `kind`, `description`, `image`, `alt`, `tags`, optional `width`/`height` and `device`, and optional `github` / `visit` links. Each experience entry carries `period`, `role`, `organisation`, `location`, and `summary`. Each education entry carries `period`, `institution`, `location`, `award`, and `detail`.
 
 **Planned:** A writing section covering accessibility, assistive technology and engineering. The publishing workflow remains undecided.
 
 **Explicitly not planned:** per-project case-study pages and a revived algorithm-visualiser playground were considered and are not on the roadmap. Do not build toward them.
-
-**Legacy:** the static HTML site (`index.html` at root is now the Vite entry, but `about.html`, `portfolio.html`, `playground.html`, `template.html`, `about.html.bak`, `mobile-menu.js`, `styles/`, `styles.css`) is **not deployed** and is kept as reference for content and markup not yet ported. Do not treat it as design authority; do not delete it without asking.
 
 **Voice and locale:** Australian English (`lang="en-AU"`), British spellings in existing copy ("organisation", "personalised"). First person, plain, understated — the copy claims less than the work supports and should keep doing so.
 
@@ -65,10 +63,10 @@ The combination — hardware-adjacent assistive technology, real production empl
 
 **Real and usable:**
 - Portrait: `static/images/paarangat-jain.webp`
-- Project screenshots: `static/images/` — `ressie.png`, `skill-issue.png`, `visualiser.png`, `trackie.png`, `pomo-app.jpeg`, `portfolio.png`, `inkboard.png`
+- Project screenshots: `static/images/` — `skill-issue.png`, `portfolio.png`, `visualiser.png`, `inkboard.png`, `trackie.png`, `pomo-app.svg`
 - Résumé PDF: `static/Paarangat-Jain-Resume.pdf`
-- Live deployments: Ressie (pjrus.github.io/ressie) and Skilliton (Firebase-hosted)
-- Public source on GitHub for Ressie, Skilliton, Trackie, and the Pomodoro timer
+- Live deployments: Skilliton (AI Studio), this portfolio (www.p-jain.dev), Braille Keyboard Visualiser (pjrus.github.io/braille-keyboard-visualizer), Inkboard (pjrus.github.io/inkboard), and Trackie (pjrus.github.io/trackie/kanban)
+- Public source on GitHub for Skilliton, this portfolio, Braille Keyboard Visualiser, Inkboard, Trackie, and the Pomodoro timer
 - Verifiable affiliations: PlasmIT Vector, Ocean Connect, Monash Assistive Technology Team; UniHack 2026 participation
 
 **Absent — must never be fabricated:** testimonials, references, quotes from colleagues or supervisors, client logos, press coverage, awards, user counts, download numbers, performance benchmarks, GitHub stars, or any metric of project usage. The tactile display project has no live link and no public repository — it must not be given one.
